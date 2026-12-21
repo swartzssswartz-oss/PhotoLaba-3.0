@@ -1,0 +1,34 @@
+body #editorPage #passport:not(.collapsed) .panel-body{max-height:none!important;overflow:visible!important;min-height:min-content}
+body #editorPage #passport{flex-shrink:0;height:auto;max-height:none}
+#passport .ppTabs{position:static!important;flex:none}
+#passport .ppPane,#passport .ppOptions,#passport .ppPane>*{flex-shrink:0;min-width:0}
+#passport .ppOptions button{height:auto;line-height:1.25;white-space:normal;overflow-wrap:anywhere;scroll-margin-block:68px}
+#passport .ppOptions button i.samplePrint{display:flex;align-items:center;justify-content:center}
+#passport .ppOptions i.samplePrint canvas{object-fit:contain;width:100%;height:100%;max-width:100%}
+#passport .sheetOpen,#fullSheet button{border:1px solid #454748;background:#17181a;color:#eee;font:600 13px Arial;cursor:pointer;padding:10px}
+#passport .sheetOpen{width:100%;min-height:40px;letter-spacing:.02em;text-align:left;padding-inline:14px}
+#passport .sheetOpen:hover,#fullSheet .sheetTitle button:hover{background:#1856c5}
+#passport #fullSheet{box-sizing:border-box;margin:auto;inset:0;background:#0d0e10;color:#f5f3ee;width:min(990px,96vw);max-width:96vw;height:min(790px,92dvh);max-height:92dvh;overflow:hidden;border:1px solid #494949;padding:0}
+#fullSheet[open]{display:flex;flex-direction:column}
+#fullSheet::backdrop{background:#000c}
+#fullSheet .sheetTitle{display:flex;align-items:center;justify-content:space-between;flex:none;padding:10px 16px;border-bottom:1px solid #393939;font:20px Arial}
+#fullSheet .sheetScroll{overflow:auto;min-height:0;overscroll-behavior:contain;padding:0 16px 24px;touch-action:pan-y}
+#fullSheet h3{font:600 12px Arial;letter-spacing:.08em;text-transform:uppercase;color:#bfc6d6;margin:20px 0 10px}
+#passport #fullSheet .ppOptions{grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:10px}
+#passport #fullSheet .ppOptions i{height:124px;margin:0 0 9px}
+#passport #fullSheet .largeStamp i{height:90px}
+#passport #fullSheet .largeStamp i:not(.samplePrint):after{position:absolute;font:bold 16px monospace}
+#fullSheet .largeStamp [data-opt=classic] i:after{content:'19.12';left:8px;bottom:8px}
+#fullSheet .largeStamp [data-opt=kodak] i:after{content:'24A';top:8px;left:8px;bottom:auto;right:auto}
+#fullSheet .largeStamp [data-opt=ink] i:after{content:'24A';top:8px;right:8px;bottom:auto}
+#fullSheet .largeStamp [data-opt=cobalt] i:after{content:'24A';bottom:8px;left:8px;right:auto}
+#fullSheet .largeStamp [data-opt=minimal] i:after{content:'24A';bottom:8px;right:8px}
+#passport #fullSheet .ppOptions button[aria-pressed=true]{border-color:#347cff;background:#102551}
+#passport #fullSheet .ppOptions button:hover{border-color:#639dff}
+#passport #fullSheet .ppOptions button{padding:7px 7px 11px}
+@media(max-width:560px){#passport #fullSheet .ppOptions{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#passport #fullSheet .ppOptions i{height:90px}#fullSheet .sheetScroll{padding-inline:9px}}
+body>header h1:before{content:"";display:block;width:32px;height:32px;background:transparent url(../icons/icon.svg) center/contain no-repeat;grid-row:span 2}
+#editorPage > header .brand svg.brand-mark{height:34px;width:34px}
+@media(max-width:700px){body>header h1:before{width:23px;height:23px}}
+
+#passport [data-source=paramRollRatio]{grid-template-columns:repeat(4,1fr)}#passport [data-source=paramRollRatio] button{padding:5px}#passport [data-source=paramRollRatio] button:first-child{grid-column:1/-1}#passport #rollNotice{margin:10px 0 0}#passport #monoTools{display:grid;gap:12px;margin:2px 0 16px}#passport #gateChoice{margin:0 0 14px;min-height:35px}#passport #gateNote{margin:0;line-height:1.5}
