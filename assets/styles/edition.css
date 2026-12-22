@@ -1,0 +1,50 @@
+#landingPage .optics,#landingPage .iris{transform-origin:278px 130px}
+#landingPage .finder{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ #landingPage .optics{animation:breatheLens 9s cubic-bezier(.4,0,.2,1) infinite}
+ #landingPage .iris{animation:shutter 9s ease-in-out infinite}
+ #landingPage .finder{animation:focusLock 9s ease-in-out infinite}
+ #landingPage .advance{animation:transport 12s cubic-bezier(.68,0,.25,1) infinite}
+ #landingPage section:first-child:is(:hover,:focus-within) .finder{opacity:1;animation:none}
+}
+@keyframes breatheLens{0%,18%,100%{transform:scaleX(1)}37%{transform:scaleX(.82)}47%{transform:scaleX(1.04)}55%,84%{transform:scaleX(.95)}}
+@keyframes shutter{0%,18%,100%{transform:scale(.46) rotate(-20deg)}37%{transform:scale(.85) rotate(10deg)}53%,63%{transform:scale(.69) rotate(0)}66%{transform:scale(.1) rotate(-25deg)}71%,80%{transform:scale(.74) rotate(6deg)}}
+@keyframes focusLock{0%,31%,77%,100%{opacity:0}44%,68%{opacity:.92}}
+@keyframes transport{0%,20%,100%{transform:translateX(0)}26%,48%{transform:translateX(-138px)}54%,76%{transform:translateX(-276px)}83%,91%{transform:translateX(-138px)}}
+#editorPage .fxLooks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+#editorPage .fxLooks button{background:#17191d;border:1px solid #383b41;color:#f1f1f1;font:12px Arial;padding:0;height:37px;cursor:pointer}
+#editorPage .fxLooks button:is(:hover,:focus-visible),#editorPage #reroll:hover{background:#1557c8;color:white}
+#editorPage #reroll{width:100%;font:600 13px Arial;text-transform:none;letter-spacing:0;justify-content:center}
+body #editorPage .sidebar-right .panel-header:has(.panel-reset-btn) .panel-title{min-width:0;overflow-wrap:anywhere}
+body #editorPage .sidebar-right .panel-reset-btn{flex-shrink:0}
+
+body #editorPage .channel-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+body #editorPage .channel-grid>div{min-width:0}
+body #editorPage .channel-grid .control-head{flex-direction:column;align-items:stretch;gap:4px;font:11px var(--mono)}
+body #editorPage .channel-grid .control-val{text-align:center;width:100%}
+#modalRoot .collection{width:min(1120px,96vw);max-width:100%;max-height:90dvh;overflow:auto;padding:0 18px 18px;background:#0c0d0e}
+#modalRoot .collection .modal-head{position:sticky;top:0;background:#0c0d0e;z-index:5;padding:18px 2px 14px;border-bottom:1px solid #383a3d;margin-bottom:14px}
+#modalRoot .collection h2,#modalRoot .chooseSeries h2{font:900 26px Arial;letter-spacing:-.04em;text-transform:uppercase;color:#eee;margin:0}
+#modalRoot .template-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#modalRoot .template-card{background:#161719;display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:12px;text-align:left;white-space:normal;overflow:hidden;transition:background .16s}
+#modalRoot .template-card:hover,#modalRoot .template-card:focus-visible{background:#123e85;border-color:#5e96ef!important}
+#modalRoot .template-card img{display:block;width:100%;height:auto;aspect-ratio:2.35;object-fit:contain;background:#0e0e0f}
+#modalRoot .template-card .spec{display:flex;align-items:center;justify-content:space-between;font:12px var(--mono);color:#c4c8ce}
+#modalRoot .template-card .spec b{background:#1557c8;color:#fff;padding:4px 8px}
+#modalRoot .template-card strong{font:bold 18px Arial;color:#f5f4f0}
+#modalRoot .template-card .note{font:13px/1.35 Arial;color:#c7c9ce}
+#modalRoot .chooseSeries{width:min(820px,94vw);max-height:92dvh;overflow:auto}
+#modalRoot .chooseSeries img{display:block;width:100%;max-height:43vh;object-fit:contain;margin:20px auto}
+#modalRoot .chooseSeries .warning{border-left:3px solid #629aff;padding-left:12px;color:#fff}
+#modalRoot .chooseSeries p{font:14px/1.4 Arial;color:#c7c9ce;margin:12px 0}
+#modalRoot .chooseSeries button.primary{background:#1557c8;color:#fff}
+@media(max-width:850px){#modalRoot .template-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#modalRoot .template-cards{grid-template-columns:1fr}#modalRoot .collection{padding:0 10px 12px}#modalRoot .chooseSeries{padding:14px}#modalRoot .chooseSeries .modal-actions{flex-wrap:wrap}}
+
+#modalRoot .collection .template-card{padding:11px!important}
+#modalRoot .collection .template-card .note{padding-bottom:3px}
+#modalRoot .collection .template-card .spec{min-height:22px}
+#modalRoot .chooseSeries,#modalRoot .collection{box-sizing:border-box}
+@media(max-width:560px){#modalRoot .modal-backdrop{padding:9px}#modalRoot .collection{width:100%}}
+#editorPage .fxLooks button:active{background:#edf0f5;color:#101113}
+

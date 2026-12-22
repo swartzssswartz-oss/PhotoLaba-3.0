@@ -1,0 +1,749 @@
+/* Общая прокрутка группы с сохранением фокуса и значений полей. */
+body #editorPage.fd #section-right-controls {
+  display: block;
+  position: relative;
+  inset: auto;
+  min-height: 0;
+  height: auto;
+  width: 100%;
+  max-width: 100%;
+  flex: 1 1 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 16px;
+  scrollbar-gutter: stable;
+  padding: 0;
+  border: 0;
+  touch-action: pan-y;
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+body #editorPage.fd #section-right-controls :is(.rail,.sheet-close-btn,.dr-links) {
+  display: none!important;
+}
+
+body #editorPage.fd #section-right-controls :is(.mobile-section,.dr-dock) {
+  display: contents!important;
+}
+
+body #editorPage.fd #section-right-controls .mobile-section::before,body #editorPage.fd #section-right-controls .mobile-section::after {
+  display: none!important;
+  content: none;
+}
+
+body #editorPage.fd #section-right-controls [data-fd-tool]:not(.fd-selected) {
+  display: none!important;
+}
+
+body #editorPage.fd #section-right-controls .mobile-section>.panel-block:not([data-fd-tool]) {
+  display: none;
+}
+
+body #editorPage.fd #section-right-controls [data-fd-tool].fd-selected:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  opacity: 1;
+  overflow: visible;
+  visibility: visible;
+  margin: 0;
+  padding: 0 0 12px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  animation: none;
+  transition: none;
+}
+
+body #editorPage.fd #section-right-controls .panel-block::before,body #editorPage.fd #section-right-controls .panel-block::after {
+  content: none;
+  display: none;
+}
+
+body #editorPage.fd #section-right-controls .panel-block>.panel-header {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  min-height: 44px;
+  border: 0;
+  padding: 10px 8px 6px var(--fd-pad);
+  background: transparent;
+  cursor: default;
+  text-transform: none;
+  user-select: none;
+}
+
+body #editorPage.fd #section-right-controls .panel-block .panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--fd-text);
+  font: 600 15px/1.3 var(--fd-type);
+  text-transform: none;
+  letter-spacing: -.024em;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+body #editorPage.fd #section-right-controls .panel-block .panel-title::before {
+  content: none;
+}
+
+body #editorPage.fd #section-right-controls .panel-block .mnum {
+  display: none!important;
+}
+
+body #editorPage.fd #section-right-controls .panel-block .panel-reset-btn {
+  position: static;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: 31px;
+  min-height: 31px;
+  min-width: 29px;
+  flex: none;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  outline-offset: 0;
+  color: #9fa6b1;
+  background: none;
+  opacity: 1;
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0;
+  font: 500 12px/1.1 var(--fd-type);
+  white-space: nowrap;
+}
+
+body #editorPage.fd #section-right-controls .panel-block .panel-reset-btn:hover {
+  color: #e6e9ee;
+  border-color: #40454d;
+  background: var(--fd-control);
+}
+
+body #editorPage.fd #section-right-controls .panel-block .panel-toggle {
+  display: none;
+}
+
+body #editorPage.fd #section-right-controls .panel-block>.panel-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 13px;
+  max-height: none;
+  height: auto;
+  opacity: 1;
+  overflow: visible;
+  visibility: visible;
+  padding: 10px calc(var(--fd-pad) - 4px) 14px var(--fd-pad);
+  margin: 0;
+  border: 0;
+  transform: none;
+  pointer-events: auto;
+  background: none;
+  transition: none;
+}
+
+body #editorPage.fd #section-right-controls :is(.panel-body,.advGroup,.dr-body,.dr-tab) > * {
+  flex-shrink: 0;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+body #editorPage.fd #section-right-controls .control-unit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  color: var(--fd-text);
+  font: 13px/1.3 var(--fd-type);
+  border: 0;
+  background: none;
+  scroll-margin-top: 14px;
+}
+
+body #editorPage.fd #section-right-controls :is(.control-head,.dr-label) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  text-transform: none;
+  letter-spacing: -.006em;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  min-height: 29px;
+  width: 100%;
+  color: #d7dbe2;
+  font: 500 14px/1.28 var(--fd-type);
+}
+
+body #editorPage.fd #section-right-controls .control-head>span:first-child:not(.control-val) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  letter-spacing: inherit;
+  font: inherit;
+  color: inherit;
+}
+
+body #editorPage.fd #section-right-controls :is(.control-val,.dr-label output) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: none;
+  min-width: 56px;
+  width: auto;
+  min-height: 29px;
+  height: auto;
+  margin: 0;
+  padding: 5px 7px;
+  background: #1d2025;
+  border: 1px solid #33373f;
+  color: #dfe6ef;
+  font: 13px/1.1 var(--fd-mono);
+  letter-spacing: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+  cursor: text;
+  white-space: nowrap;
+  transition: border-color .14s,color .14s;
+  touch-action: manipulation;
+}
+
+body #editorPage.fd #section-right-controls :is(.control-val,.dr-label output):hover {
+  color: #e3efff;
+  border-color: #668dd3;
+}
+
+body #editorPage.fd #section-right-controls :is(.control-unit,.dr-unit):focus-within :is(.control-val,.dr-label output) {
+  color: #aacbff;
+  background: #14243d;
+  border-color: #2b5180;
+}
+
+body #editorPage.fd #section-right-controls :is(.control-unit,.dr-unit).fd-live :is(.control-val,.dr-label output) {
+  border-color: #5686da;
+  color: #cfe2ff;
+  background: #1a3054;
+}
+
+body #editorPage.fd #section-right-controls .fd-help {
+  padding: 0;
+  width: 29px;
+  height: 29px;
+  min-height: 0;
+  min-width: 0;
+  color: #9fa7b4;
+}
+
+body #editorPage.fd #section-right-controls .fd-help svg {
+  width: 16px;
+  height: 16px;
+}
+
+body #editorPage.fd #section-right-controls :is(.module-note,.desc-text,.ppHelp,.dr-hint) {
+  display: block;
+  margin: 0;
+  padding: 0;
+  line-height: 1.47;
+  font-size: 12px;
+  font-family: var(--fd-type);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  overflow-wrap: anywhere;
+  color: #999fac;
+  background: none;
+  border: 0;
+}
+
+body #editorPage.fd #section-right-controls :is(.module-note,.dr-hint):empty {
+  display: none;
+}
+
+body #editorPage.fd #section-right-controls :is(.module-note,.dr-hint) strong {
+  color: #c9ced7;
+  font-weight: 500;
+}
+
+body #editorPage.fd #section-right-controls .panel-body>.module-note:first-child {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--fd-edge);
+}
+
+body #editorPage.fd #section-right-controls :is(.panel-body,.advGroup)>.module-note:last-child {
+  padding: 11px 0 0;
+  margin: 4px 0 0;
+  border-top: 1px solid var(--fd-edge);
+}
+
+body #editorPage.fd #section-right-controls .control-unit>.module-note {
+  margin-top: 3px;
+}
+
+body #editorPage.fd #section-right-controls :is(.module-note,.dr-hint) a {
+  color: var(--fd-sky);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+body #editorPage.fd #section-right-controls .control-unit input+input {
+  margin-top: 5px;
+}
+
+body #editorPage.fd #section-right-controls input[type="text"],body #editorPage.fd #section-right-controls :is(.select-input,select):not(.labNative),body #editorPage.fd #section-right-controls .labField {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  margin: 0;
+  background: #1b1d22;
+  border: 1px solid #34373f;
+  color: var(--fd-text);
+  border-radius: 0;
+  text-align: left;
+  letter-spacing: 0;
+  text-transform: none;
+  font: 13px/1.25 var(--fd-type);
+  box-shadow: none;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+body #editorPage.fd #section-right-controls .labField span {
+  display: block;
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body #editorPage.fd #section-right-controls :is(.labField,select,input[type=text]):not(:disabled):hover {
+  border-color: #505762;
+}
+
+body #editorPage.fd #section-right-controls :is(.labField,select,input[type=text]):is(:focus,[aria-expanded=true]) {
+  border-color: #528bfa;
+  color: #ebf3ff;
+  background: #171f2e;
+}
+
+body #editorPage.fd #section-right-controls :is(.labField,select,input[type=text]):disabled {
+  color: #818692;
+  opacity: .68;
+  cursor: default;
+}
+
+body #editorPage.fd #section-right-controls :is(.checkbox-label,.ppSwitch) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 34px;
+  flex-direction: row;
+  gap: 10px;
+  margin: 0;
+  padding: 4px 0;
+  color: #c4cad4;
+  letter-spacing: 0;
+  text-transform: none;
+  font: 13px/1.35 var(--fd-type);
+  cursor: pointer;
+}
+
+body #editorPage.fd #section-right-controls .checkbox-label input,body #editorPage.fd #section-right-controls .ppSwitch input {
+  appearance: auto;
+  position: static;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--fd-field-line);
+  margin: 0;
+  accent-color: #306ee3;
+  cursor: pointer;
+  opacity: 1;
+}
+
+body #editorPage.fd #section-right-controls .checkbox-label input::before,body #editorPage.fd #section-right-controls .checkbox-label input::after {
+  display: none;
+}
+
+body #editorPage.fd #section-right-controls .btn:not(.labField) {
+  min-height: 36px;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 8px 11px;
+  border: 1px solid var(--fd-field-line);
+  background: var(--fd-control);
+  color: #dae0ed;
+  font: 500 13px/1.25 var(--fd-type);
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: center;
+  white-space: normal;
+  cursor: pointer;
+  box-shadow: none;
+  transform: none;
+}
+
+body #editorPage.fd #section-right-controls .btn:not(.labField):not(:disabled):hover {
+  background: #262a30;
+  border-color: #4d596a;
+  color: #f1f4f7;
+}
+
+body #editorPage.fd #section-right-controls .btn.btn--full {
+  width: 100%;
+}
+
+body #editorPage.fd #section-right-controls :is(#btnOpenCrop,#applyMark,#ppUse) {
+  background: var(--fd-blue);
+  color: #fff;
+  border-color: #306ace;
+  font-weight: 600;
+}
+
+body #editorPage.fd #section-right-controls :is(#btnOpenCrop,#applyMark,#ppUse):hover {
+  background: #2069ee;
+}
+
+body #editorPage.fd #section-right-controls .fd-targeted {
+  outline: 1px solid var(--fd-blue-line);
+  outline-offset: 4px;
+  background-color: #152641;
+  animation: fd-target 1.5s both;
+}
+
+@keyframes fd-target {
+  0%,35% {
+    outline-color: #5793fe;
+    background-color: #182b49;
+  }
+
+  100% {
+    outline-color: transparent;
+    background-color: transparent;
+  }
+
+}
+/* Широкая сенсорная область и тонкая видимая дорожка */
+body #editorPage.fd .fd-layout :is(#section-right-controls,#stock-tools) input[type=range] {
+  --fd-fill: var(--fill,0%);
+  --fd-start: 0%;
+  --fd-stop: var(--fd-fill);
+  --fd-slider-bg: #3b404a;
+  --fd-active: #508bfa;
+  --fd-tip: #d5dfef;
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 24px;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  outline-offset: 1px;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  background: linear-gradient(to right,var(--fd-slider-bg) 0 var(--fd-start),var(--fd-active) var(--fd-start) var(--fd-stop),var(--fd-slider-bg) var(--fd-stop) 100%) center/100% var(--fd-track) no-repeat;
+  box-shadow: none;
+  filter: none;
+  transform: none;
+  transition: none;
+}
+
+body #editorPage.fd .fd-layout #section-right-controls input[type=range][data-bipolar] {
+  --fd-start: min(var(--fd-fill),var(--fd-origin));
+  --fd-stop: max(var(--fd-fill),var(--fd-origin));
+  background: linear-gradient(#8891a1,#8891a1) var(--fd-origin) center/1px 9px no-repeat,linear-gradient(to right,var(--fd-slider-bg) 0 var(--fd-start),var(--fd-active) var(--fd-start) var(--fd-stop),var(--fd-slider-bg) var(--fd-stop) 100%) center/100% var(--fd-track) no-repeat;
+}
+
+body #editorPage.fd .fd-layout :is(#section-right-controls,#stock-tools) input[type=range]:focus-visible {
+  outline: 1px solid #5682ce;
+  outline-offset: 1px;
+}
+
+body #editorPage.fd .fd-layout :is(#section-right-controls,#stock-tools) input[type=range]:active {
+  --fd-active: #7dafff;
+  --fd-tip: #e1eeff;
+}
+
+body #editorPage.fd .fd-layout :is(#section-right-controls,#stock-tools) input[type=range]:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+body #editorPage.fd .fd-layout :is(#section-right-controls,#stock-tools) input[type=range]::-webkit-slider-runnable-track {
+  border: 0;
+  background: transparent;
+  height: var(--fd-knob);
+  box-shadow: none;
+}
+
+body #editorPage.fd .fd-layout :is(#section-right-controls,#stock-tools) input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: var(--fd-knob);
+  height: var(--fd-knob);
+  margin: 0;
+  background: var(--fd-tip);
+  border: 1px solid #12141a;
+  border-radius: 0;
+  box-shadow: 0 0 0 1px #101216;
+  transform: none;
+  cursor: inherit;
+}
+
+body #editorPage.fd .fd-layout :is(#section-right-controls,#stock-tools) input[type=range]::-moz-range-track {
+  border: 0;
+  background: transparent;
+  height: var(--fd-knob);
+}
+
+body #editorPage.fd .fd-layout :is(#section-right-controls,#stock-tools) input[type=range]::-moz-range-thumb {
+  width: var(--fd-knob);
+  height: var(--fd-knob);
+  background: var(--fd-tip);
+  border: 1px solid #12141a;
+  border-radius: 0;
+  box-sizing: border-box;
+  transform: none;
+}
+
+body #editorPage.fd .fd-layout :is(#section-right-controls,#stock-tools) input[type=range]::-moz-range-progress {
+  background: none;
+  border: 0;
+}
+
+@media (hover:hover) {
+  body #editorPage.fd .fd-layout :is(#section-right-controls,#stock-tools) input[type=range]:hover {
+    --fd-slider-bg: #545a65;
+    --fd-tip: #f3f5f9;
+  }
+
+  body #editorPage.fd #section-right-controls .control-unit:hover .control-head {
+    color: #f1f3f6;
+  }
+
+}
+/* Уровни, раздельные каналы, кривые */
+body #editorPage.fd #section-right-controls :is(.channel-grid,.mixer-grid) {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+}
+
+body #editorPage.fd #section-right-controls .channel-grid>div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--fd-edge);
+  padding: 13px 0 0;
+  min-width: 0;
+}
+
+body #editorPage.fd #section-right-controls .channel-grid .channel-col-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  color: #e2e7ed;
+  font: 600 13px/1.25 var(--fd-type);
+  text-transform: none;
+}
+
+body #editorPage.fd #section-right-controls .channel-col-label::before {
+  content: "";
+  display: block;
+  height: 9px;
+  width: 9px;
+  border-radius: 0;
+  background: currentColor;
+}
+
+body #editorPage.fd #section-right-controls .channel-col-label.ch-r::before {
+  background: #ef7d78;
+}
+
+body #editorPage.fd #section-right-controls .channel-col-label.ch-g::before {
+  background: #75cfac;
+}
+
+body #editorPage.fd #section-right-controls .channel-col-label.ch-b::before {
+  background: #6098ff;
+}
+
+body #editorPage.fd #section-right-controls .channel-grid .control-unit {
+  display: grid;
+  grid-template-columns: minmax(65px,1fr) minmax(80px,1.6fr) 51px;
+  gap: 8px;
+  align-items: center;
+  min-height: 32px;
+}
+
+body #editorPage.fd #section-right-controls .channel-grid .control-head {
+  display: contents;
+}
+
+body #editorPage.fd #section-right-controls .channel-grid .control-head>span:first-child {
+  grid-area: 1 / 1;
+  font: 13px/1.25 var(--fd-type);
+}
+
+body #editorPage.fd #section-right-controls .channel-grid .control-val {
+  grid-area: 1 / 3;
+  min-width: 51px;
+  justify-self: end;
+}
+
+body #editorPage.fd #section-right-controls .channel-grid input[type=range] {
+  grid-area: 1 / 2;
+}
+
+body #editorPage.fd #section-right-controls .channel-grid>div:has(.ch-r) input[type=range] {
+  --fd-active: #ea746e;
+}
+
+body #editorPage.fd #section-right-controls .channel-grid>div:has(.ch-g) input[type=range] {
+  --fd-active: #61c49b;
+}
+
+body #editorPage.fd #section-right-controls .channel-grid>div:has(.ch-b) input[type=range] {
+  --fd-active: #598fff;
+}
+
+body #editorPage.fd #section-right-controls .curve-box {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5/3;
+  margin: 0;
+  padding: 0;
+  background: #0d0f13 linear-gradient(transparent 49.8%,#373d46 50%,transparent 50.3%);
+  border: 1px solid #343a43;
+  overflow: visible;
+}
+
+body #editorPage.fd #section-right-controls #curveSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  overflow: visible;
+}
+
+body #editorPage.fd #section-right-controls #curvePath {
+  stroke: #89b9ff;
+  stroke-width: 1.8;
+}
+
+body #editorPage.fd #section-right-controls #curveSvg rect[data-point] {
+  fill: #1557c8;
+  stroke: #e1efff;
+  stroke-width: 1.5;
+}
+
+body #editorPage.fd #section-right-controls .advBlock .advGroup {
+  display: flex;
+  flex-flow: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+body #editorPage.fd #section-right-controls .advBlock .advGraph {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 1px solid var(--fd-edge);
+}
+
+@container deskTools (min-width:400px) {
+  body #editorPage.fd #section-right-controls .panel-block>.panel-body {
+    padding-left: 22px;
+    padding-right: 20px;
+    gap: 17px;
+  }
+
+  body #editorPage.fd #section-right-controls :is(.module-note,.desc-text,.ppHelp,.dr-hint) {
+    font-size: 13px;
+  }
+
+}
+@container deskTools (max-width:305px) {
+  body #editorPage.fd #section-right-controls .panel-block>.panel-body {
+    padding-inline: 12px;
+  }
+
+  body #editorPage.fd #section-right-controls .channel-grid .control-unit {
+    grid-template-columns: 1fr 1.25fr 50px;
+    gap: 6px;
+  }
+
+  body #editorPage.fd #section-right-controls .panel-block>.panel-header {
+    padding-left: 12px;
+  }
+
+  body #editorPage.fd #section-right-controls .panel-block .panel-title {
+    font-size: 14px;
+  }
+
+  body #editorPage.fd #section-right-controls :is(.control-head,.dr-label) {
+    font-size: 13px;
+  }
+
+}

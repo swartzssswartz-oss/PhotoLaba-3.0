@@ -1,0 +1,663 @@
+/* Каталог и карточка активной эмульсии */
+body #editorPage.fd .fd-layout #section-presets {
+  grid-area: films;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--fd-edge);
+  background: #111215;
+  container: filmShelf / inline-size;
+}
+
+body #editorPage.fd #section-presets .fd-library-top {
+  gap: 5px;
+  padding-left: 15px;
+  padding-right: 8px;
+}
+
+body #editorPage.fd #section-presets .fd-library-top h2 {
+  margin: 0 5px;
+}
+
+body #editorPage.fd #section-presets .fd-library-top #btnSavePreset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 30px;
+  width: 30px;
+  min-height: 30px;
+  height: 30px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #adb6c4;
+  opacity: 1;
+  cursor: pointer;
+}
+
+body #editorPage.fd #section-presets .fd-library-top #btnSavePreset:hover {
+  background: #252831;
+  color: #f1f3f5;
+}
+
+body #editorPage.fd #section-presets .fd-film-info {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: none;
+  gap: 7px;
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid #2c3340;
+  background: #151c28;
+  min-width: 0;
+}
+
+body #editorPage.fd #section-presets .preset-tools {
+  position: static;
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+body #editorPage.fd #section-presets .preset-tools .panel-block.panel-block--compact {
+  display: block;
+  box-sizing: border-box;
+  position: static;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--fd-text);
+  overflow: visible;
+}
+
+body #editorPage.fd #section-presets .preset-tools .panel-title,body #editorPage.fd #section-presets .preset-tools .panel-block::before,body #editorPage.fd #section-presets .preset-tools .panel-block::after {
+  display: none!important;
+}
+
+body #editorPage.fd #section-presets .preset-tools .stock-card {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+  font: 600 17px/1.2 var(--fd-type);
+  letter-spacing: -.03em;
+  margin: 0;
+  color: #dce9ff;
+  padding: 0 0 4px;
+  min-height: 25px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+body #editorPage.fd #section-presets .preset-tools .stock-card:hover {
+  color: #9ac3ff;
+}
+
+body #editorPage.fd #section-presets .preset-tools #presetDesc {
+  display: -webkit-box;
+  min-height: 0;
+  max-height: 34px;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  margin: 2px 0 0;
+  letter-spacing: 0;
+  color: #98aac6;
+  font: 12px/1.4 var(--fd-type);
+  text-transform: none;
+}
+
+body #editorPage.fd #section-presets #stock-tools {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  gap: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+body #editorPage.fd #section-presets #stock-tools .stock-strength {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) 43px;
+  align-items: center;
+  column-gap: 9px;
+  gap: 8px;
+  min-height: 28px;
+  min-width: 0;
+  margin: 0;
+  color: #ced8e8;
+  font: 12px/1 var(--fd-type);
+  white-space: nowrap;
+}
+
+body #editorPage.fd #section-presets #stock-tools .stock-strength input[type=range] {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 25px;
+  --fd-knob: 12px;
+  --fd-active: #75aaff;
+  --fd-slider-bg: #475061;
+}
+
+body #editorPage.fd #section-presets #stock-tools .stock-strength output {
+  width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 25px;
+  font: 13px/1 var(--fd-mono);
+  letter-spacing: 0;
+  color: #a8ccff;
+  cursor: pointer;
+}
+
+body #editorPage.fd #section-presets .findFilm {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: stretch;
+  min-width: 0;
+  width: auto;
+  height: 36px;
+  min-height: 36px;
+  gap: 7px;
+  flex: none;
+  margin: 12px 12px 8px;
+  padding: 0 8px;
+  border: 1px solid #32363e;
+  background: #191b1f;
+  color: #8f98aa;
+  overflow: hidden;
+}
+
+body #editorPage.fd #section-presets .findFilm:focus-within {
+  border-color: #477ddb;
+  background: #171f2c;
+  color: #c8dcf6;
+}
+
+body #editorPage.fd #section-presets .findFilm .fd-icon {
+  width: 16px;
+  height: 16px;
+}
+
+body #editorPage.fd #section-presets .findFilm #findFilm {
+  display: block;
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0 3px;
+  appearance: none;
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+  border: 0;
+  color: #e2eaf3;
+  letter-spacing: 0;
+  text-transform: none;
+  font: 13px/1.25 var(--fd-type);
+}
+
+body #editorPage.fd #section-presets .findFilm #findFilm::placeholder {
+  color: #858d9b;
+}
+
+body #editorPage.fd #section-presets .findFilm #findFilm::-webkit-search-cancel-button {
+  display: none;
+}
+
+body #editorPage.fd #section-presets .findFilm #clearFilm {
+  display: flex;
+  flex: none;
+  position: static;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: #b8c4d7;
+  min-width: 26px;
+  padding: 0;
+  height: 28px;
+  cursor: pointer;
+  font: 400 22px/1 var(--fd-type);
+}
+
+body #editorPage.fd #section-presets .fd-filter-strip {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+  flex: none;
+  padding: 0 12px 9px;
+  min-height: 38px;
+  scroll-padding-inline: 12px;
+  overscroll-behavior-inline: contain;
+  touch-action: pan-x;
+}
+
+body #editorPage.fd #section-presets .fd-filter-strip :is(.filter-group,.stock-top) {
+  display: contents;
+}
+
+body #editorPage.fd #section-presets .fd-filter-strip :is(.tab-item,button) {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 39px;
+  width: auto;
+  min-height: 29px;
+  height: 29px;
+  padding: 0 9px;
+  margin: 0;
+  opacity: 1;
+  white-space: nowrap;
+  background: #1e2025;
+  box-shadow: none;
+  border: 1px solid transparent;
+  color: #acb2bd;
+  font: 500 12px/1 var(--fd-type);
+  text-transform: none;
+  letter-spacing: 0;
+  transform: none;
+  cursor: pointer;
+}
+
+body #editorPage.fd #section-presets .fd-filter-strip button::before,body #editorPage.fd #section-presets .fd-filter-strip button::after {
+  content: none;
+}
+
+body #editorPage.fd #section-presets .fd-filter-strip :is(.tab-item.active,button[aria-pressed=true]) {
+  background: #1a335d;
+  border-color: #335c9d;
+  color: #c1dbff;
+}
+
+body #editorPage.fd #section-presets .fd-filter-strip button:hover {
+  border-color: #6385c5;
+  color: #eff5ff;
+}
+
+body #editorPage.fd #section-presets .fd-filter-strip:has(.stock-top button[aria-pressed=true]) .tab-item.active {
+  background: #1e2025;
+  border-color: transparent;
+  color: #acb2bd;
+}
+
+body #editorPage.fd #section-presets #noFilm,body #editorPage.fd #section-presets .presets-empty {
+  color: var(--fd-sub);
+  margin: 8px 15px;
+  padding: 13px 2px;
+  font: 13px/1.48 var(--fd-type);
+  text-transform: none;
+  letter-spacing: 0;
+  grid-column: 1/-1;
+}
+
+body #editorPage.fd #section-presets #presetsList {
+  display: flex;
+  position: relative;
+  flex: 1 1 0;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 0;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  max-width: none;
+  width: 100%;
+  padding: 0 5px 12px;
+  margin: 0;
+  border-top: 1px solid var(--fd-fine);
+  overflow: hidden auto;
+  overflow-anchor: none;
+  scroll-padding: 7px;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scroll-snap-type: none;
+  touch-action: pan-y;
+  background: #111215;
+}
+
+body #editorPage.fd #section-presets #presetsList .preset-row {
+  min-width: 0;
+  min-height: 59px;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 31px;
+  align-items: stretch;
+  flex: none;
+  border: 0;
+  border-bottom: 1px solid #23262b;
+  position: relative;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  gap: 0;
+  opacity: 1;
+  cursor: pointer;
+  overflow: visible;
+  transition: background-color .15s;
+}
+
+body #editorPage.fd #section-presets #presetsList .preset-row::before,body #editorPage.fd #section-presets #presetsList .preset-row::after {
+  display: none;
+  content: none;
+}
+
+body #editorPage.fd #section-presets #presetsList .preset-row.active {
+  background: #15243e;
+  color: #e3efff;
+  border-color: transparent;
+}
+
+body #editorPage.fd #section-presets #presetsList .stock-choose {
+  min-width: 0;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+  padding: 8px 0 8px 10px;
+  text-align: left;
+  font: 13px var(--fd-type);
+  text-transform: none;
+  white-space: normal;
+}
+
+body #editorPage.fd #section-presets #presetsList .stock-row canvas {
+  display: block;
+  flex: none;
+  background: #1d2129;
+  width: clamp(54px,4.2vw,78px);
+  height: 43px;
+  object-fit: contain;
+  object-position: center;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+body #editorPage.fd #section-presets #presetsList .stock-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  justify-content: center;
+  gap: 5px;
+}
+
+body #editorPage.fd #section-presets #presetsList .stock-meta strong {
+  display: block;
+  max-width: 100%;
+  color: #dce0e6;
+  letter-spacing: -.012em;
+  font: 500 13px/1.16 var(--fd-type);
+  text-transform: none;
+  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+}
+
+body #editorPage.fd #section-presets #presetsList .stock-meta small {
+  font: 11px/1.2 var(--fd-type);
+  color: #9098a7;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+body #editorPage.fd #section-presets #presetsList .active .stock-meta strong {
+  color: #cee3ff;
+  font-weight: 600;
+}
+
+body #editorPage.fd #section-presets #presetsList .active .stock-meta small {
+  color: #a3bada;
+}
+
+body #editorPage.fd #section-presets #presetsList .stock-fav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #7a818e;
+  font: 18px/1 var(--fd-type);
+  background: none;
+  min-width: 0;
+  width: 100%;
+  cursor: pointer;
+}
+
+body #editorPage.fd #section-presets #presetsList .stock-fav[aria-pressed=true] {
+  color: #8ebaff;
+}
+
+body #editorPage.fd #section-presets #presetsList .stock-row .stock-fav:hover {
+  color: #c6deff;
+}
+
+body #editorPage.fd #section-presets #presetsList .preset-row:not(.stock-row) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 9px 8px 13px;
+  min-height: 52px;
+}
+
+body #editorPage.fd #section-presets #presetsList .preset-row:not(.stock-row) .preset-name {
+  color: var(--fd-text);
+  font: 500 14px/1.3 var(--fd-type);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+body #editorPage.fd #section-presets #presetsList .preset-del-btn {
+  border: 1px solid var(--fd-edge);
+  color: #c0c7d4;
+  min-width: 32px;
+  height: 32px;
+  background: #15171b;
+  font-size: 17px;
+}
+
+body #editorPage.fd #section-presets #presetsList .preset-del-btn:hover {
+  background: #492120;
+  border-color: #8c4846;
+}
+
+body #editorPage.fd #section-presets .fd-film-foot {
+  background: #15171b;
+  padding: 8px 13px;
+  border-top: 1px solid var(--fd-edge);
+  flex: none;
+}
+
+body #editorPage.fd #section-presets .stock-keep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #bac1cc;
+  margin: 0;
+  min-height: 25px;
+  font: 12px/1.3 var(--fd-type);
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+body #editorPage.fd #section-presets .stock-keep input {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--fd-blue);
+  cursor: pointer;
+}
+
+@media (hover:hover) {
+  body #editorPage.fd #section-presets #presetsList .preset-row:not(.active):hover {
+    background: #1d2026;
+  }
+
+  body #editorPage.fd #section-presets #presetsList .preset-row.active:hover {
+    background: #1b2d4c;
+  }
+
+}
+/* Сетка на том же списке, без повторной генерации превью */
+body #editorPage.fd #section-presets.fd-grid #presetsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(102px,1fr));
+  grid-auto-flow: row;
+  align-content: start;
+  gap: 8px;
+  padding: 9px;
+}
+
+body #editorPage.fd #section-presets.fd-grid #presetsList .stock-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  min-height: 0;
+  border: 1px solid #2b2e35;
+  overflow: hidden;
+}
+
+body #editorPage.fd #section-presets.fd-grid #presetsList .stock-row.active {
+  border-color: #4c88f4;
+}
+
+body #editorPage.fd #section-presets.fd-grid #presetsList .stock-choose {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body #editorPage.fd #section-presets.fd-grid #presetsList .stock-choose canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+  background: #090b0e;
+}
+
+body #editorPage.fd #section-presets.fd-grid #presetsList .stock-meta {
+  padding: 7px 8px 9px;
+  justify-content: flex-start;
+  align-items: stretch;
+  flex: 1;
+  gap: 4px;
+}
+
+body #editorPage.fd #section-presets.fd-grid #presetsList .stock-meta strong {
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+body #editorPage.fd #section-presets.fd-grid #presetsList .stock-meta small {
+  font-size: 10px;
+}
+
+body #editorPage.fd #section-presets.fd-grid #presetsList .stock-fav {
+  position: absolute;
+  inset: 3px 3px auto auto;
+  width: 29px;
+  height: 29px;
+  background: #101318d9;
+  color: #d1d4de;
+}
+
+body #editorPage.fd #section-presets.fd-grid #presetsList .stock-fav[aria-pressed=true] {
+  color: #99bfff;
+  background: #102852;
+}
+
+@container filmShelf (max-width:263px) {
+  body #editorPage.fd #section-presets .fd-library-top .fd-number {
+    display: none;
+  }
+
+  body #editorPage.fd #section-presets .fd-library-top {
+    gap: 2px;
+    padding: 0 7px 0 11px;
+  }
+
+  body #editorPage.fd #section-presets .fd-library-top h2 {
+    margin: 0;
+  }
+
+  body #editorPage.fd #section-presets #presetsList .stock-row canvas {
+    width: 48px;
+    height: 40px;
+  }
+
+  body #editorPage.fd #section-presets .fd-film-info {
+    padding: 11px 12px;
+  }
+
+}
+@media (max-height:705px) {
+  body #editorPage.fd #section-presets .preset-tools #presetDesc {
+    display: none;
+  }
+
+  body #editorPage.fd #section-presets .fd-film-info {
+    padding: 7px 13px;
+    gap: 2px;
+  }
+
+  body #editorPage.fd #section-presets .findFilm {
+    margin-top: 8px;
+    margin-bottom: 6px;
+  }
+
+  body #editorPage.fd #section-presets .fd-film-foot {
+    padding-block: 5px;
+  }
+
+}

@@ -1,0 +1,80 @@
+/* Keep the catalogue compact enough to scan next to the photograph. */
+body #editorPage #section-presets .preset-tools .panel-block--compact{padding:11px 14px 12px;min-height:0}
+body #editorPage #section-presets .preset-tools .panel-title{margin:0;letter-spacing:.09em}
+body #editorPage #section-presets .stock-card{display:block;background:none;border:0;padding:0;width:100%;margin:6px 0 5px;color:#111;text-align:left;font:800 17px/1.08 Arial,sans-serif;letter-spacing:-.035em;cursor:pointer}
+body #editorPage #section-presets .stock-card:hover{color:#134fb4}
+body #editorPage #section-presets #presetDesc{margin:0;font:12px/1.35 Arial,sans-serif;-webkit-line-clamp:3;min-height:32px}
+body #editorPage #section-presets #btnSavePreset{height:34px;min-height:34px;padding-block:0}
+#stock-tools{display:flex;flex-direction:column;gap:8px;padding:10px 12px;flex:none;border-bottom:1px solid #303237;background:#0c0d0f}
+#stock-tools .stock-top{display:flex;gap:3px}
+#stock-tools button,#stock-dialog button{font:12px Arial,sans-serif;padding:6px 8px;background:#17191e;border:1px solid #353940;color:#eaedf5;min-height:32px;border-radius:0;cursor:pointer}
+#stock-tools button{flex:1 1 auto;font-size:11px;white-space:nowrap;padding:4px;min-height:29px}
+#stock-tools button:hover,#stock-dialog button:hover{border-color:#6e99ed;background:#172951}
+#stock-tools button[aria-pressed=true],#stock-dialog .stock-bar button{background:#1557cb;border-color:#3376e7;color:white}
+#stock-tools .stock-strength,#stock-tools .stock-keep{display:flex;align-items:center;gap:7px;text-transform:none;letter-spacing:0;margin:0;font:12px Arial,sans-serif;color:#dee2e9;white-space:nowrap}
+#stock-tools .stock-keep{cursor:pointer;color:#bdc4d1}
+#stock-tools input[type=checkbox]{margin:0;accent-color:#1660e0;width:14px;height:14px}
+#stock-tools .stock-strength input[type=range]{flex:1;width:0;min-width:0;margin:0;height:20px}
+#stock-tools output{font:12px var(--mono,monospace);color:#9cbeff;min-width:35px;text-align:right}
+body #editorPage #presetsList .stock-row{display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:0;padding:0;flex:none;min-height:61px;cursor:pointer;animation:none;transform:none;opacity:1}
+body #editorPage #presetsList .stock-row:before{display:none}
+body #editorPage #presetsList .stock-row[hidden]{display:none!important}
+#presetsList .stock-row button{border:0;border-radius:0;margin:0;cursor:pointer;background:none;color:#f3f3f4;text-align:left}
+#presetsList .stock-row .stock-choose{display:flex;align-items:center;gap:10px;min-width:0;padding:8px 0 8px 12px}
+#presetsList .stock-row canvas{width:clamp(51px,4.4vw,74px);height:43px;object-fit:contain;background:#1a1b1e;flex:none;display:block}
+#presetsList .stock-row .stock-meta{display:flex;flex-direction:column;min-width:0;gap:5px}
+#presetsList .stock-row strong{font:700 12.5px/1.12 Arial,sans-serif;overflow-wrap:anywhere}
+#presetsList .stock-row small{color:#a5acba;font:11px/1.2 Arial,sans-serif}
+#presetsList .stock-row .stock-fav{font:18px/1 Arial;color:#9297a2;text-align:center;padding:0;align-self:stretch}
+#presetsList .stock-row.active :is(small,.stock-fav),#presetsList .stock-row .stock-fav[aria-pressed=true],#presetsList .stock-row .stock-fav:hover{color:white}
+.stock-hover{position:fixed;pointer-events:none;background:#1b1c1e;z-index:15;overflow:hidden}
+.stock-hover[hidden]{display:none}
+.stock-hover canvas{display:block;width:100%;height:100%;object-fit:contain}
+.stock-hover span{position:absolute;left:10px;bottom:10px;padding:7px 10px;background:#104ab8;color:#fff;font:12px Arial}
+#stock-dialog{color:#eef1f7;font:13px/1.4 Arial;background:#0c0d0f;margin:auto;padding:0;max-width:none;max-height:none;overflow:hidden;border:1px solid #343840;width:min(530px,96vw)}
+#stock-dialog[open]{display:flex;flex-direction:column;max-height:94dvh}
+#stock-dialog::backdrop{background:#020305ed}
+#stock-dialog .stock-head,#stock-dialog .stock-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#stock-dialog .stock-head{padding:10px 14px;border-bottom:1px solid #353941;flex:none}
+#stock-dialog .stock-head strong{font:700 20px/1.1 Arial;letter-spacing:-.035em}
+#stock-dialog .stock-body{overflow:auto;scrollbar-width:thin;padding:15px 18px}
+#stock-dialog .stock-kind,#stock-dialog .stock-foot{font:12px/1.35 var(--mono,monospace);color:#a5c6ff}
+#stock-dialog .stock-curve{width:100%;height:auto;display:block;margin-bottom:5px}
+#stock-dialog .stock-chips{display:flex;height:35px;margin:14px 0 5px}
+#stock-dialog .stock-chips i{flex:1}
+#stock-dialog small{display:block;color:#adb4c1;font:12px/1.4 Arial}
+#stock-dialog dl{display:grid;grid-template-columns:38% 1fr;gap:0}
+#stock-dialog :is(dt,dd){border-top:1px solid #343840;margin:0;padding:7px 0}
+#stock-dialog dt{color:#aab0bd}
+#stock-dialog .stock-ref{white-space:pre-line;font-size:12px;color:#c4d9ff}
+#stock-dialog .stock-actions{margin-top:14px}
+#stock-dialog[data-mode=compare]{height:94dvh;width:min(96vw,1600px)}
+#stock-dialog .stock-grid{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));flex:1;min-height:0;gap:8px;padding:10px}
+#stock-dialog .stock-slot{display:flex;flex-direction:column;min-width:0;min-height:0;gap:4px}
+#stock-dialog .stock-slot>button{height:0;min-height:0;flex:1;display:block;padding:3px;background:#1c1d20}
+#stock-dialog .stock-slot canvas{display:block;width:100%;height:100%;object-fit:contain}
+#stock-dialog .stock-bar{display:flex;gap:4px;flex:none}
+#stock-dialog select{min-width:0;flex:1;color:#fff;background:#17191e;appearance:auto;border:1px solid #393c43;padding:5px;font:600 12px Arial;border-radius:0}
+#stock-dialog .stock-foot{padding:3px 12px 10px}
+@media(max-width:900px),(max-height:650px){
+ body #editorPage #section-presets.mobile-active{overflow-y:auto}
+ body #editorPage #section-presets #presetDesc,body #editorPage #section-presets .preset-tools .panel-title{display:none}
+ body #editorPage #section-presets .preset-tools .panel-block--compact{padding:7px 10px}
+ body #editorPage #section-presets .preset-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;flex:none}
+ body #editorPage #section-presets .stock-card{font-size:13px;margin:0}
+ body #editorPage #section-presets #btnSavePreset{font-size:10px;padding-left:7px;padding-right:7px;white-space:normal}
+ #stock-tools{gap:5px;padding:6px 10px}
+ #stock-tools .stock-top{width:100%}
+ #stock-tools .stock-keep{font-size:11px}
+ body #editorPage #section-presets #presetsList{min-height:112px}
+}
+@media(max-width:650px){
+ #stock-dialog[data-mode=compare]{width:100vw;height:100dvh;max-height:100dvh}
+ #stock-dialog .stock-bar{flex-direction:column}
+ #stock-dialog .stock-grid{gap:5px;padding:5px}
+ #stock-dialog select{width:100%;font-size:11px;min-height:34px}
+ #stock-dialog .stock-head strong{font-size:16px}
+ #stock-dialog .stock-foot{font-size:11px}
+ #stock-dialog .stock-body{padding:12px}
+}
+@media(max-height:480px){#stock-dialog .stock-foot{display:none}#stock-dialog .stock-head{padding:4px 8px}}

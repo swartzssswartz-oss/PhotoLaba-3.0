@@ -1,0 +1,909 @@
+/* Узкие рабочие окна и горизонтальные телефоны */
+body #editorPage.fd:is([data-mode=split],[data-mode=side]):not(.focused) .fd-layout {
+  grid-template-areas: "stage tools rail";
+  grid-template-columns: minmax(0,1fr) var(--fd-inspector-width) var(--fd-rail);
+  grid-template-rows: minmax(0,1fr);
+}
+
+body #editorPage.fd:is([data-mode=split],[data-mode=side])[data-films=open]:not(.focused) .fd-layout {
+  grid-template-areas: "stage films rail";
+  grid-template-columns: minmax(0,1fr) var(--fd-panel) var(--fd-rail);
+}
+
+body #editorPage.fd:is([data-mode=split],[data-mode=side]) #section-presets {
+  border: 0;
+  border-left: 1px solid var(--fd-edge);
+}
+
+body #editorPage.fd:is([data-mode=split],[data-mode=side]) .fd-films-toggle {
+  display: none;
+}
+
+body #editorPage.fd:is([data-mode=split],[data-mode=side]) .fd-rail {
+  padding-top: 5px;
+  gap: 2px;
+}
+
+body #editorPage.fd[data-mode=split] .fd-section {
+  height: clamp(46px,7.95vh,64px);
+  min-height: 46px;
+}
+
+body #editorPage.fd[data-mode=split] .fd-rail .fd-section .fd-icon {
+  width: 20px;
+  height: 20px;
+}
+
+body #editorPage.fd[data-mode=split] .fd-head .fd-file span {
+  display: none;
+}
+
+body #editorPage.fd[data-mode=split] .fd-head .fd-brand {
+  padding-right: 12px;
+  margin-right: 4px;
+}
+
+@media (max-width:1110px) {
+  body #editorPage.fd .fd-head {
+    gap: 9px;
+    padding-inline: 8px;
+  }
+
+  body #editorPage.fd .fd-head #btnBatch,body #editorPage.fd .fd-head .fd-open-raw {
+    display: none!important;
+  }
+
+  body #editorPage.fd .fd-head .fd-actions {
+    gap: 3px;
+  }
+
+  body #editorPage.fd .fd-head .fd-file {
+    gap: 6px;
+  }
+
+  body #editorPage.fd .fd-head #btnReset {
+    display: none!important;
+  }
+
+}
+@media (max-width:920px) {
+  body #editorPage.fd .fd-head .fd-file {
+    display: none;
+  }
+
+  body #editorPage.fd .fd-head .fd-brand {
+    font-size: 18px;
+    gap: 3px;
+  }
+
+  body #editorPage.fd .fd-head .fd-leading {
+    gap: 2px;
+  }
+
+  body #editorPage.fd .fd-head #btnExport {
+    padding: 0 12px;
+  }
+
+}
+body #editorPage.fd[data-mode="side"] {
+  --fd-header: 44px;
+  --fd-rail: 58px;
+  --fd-pad: 13px;
+  --fd-heading: 41px;
+
+  --fd-knob: 18px;
+  --fd-track: 3px;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-head .fd-brand {
+  display: none;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-head :is(.btn,.fd-button,#btnMoreMenu) {
+  min-height: 35px;
+  height: 35px;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-head .fd-file {
+  flex: 0 1 100px;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-head #btnHeaderUpload {
+  margin-left: 2px;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-rail .fd-section {
+  min-height: 48px;
+  height: 50px;
+  padding: 4px 0;
+  gap: 4px;
+  font-size: 10px;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-rail .fd-section .fd-icon {
+  width: 18px;
+  height: 18px;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-rail .fd-section .fd-caption {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-layout .viewport-stage {
+  grid-template-areas: "info" "picture" "proof";
+  grid-template-rows: 36px minmax(0,1fr) 42px;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-layout .viewport-stage .status-bar {
+  display: none!important;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-layout .viewport-stage #canvasContainer :is(#filmCanvas,.labBefore) {
+  width: calc(100% - 16px);
+  height: calc(100% - 12px);
+}
+
+body #editorPage.fd[data-mode="side"] :is(.fd-library-top,.fd-heading) {
+  gap: 8px;
+  padding: 0 7px 0 11px;
+}
+
+body #editorPage.fd[data-mode="side"] :is(.fd-library-top,.fd-heading) h2 {
+  font-size: 17px;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-number {
+  font-size: 11px;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-stage-strip {
+  padding-inline: 4px;
+  gap: 2px;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-layout #canvasContainer .hist {
+  top: 7px;
+  right: 7px;
+  width: min(226px,94%);
+}
+
+body #editorPage.fd[data-mode="side"] .fd-layout .hist canvas {
+  height: 62px;
+}
+
+body #editorPage.fd[data-mode="side"] #section-right-controls .panel-block>.panel-header {
+  padding: 6px 8px 2px 12px;
+  min-height: 35px;
+}
+
+body #editorPage.fd[data-mode="side"] #section-right-controls .panel-block>.panel-body {
+  padding-top: 6px;
+  gap: 10px;
+}
+
+body #editorPage.fd[data-mode="side"] #section-right-controls :is(.control-val,.dr-label output) {
+  min-height: 31px;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-layout #section-right-controls input[type=range] {
+  height: 31px;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-layout #uploadOverlay {
+  padding: 8px;
+  gap: 6px;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-layout #uploadOverlay::before {
+  display: none;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-layout #uploadOverlay .upload-caption {
+  display: none;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-layout #uploadOverlay .btn {
+  min-height: 35px;
+  padding: 6px 12px;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-layout #uploadOverlay #btnCenterUpload {
+  min-height: 38px;
+}
+
+@media (max-width:700px) and (orientation:landscape) {
+  body #editorPage.fd[data-mode="side"] .fd-head #labPlus .fd-caption {
+    display: none;
+  }
+
+  body #editorPage.fd[data-mode="side"] .fd-head .fd-history {
+    margin-right: 0;
+  }
+
+  body #editorPage.fd[data-mode="side"] .fd-head #btnHeaderUpload .labCaption {
+    display: none;
+  }
+
+  body #editorPage.fd[data-mode="side"] .fd-head #btnHeaderUpload {
+    padding-inline: 7px;
+  }
+
+  body #editorPage.fd[data-mode="side"] .fd-zoom .fd-zoom-label {
+    min-width: 57px;
+  }
+
+  body #editorPage.fd[data-mode="side"] .fd-stage-strip .fd-button {
+    padding: 0 3px;
+    min-width: 26px;
+  }
+
+  body #editorPage.fd[data-mode="side"] .fd-layout .proof button {
+    min-width: 29px;
+  }
+
+}
+/* Панель снизу. Фото, рукоятка и список занимают независимые строки. */
+body #editorPage.fd[data-mode="phone"] {
+  --fd-header: 52px;
+  --fd-rail: 62px;
+  --fd-pad: 17px;
+  --fd-knob: 19px;
+  --fd-track: 3px;
+  --fd-heading: 44px;
+
+  --fd-sheet: 40dvh;
+  --fd-layer-height: var(--fd-sheet);
+  --fd-handle-height: 20px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-head {
+  gap: 4px;
+  padding: 0 7px 0 5px;
+  justify-content: space-between;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-head .fd-brand {
+  display: none;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-head .fd-leading,body #editorPage.fd[data-mode="phone"] .fd-head .fd-actions {
+  gap: 1px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-head .fd-history {
+  gap: 0;
+  margin-right: 0;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-head :is(.btn,.fd-button,#btnMoreMenu) {
+  padding: 0 8px;
+  min-height: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-head :is(#btnHeaderUpload,#btnExport) {
+  padding: 0 12px;
+  min-width: 40px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-head :is(#btnBackToHome,#btnUndo,#btnRedo,.fd-search,#btnMoreMenu) {
+  min-width: 38px;
+  width: 38px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-head #labPlus {
+  min-width: 38px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-head .labIcon,body #editorPage.fd[data-mode="phone"] .fd-head .fd-icon {
+  width: 19px;
+  height: 19px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-head .fd-file {
+  display: none;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-head :is(#btnBatch,#btnReset,.fd-open-raw) {
+  display: none!important;
+}
+
+body #editorPage.fd[data-mode="phone"]:not(.focused) .fd-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr) var(--fd-handle-height) var(--fd-layer-height) var(--fd-rail);
+  grid-template-areas: "stage" "handle" "sheet" "rail";
+  height: auto;
+  min-height: 0;
+  flex: 1 1 0;
+  overflow: hidden;
+  gap: 0;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout .viewport-stage {
+  grid-template-rows: 34px minmax(0,1fr) 42px;
+  grid-template-areas: "info" "picture" "proof";
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--fd-plane);
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout .viewport-stage .status-bar {
+  display: none!important;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-stage-strip {
+  gap: 3px;
+  padding: 0 9px;
+  background: #0e1013;
+  border: 0;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-stage-strip .fd-current {
+  max-width: 60%;
+  text-align: left;
+  display: block;
+  overflow: hidden;
+  flex: 1 1 auto;
+  font-size: 12px;
+  min-height: 30px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-stage-strip .fd-zoom {
+  flex: 0 0 auto;
+  margin-left: auto;
+  margin-right: 0;
+  gap: 0;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-stage-strip :is(.fd-right-toggle,.fd-films-toggle,.fd-pixels) {
+  display: none;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-zoom .fd-button {
+  min-width: 35px;
+  min-height: 33px;
+  height: 33px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-zoom .fd-zoom-label {
+  font-size: 11px;
+  min-width: 62px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout .viewport-stage #canvasContainer :is(#filmCanvas,.labBefore) {
+  width: calc(100% - 10px);
+  height: calc(100% - 8px);
+}
+
+body #editorPage.fd[data-mode="phone"].focused .fd-layout .viewport-stage #canvasContainer :is(#filmCanvas,.labBefore) {
+  width: 100%;
+  height: 100%;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout .fd-proof-belt {
+  background: #0f1013;
+  min-width: 0;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout .viewport-stage .proof {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  gap: 1px;
+  padding: 0 4px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout .proof button {
+  display: flex;
+  flex: 1 1 44px;
+  flex-direction: row;
+  min-height: 38px;
+  height: 38px;
+  min-width: 39px;
+  padding: 0 6px;
+  gap: 5px;
+  font-size: 12px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout .proof button svg.labIcon {
+  height: 19px;
+  width: 19px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout .proof button:not(#compare) .labCaption {
+  display: none;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout .proof #compare {
+  flex: 1 0 108px;
+  max-width: 151px;
+  height: 35px;
+  min-height: 35px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout #canvasContainer .hist {
+  width: 214px;
+  right: 5px;
+  top: 5px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout #canvasContainer .hist canvas {
+  height: 74px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout .hist button {
+  min-height: 32px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout .hist .hist-hd {
+  padding: 3px 5px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout .fd-shot {
+  top: 9px;
+  min-height: 32px;
+  padding: 6px 10px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-handle {
+  display: flex;
+  grid-area: handle;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  height: 100%;
+  width: 100%;
+  background: #15171b;
+  border-block: 1px solid #252830;
+  touch-action: none;
+  user-select: none;
+  cursor: row-resize;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-handle span {
+  width: 49px;
+  height: 4px;
+  border-radius: 3px;
+  background: #595e69;
+  transition: width .16s,background .16s;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-handle:is(:active,:focus-visible) span {
+  background: #81aeff;
+  width: 68px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-inspector,body #editorPage.fd[data-mode="phone"] .fd-layout #section-presets {
+  grid-area: sheet;
+  min-height: 0;
+  width: 100%;
+  max-height: none;
+  min-width: 0;
+  align-self: stretch;
+  overflow: hidden;
+  border: 0;
+  height: 100%;
+  padding-bottom: 0;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1 1 0;
+  scrollbar-gutter: auto;
+  scroll-padding-block: 9px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout .fd-resizer {
+  display: none;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout .fd-heading {
+  padding: 0 10px 0 var(--fd-pad);
+  gap: 8px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout :is(.fd-library-top,.fd-heading) h2 {
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-heading-actions {
+  gap: 2px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout :is(.fd-library-top,.fd-heading) .fd-button {
+  display: inline-flex;
+  width: 39px;
+  min-width: 39px;
+  height: 39px;
+  min-height: 39px;
+  align-items: center;
+  justify-content: center;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout :is(.fd-library-top,.fd-heading) .fd-button .fd-icon {
+  width: 18px;
+  height: 18px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout .fd-rail {
+  grid-area: rail;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0;
+  border: 0;
+  border-top: 1px solid #363940;
+  overflow: auto hidden;
+  background: #0e1013;
+  padding: 0 3px;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 6px;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-rail .fd-section {
+  min-height: 0;
+  height: 100%;
+  width: auto;
+  min-width: 66px;
+  flex: 1 0 66px;
+  gap: 5px;
+  font-size: 11px;
+  padding: 0 2px;
+  scroll-snap-align: start;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-rail .fd-section .fd-icon {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.7;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-rail .fd-section[aria-pressed=true] {
+  color: #c1d8ff;
+  background: #132441;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-rail .fd-section[data-group=pins] {
+  margin: 0;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls .panel-block>.panel-header {
+  min-height: 35px;
+  padding: 4px 10px 0 var(--fd-pad);
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls .panel-block .panel-title {
+  font-size: 14px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls .panel-block>.panel-body {
+  gap: 12px;
+  padding: 6px var(--fd-pad) 22px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls .control-unit {
+  gap: 0;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls :is(.control-val,.dr-label output) {
+  min-height: 34px;
+  min-width: 61px;
+  padding: 5px 9px;
+  font-size: 14px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls :is(.control-head,.dr-label) {
+  min-height: 34px;
+  font-size: 14px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls input[type=range] {
+  height: 34px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls :is(input[type=text],.labField,.btn,.checkbox-label) {
+  min-height: 43px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls input[type=text] {
+  font-size: 16px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls .panel-reset-btn,body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls .fd-help {
+  min-height: 34px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls .channel-grid .control-unit {
+  grid-template-columns: 70px minmax(76px,1fr) 60px;
+  column-gap: 11px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls .curve-box {
+  max-width: 380px;
+  align-self: center;
+}
+
+body #editorPage.fd[data-mode="phone"].fd-minimized {
+  --fd-layer-height: 0px;
+  --fd-handle-height: 25px;
+}
+
+body #editorPage.fd[data-mode="phone"].fd-minimized .fd-layout :is(.fd-inspector,#section-presets) {
+  display: none!important;
+}
+
+body #editorPage.fd[data-mode="phone"].fd-minimized .fd-layout .fd-handle span {
+  background: #598bd9;
+}
+
+body #editorPage.fd[data-mode="phone"].fd-minimized .fd-layout .fd-handle:after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 10px;
+  width: 7px;
+  height: 7px;
+  transform: rotate(-45deg);
+  border: solid #929baa;
+  border-width: 1px 1px 0 0;
+}
+
+body #editorPage.fd[data-mode="phone"].fd-small-sheet .fd-layout .fd-heading {
+  display: none;
+}
+
+body #editorPage.fd[data-mode="phone"].fd-small-sheet .fd-layout #section-right-controls .panel-block>.panel-header {
+  padding-top: 3px;
+}
+
+body #editorPage.fd[data-mode="phone"].focused .fd-layout {
+  display: grid;
+  grid-template-areas: "stage";
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr);
+}
+
+body #editorPage.fd[data-mode="phone"].focused .fd-layout .viewport-stage {
+  grid-template-rows: 36px minmax(0,1fr) 46px;
+}
+
+body #editorPage.fd[data-mode="phone"].focused .fd-layout .fd-handle {
+  display: none;
+}
+
+body #editorPage.fd[data-mode="phone"].fd-keyboard:not(.focused) .fd-layout {
+  grid-template-rows: minmax(0,1fr) 0 minmax(0,2fr) 0;
+}
+
+body #editorPage.fd[data-mode="phone"].fd-keyboard :is(.fd-rail,.fd-handle,.fd-heading) {
+  visibility: hidden;
+}
+
+body #editorPage.fd[data-mode="phone"].fd-keyboard .fd-layout .viewport-stage {
+  grid-template-areas: "picture";
+  grid-template-rows: minmax(0,1fr);
+}
+
+body #editorPage.fd[data-mode="phone"].fd-keyboard .viewport-stage :is(.fd-proof-belt,.fd-stage-strip) {
+  display: none;
+}
+
+@media (max-width:605px) {
+  body #editorPage.fd[data-mode="phone"] .fd-head #labPlus span,body #editorPage.fd[data-mode="phone"] .fd-head #btnHeaderUpload .labCaption {
+    display: none;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-head #labPlus,body #editorPage.fd[data-mode="phone"] .fd-head #btnHeaderUpload {
+    padding: 0;
+    min-width: 38px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-head :is(#btnBackToHome,#btnUndo,#btnRedo,.fd-search,#btnMoreMenu) {
+    min-width: 35px;
+    width: 35px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-layout #uploadOverlay .upload-caption {
+    display: none;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-layout #uploadOverlay {
+    padding: 8px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-layout #uploadOverlay::before {
+    width: 52px;
+    height: 33px;
+    margin: 0;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-layout #uploadOverlay .btn {
+    padding: 6px 10px;
+    min-height: 36px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-layout #uploadOverlay #btnCenterUpload {
+    min-height: 38px;
+  }
+
+}
+@media (max-width:395px) {
+  body #editorPage.fd[data-mode="phone"] .fd-head #btnExport .labIcon {
+    display: none;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-head #btnExport {
+    min-width: 0;
+    padding: 0 9px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-head #labPlus {
+    min-width: 34px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-head :is(#btnBackToHome,#btnUndo,#btnRedo,.fd-search,#btnMoreMenu) {
+    min-width: 33px;
+    width: 33px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-head :is(.fd-leading,.fd-actions) {
+    gap: 0;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-head .fd-icon,body #editorPage.fd[data-mode="phone"] .fd-head .labIcon {
+    width: 18px;
+    height: 18px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-head .fd-history {
+    gap: 0;
+  }
+
+}
+@media (max-width:345px) {
+  body #editorPage.fd[data-mode="phone"] .fd-head #btnExport .labIcon {
+    display: block;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-head #btnExport .labCaption {
+    display: none;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-head #btnExport {
+    width: 35px;
+    padding: 0;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-head #btnHeaderUpload {
+    min-width: 33px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-head #labPlus {
+    border-color: transparent;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-rail .fd-section {
+    flex-basis: 61px;
+    min-width: 61px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-layout .proof #compare {
+    flex-basis: 93px;
+  }
+
+}
+@media (max-height:700px) {
+  body #editorPage.fd[data-mode="phone"] {
+    --fd-header: 45px;
+    --fd-rail: 53px;
+    --fd-handle-height: 17px;
+
+    --fd-heading: 39px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-layout .viewport-stage {
+    grid-template-rows: 30px minmax(0,1fr) 38px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-layout .proof button {
+    min-height: 34px;
+    height: 34px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-layout #uploadOverlay::before {
+    display: none;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-layout #canvasContainer .hist canvas {
+    height: 52px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-heading .fd-number {
+    font-size: 12px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-rail .fd-section {
+    gap: 4px;
+    font-size: 10px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-rail .fd-section .fd-icon {
+    width: 19px;
+    height: 19px;
+  }
+
+}
+@media (min-width:610px) {
+  body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls .panel-block>.panel-body,body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls .advGroup {
+    gap: 16px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls [data-fd-tool="tone"]>.panel-body {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    column-gap: 32px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls [data-fd-tool="tone"]>.panel-body>:not(.control-unit) {
+    grid-column: 1/-1;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-head .fd-brand {
+    display: flex;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-rail .fd-section {
+    flex-basis: 70px;
+  }
+
+}
+@media (max-height:400px) and (max-width:549px) {
+  body #editorPage.fd[data-mode="phone"] {
+    --fd-header: 40px;
+    --fd-rail: 46px;
+    --fd-handle-height: 12px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-layout .viewport-stage {
+    grid-template-areas: "picture" "proof";
+    grid-template-rows: minmax(0,1fr) 35px;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-layout .fd-stage-strip,body #editorPage.fd[data-mode="phone"] .fd-heading {
+    display: none;
+  }
+
+  body #editorPage.fd[data-mode="phone"] .fd-layout .fd-rail .fd-section .fd-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+}

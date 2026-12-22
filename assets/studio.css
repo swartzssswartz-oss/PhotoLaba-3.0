@@ -1,0 +1,116 @@
+body #editorPage>header #labPlus{display:inline-flex!important;background:#fff;color:#121317;border:1px solid #bbb;font-weight:650;flex-shrink:0}
+body #editorPage .viewport-stage,body #editorPage #canvasContainer{background:var(--bench)!important}
+body #expFormat{display:flex;flex-wrap:wrap}
+body #expFormat button{flex:1 0 auto;font-size:12px;padding-inline:8px}
+body #landingPage #studioResume{margin-top:10px;font-size:12px;color:#195adb;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;cursor:pointer}
+@media(max-width:530px){body #editorPage>header #btnRedo,body #editorPage>header #btnUndo{display:none!important}}
+#studioResume[hidden]{display:none!important}
+@media(min-width:901px) and (max-width:1110px){body #editorPage>header .brand .brand-cap,body #editorPage>header .header-index{display:none}}
+
+/* Студия использует палитру и элементы управления interface.css. */
+#studio{position:fixed;inset:0;box-sizing:border-box;margin:0;padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;color-scheme:dark;color:#fafafa;background:#000;overflow:hidden;font:13px/1.4 Arial,sans-serif;text-transform:none;letter-spacing:0}
+#studio[open]{display:grid;grid-template-columns:clamp(214px,19vw,274px) minmax(0,1fr) clamp(316px,26vw,390px);grid-template-rows:62px minmax(0,1fr)}
+#studio :is(.sbar,.swork,.srail,.spanel) *{box-sizing:border-box}
+#studio :is(.sbar,.sfoot,.srow,.sbrand,.sstatus){display:flex;align-items:center}
+#studio .sbar{grid-column:1/-1;gap:8px;background:#090a0b;padding:0 14px;border-bottom:1px solid var(--stroke)}
+#studio .sbrand{gap:12px;margin:0 24px 0 4px;font:900 17px/1.1 Arial,sans-serif;letter-spacing:.05em;white-space:nowrap}
+#studio .sbrand small{display:block;margin-top:3px;font:10px var(--mono);letter-spacing:.1em}
+#studio :is(.sbar,.sfoot,.spanel) button:not(.labField),#studio .spanel input:not([type=range],[type=color]){
+ background:#111214;color:#f4f4f3;font:600 13px/1.3 Arial,sans-serif;letter-spacing:0;text-transform:none;
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:8px 12px;cursor:pointer;border:1px solid #37393d;border-radius:0;box-shadow:none
+}
+#studio .sbar button[data-history]{width:38px;padding:0}
+#studio .sbar button:disabled{color:#80838c;background:#0d0e0f;cursor:default}
+#studio .sbar button[data-export],#studio :is(.spanel,.sfoot) button.chosen{background:var(--signal);border-color:var(--signal);color:white}
+#studio .sbar button[data-export]{margin-left:auto;padding:0 18px}
+#studio :is(.sbar,.sfoot,.spanel) button:hover:enabled{background:#1b2943;border-color:#6f98df;color:white}
+#studio .sbar button[data-export]:hover{background:#226def}
+#studio :focus-visible{outline:2px solid #82afff;outline-offset:-2px}
+#studio .srail,#studio .spanel{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#393b3f #060606}
+#studio .srail{border-right:1px solid var(--stroke)}
+#studio .sinfo{padding:18px 20px;background:var(--ivory);color:#101113;font:12px/1.5 var(--mono)}
+#studio .sinfo b{display:flex;align-items:center;gap:10px;font:11px var(--mono);letter-spacing:.09em}
+#studio .sinfo b:before{content:"";background:#144da9;width:26px;height:5px}
+#studio .sinfo p{margin:12px 0 0}
+#studio nav button{display:flex;width:100%;gap:16px;align-items:center;min-height:58px;padding:10px 14px;border:0;border-bottom:1px solid #292b2e;background:#000;color:#fafafa;border-radius:0;text-transform:uppercase;font:800 13px Arial,sans-serif;cursor:pointer;text-align:left}
+#studio nav button:before{content:attr(data-index);color:#528fff;font:11px var(--mono)}
+#studio nav button:hover{background:#141c29}
+#studio nav button.chosen{background:#144da9;box-shadow:inset 4px 0 #82afff}
+#studio nav button.chosen:before{color:white}
+#studio .swork{display:grid;grid-template-rows:minmax(0,1fr) 46px 34px;min-width:0;min-height:0}
+#studio .sview{background:var(--bench,#202123);display:flex;overflow:auto;position:relative;min-width:0;min-height:0}
+#studio .sview:not(.zoomed):before,#studio .sview:not(.zoomed):after{content:"";position:absolute;width:22px;height:22px;color:#e8e6df;pointer-events:none;mix-blend-mode:difference}
+#studio .sview:before{top:16px;left:16px;border-top:1px solid;border-left:1px solid}
+#studio .sview:after{bottom:16px;right:16px;border-right:1px solid;border-bottom:1px solid}
+#studio canvas{display:block;flex:none;margin:auto;max-width:none;max-height:none;touch-action:pan-x pan-y}
+#studio .drawing canvas{cursor:crosshair;touch-action:none}
+#studio .sfoot,#studio .sstatus{justify-content:center;background:#0b0b0c;gap:10px;border-top:1px solid #2b2c2e}
+#studio .sfoot button:not(.labField){border:none;background:transparent;font-weight:400;white-space:nowrap;padding:4px 8px;min-height:32px}
+#studio .sfoot button.chosen{background:#173569}
+#studio .sstatus{background:#000;font:11px var(--mono);gap:24px;min-width:0;padding-inline:14px}
+#studio .sstatus span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#studio .sstatus span:before{content:"";display:inline-block;width:5px;height:5px;background:var(--signal);margin-right:7px;vertical-align:middle}
+#studio .spanel{border-left:1px solid var(--stroke);padding:0 16px 32px;counter-reset:parts}
+#studio .spanel h3:first-child{font:900 26px/1 Arial,sans-serif;letter-spacing:-.045em;text-transform:uppercase;padding:16px 0 14px;margin:0}
+#studio .spanel :is(h4,h3:not(:first-child)){display:flex;align-items:center;gap:16px;margin:18px -16px 14px;min-height:48px;background:var(--ivory);border-left:5px solid var(--signal);padding:12px 10px;color:#101113;font:700 12px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+#studio .spanel h3:first-child+h4{margin-top:0}
+#studio [data-index]:is(h4,h3):before{content:attr(data-index);font:10px var(--mono);color:#164eaf}
+#studio .spanel p{font:12px/1.48 var(--mono);color:#d0d5df;margin:14px 0;border-left:2px solid var(--signal);padding:0 10px;overflow-wrap:anywhere}
+#studio .spanel label{display:block;font:12px/1.4 Arial,sans-serif;letter-spacing:.015em;text-transform:uppercase;margin:15px 0}
+#studio .spanel output{float:right;min-width:54px;text-align:right;background:#171a20;color:#fff;border:1px solid #383d46;font:600 12px var(--mono);padding:4px 8px;margin-top:-4px}
+#studio .spanel .labField{margin-top:7px}
+#studio .spanel>button:not(.labField){width:100%;margin:3px 0;overflow-wrap:anywhere}
+#studio .srow{flex-wrap:wrap;gap:4px;margin:12px 0}
+#studio .srow button:not(.labField){flex:1 1 auto;font:12px Arial,sans-serif;padding:7px 10px;background:#17191d}
+#studio .srow button.chosen{background:var(--signal)}
+#studio .spanel input:not([type=range],[type=color]){min-width:0;flex:1;width:100%;font-weight:400;cursor:text}
+#studio .spanel input[type=file]::file-selector-button{border:0;background:var(--signal);color:white;padding:8px 10px;cursor:pointer;margin-right:10px}
+#studio .maskTypes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#studio .maskTypes button:not(.labField){justify-content:start}
+#studio :is(.spanel,.sfoot) input[type=range]{display:block;appearance:none;width:100%;height:22px;margin:6px 0 0;padding:0;cursor:pointer;border:0;border-radius:0;background:linear-gradient(90deg,#3978e8 var(--fill,0%),#54575b var(--fill,0%)) center/100% 3px no-repeat}
+#studio :is(.spanel,.sfoot) input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--ivory);width:9px;height:17px;border-radius:0;box-shadow:0 0 0 1px #111}
+#studio :is(.spanel,.sfoot) input[type=range]::-moz-range-thumb{background:var(--ivory);width:9px;height:17px;border-radius:0}
+#studio :is(.spanel,.sfoot) input[type=range]:active::-webkit-slider-thumb{background:#548eff}
+#studio .sfoot input[type=range]{width:22%;max-width:160px;margin:0}
+#studio.sFocus[open]{grid-template-columns:1fr;grid-template-rows:62px minmax(0,1fr)}
+#studio.sFocus :is(.spanel,.srail){display:none}
+@media(max-width:1050px){
+ #studio[open]{grid-template-columns:180px minmax(0,1fr) 310px}
+ #studio nav button{font-size:12px;padding-inline:10px;gap:10px}
+ #studio .sfoot{gap:2px}
+}
+@media(max-width:900px){
+ #studio[open]{grid-template-columns:100%;grid-template-rows:52px minmax(0,1fr) minmax(0,42dvh) 54px}
+ #studio .srail{grid-row:4;overflow:hidden;border:0;border-top:1px solid var(--stroke)}
+ #studio .sbar{padding:0 8px;gap:5px}
+ #studio .sbrand,#studio .sinfo,#studio .sstatus{display:none}
+ #studio .sbar button:not(.labField){padding:5px 8px}
+ #studio .sbar button[data-history]{padding:0}
+ #studio .swork{grid-row:2;grid-template-rows:minmax(0,1fr) 42px}
+ #studio .spanel{grid-row:3;border:0;border-top:1px solid var(--stroke)}
+ #studio .spanel h3:first-child{font-size:21px;padding:11px 0}
+ #studio nav{height:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ #studio nav button{padding:0;gap:0;min-height:0;justify-content:center;font-size:0;border:0;border-right:1px solid var(--stroke)}
+ #studio nav button:before{display:none}
+ #studio nav button:after{content:attr(data-short);font:700 clamp(9px,2.45vw,12px) var(--mono)}
+ #studio nav button.chosen{background:var(--ivory);color:#000;box-shadow:inset 0 -4px var(--signal)}
+ #studio .sfoot button:not(.labField){font:12px Arial;padding:3px 6px;gap:4px}
+ #studio.sFocus[open]{grid-template-rows:52px minmax(0,1fr)}
+}
+@media(max-width:410px){
+ #studio .sfoot button:last-child span,#studio .sbar [data-export] svg{display:none}
+ #studio .sfoot button:last-child{min-width:38px}
+ #studio .sbar button[data-history]{width:34px}
+ #studio nav button:after{font-size:9px;letter-spacing:-.35px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #studio[open]:not(.sFocus){grid-template:46px minmax(0,1fr) 40px/minmax(0,1fr) 280px}
+ #studio .srail{grid-area:3/1/4/3}
+ #studio .spanel{grid-area:2/2/3/3}
+}
+
+#studio .srow:has(input:not([type=range])) button{flex:0 0 auto}
+#studio .srow:has(input:not([type=range])) input{width:0;flex:1 1 0}
+@media(max-width:410px){#studio nav button:after{font-size:10px;letter-spacing:-.25px}}
+@media(max-width:340px){#studio nav button:after{font-size:9px}}
+

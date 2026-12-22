@@ -1,0 +1,1004 @@
+/* Литеры / экран выбора для настольного компьютера.
+   Область действия ограничена стартовой страницей. */
+#landingPage:not([data-press]) [data-press-part],
+#landingPage:not([data-press]) .press-stage {
+  display: none;
+}
+
+#landingPage[data-press] {
+  --paper: #dedee0;
+  --base: #0b0b0d;
+  --rim: #2b2b2e;
+  --pale: #a9a9ad;
+  --dim: #82838a;
+  --key-blue: #1556d8;
+  --focus-blue: #75a3ff;
+  --gutter: clamp(30px, 3.72vw, 112px);
+  --mast: clamp(64px, 8.4vh, 100px);
+  --end-space: clamp(32px, 5.05vh, 90px);
+  --size-label: clamp(12px, .94vw, 18px);
+  --size-copy: clamp(16px, 1.25vw, 26px);
+  --size-button: clamp(16px, 1.24vw, 26px);
+  --size-title: min(5.48vw, 10.4vh);
+  --button-height: clamp(56px, 7.45vh, 94px);
+  --move: cubic-bezier(.21, .72, .24, 1);
+  --fast: 170ms;
+  --glide: 460ms;
+  background-color: var(--base);
+  color: var(--paper);
+  position: relative;
+  isolation: isolate;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color-scheme: dark;
+  font-family: Arial, Helvetica, sans-serif;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+#landingPage[data-press] *,
+#landingPage[data-press] *::before,
+#landingPage[data-press] *::after {
+  box-sizing: border-box;
+}
+
+#landingPage[data-press] :is(a, button) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  outline: none;
+  background-image: none;
+  text-transform: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+#landingPage[data-press] :is(a, button):focus-visible {
+  outline: 2px solid var(--focus-blue);
+  outline-offset: 4px;
+}
+
+/* Верхний колонтитул */
+#landingPage[data-press] > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--mast);
+  padding-inline: var(--gutter);
+  gap: 2vw;
+  margin: 0;
+  flex-shrink: 0;
+  overflow: visible;
+  border: 0;
+  border-bottom: 1px solid var(--rim);
+  background: var(--base);
+  box-shadow: none;
+  z-index: 6;
+  user-select: none;
+}
+
+#landingPage[data-press] .lab-signature {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(10px, .75vw, 18px);
+  white-space: nowrap;
+}
+
+#landingPage[data-press] .lab-signature img {
+  width: clamp(34px, 2.9vw, 60px);
+  height: auto;
+  margin: 0 0 0 -.35vw;
+  object-fit: contain;
+  clip-path: circle(46%);
+}
+
+#landingPage[data-press] .lab-signature strong {
+  color: #e6e6e5;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(19px, 1.58vw, 34px);
+  font-weight: 800;
+  letter-spacing: -.058em;
+  line-height: .98;
+}
+
+#landingPage[data-press] .lab-signature span {
+  color: var(--dim);
+  padding-left: 1.6vw;
+  margin-left: 1vw;
+  font-family: var(--font-mono);
+  font-size: clamp(11px, .84vw, 16px);
+  line-height: 1.24;
+  font-weight: 400;
+  letter-spacing: .035em;
+  border-left: 1px solid #3b3b3f;
+}
+
+#landingPage[data-press] .lab-tools {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(18px, 2vw, 44px);
+  align-items: center;
+}
+
+#landingPage[data-press] .lab-tools button {
+  color: #b4b4ba;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .62em;
+  height: 40px;
+  font: 500 clamp(13px, 1vw, 19px)/1 var(--font-body);
+  transition: color var(--fast), background-color var(--fast);
+}
+
+#landingPage[data-press] .lab-tools button:hover,
+#landingPage[data-press] .lab-tools button:focus-visible {
+  color: #f4f4f6;
+}
+
+#landingPage[data-press] .lab-tools svg {
+  width: 1.42em;
+  height: 1.42em;
+  stroke-width: 1.55;
+}
+
+#landingPage[data-press] #posterExpand {
+  padding: 0 10px;
+  position: relative;
+  margin-right: -10px;
+}
+
+#landingPage[data-press] #posterExpand::before {
+  content: "";
+  width: 1px;
+  height: 16px;
+  position: absolute;
+  left: min(-.6vw, -8px);
+  background-color: #37373b;
+}
+
+#landingPage[data-press] #posterExpand svg {
+  transition: transform .32s var(--move);
+}
+
+#landingPage[data-press] #posterExpand:hover svg {
+  transform: scale(1.14);
+}
+
+#landingPage[data-press] #posterExpand[aria-pressed="true"]:hover svg {
+  transform: scale(.88);
+}
+
+#landingPage[data-press] #pressShortcuts {
+  flex-shrink: 0;
+}
+
+#landingPage[data-press] .press-history {
+  min-width: 0;
+  display: flex;
+  max-width: min(25vw, 480px);
+  align-items: center;
+}
+
+#landingPage[data-press] .press-history:empty,
+#landingPage[data-press] .press-history:has(#studioResume[hidden]),
+#landingPage[data-press] #resume:not([hidden]) + .press-history {
+  display: none;
+}
+
+body #landingPage[data-press] .press-history #studioResume,
+#landingPage[data-press] #resume {
+  background-color: transparent;
+  margin: 0;
+  height: auto;
+  padding: .62em 1em;
+  border: 1px solid #35353b;
+  color: #d5d5d9;
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(13px, 1vw, 18px);
+  line-height: 1.28;
+}
+
+#landingPage[data-press] #resume span {
+  color: var(--focus-blue);
+  margin-left: .42em;
+}
+
+body #landingPage[data-press] .press-history #studioResume:hover,
+#landingPage[data-press] #resume:hover {
+  color: var(--paper);
+  background-color: #192643;
+  border-color: #284988;
+}
+
+/* Общий разворот без рамок вокруг отдельных работ */
+#landingPage[data-press] main {
+  isolation: isolate;
+  position: relative;
+  width: 100%;
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 460px;
+  background-color: var(--base);
+  margin: 0;
+}
+
+#landingPage[data-press] main::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - .5px);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    var(--rim),
+    #242427 24%,
+    #242427 60%,
+    #323235
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+#landingPage[data-press] main > section {
+  --tint: 113, 150, 255;
+  --halo: 20, 64, 215;
+  --shadow: 7, 15, 48;
+  --amount: 0;
+  --force: 0;
+  --x: 0;
+  --y: 0;
+  position: relative;
+  display: grid;
+  min-width: 0;
+  grid-template-rows: minmax(0, 1fr) max-content;
+  align-items: stretch;
+  isolation: isolate;
+  overflow: hidden;
+  background: transparent;
+  padding: 0;
+  user-select: none;
+}
+
+#landingPage[data-press] main > .lab-zine {
+  --tint: 201, 205, 215;
+  --halo: 158, 167, 188;
+  --shadow: 19, 19, 21;
+}
+
+#landingPage[data-press] main > section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 74% 66% at 50% 33%,
+    rgba(var(--halo), .076),
+    rgba(var(--halo), .013) 57%,
+    transparent 88%
+  );
+  opacity: .5;
+  transition: opacity .68s var(--move);
+}
+
+#landingPage[data-press] main > section.is-engaged::before {
+  opacity: 1;
+}
+
+/* Верхние указатели — метки положения пластины и привод фокуса */
+#landingPage[data-press] .press-number {
+  position: absolute;
+  top: clamp(24px, 4vh, 66px);
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.05vw, 24px);
+  color: #b3b5bc;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#landingPage[data-press] .press-ordinal {
+  font: 400 clamp(14px, 1.16vw, 24px)/1 var(--font-mono);
+  letter-spacing: .01em;
+  font-variant-numeric: tabular-nums;
+}
+
+#landingPage[data-press] .press-ruler {
+  width: clamp(46px, 4.02vw, 88px);
+  height: auto;
+  stroke: #54565e;
+  stroke-width: 1;
+  fill: none;
+  overflow: visible;
+}
+
+#landingPage[data-press] .press-needle {
+  stroke-width: 2;
+  stroke: rgb(var(--tint));
+  transform: translateX(calc(28px + 27px * var(--x)));
+}
+
+#landingPage[data-press] .press-register {
+  position: absolute;
+  right: var(--gutter);
+  top: clamp(24px, 4vh, 66px);
+  width: clamp(14px, 1.18vw, 22px);
+  aspect-ratio: 1;
+  z-index: 1;
+  pointer-events: none;
+  color: #62636a;
+  transform: rotate(calc(var(--amount) * 90deg));
+  transition: color .38s var(--move);
+}
+
+#landingPage[data-press] .press-register::before,
+#landingPage[data-press] .press-register::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  inset: calc(50% - .5px) 0;
+}
+
+#landingPage[data-press] .press-register::after {
+  transform: rotate(90deg);
+}
+
+#landingPage[data-press] .is-engaged .press-register {
+  color: rgb(var(--tint));
+}
+
+/* Геометрия помещается в квадрат вокруг оптического центра колонки */
+#landingPage[data-press] .art {
+  position: relative;
+  align-self: stretch;
+  justify-self: stretch;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  container-type: size;
+  overflow: visible;
+  pointer-events: none;
+}
+
+#landingPage[data-press] .art > .plate,
+#landingPage[data-press] .reticle,
+#landingPage[data-press] .lab-index {
+  display: none;
+}
+
+#landingPage[data-press] .press-stage {
+  position: absolute;
+  inset: 2.7% 0 0;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+#landingPage[data-press] .press-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  border-radius: 0;
+  touch-action: auto;
+  pointer-events: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+#landingPage[data-press] .press-stage::before {
+  content: "";
+  width: min(96cqw, 108cqh);
+  height: 85%;
+  position: relative;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse closest-side,
+    rgba(var(--halo), .15),
+    rgba(var(--halo), .053) 42%,
+    rgba(var(--halo), 0) 88%
+  );
+  opacity: calc(.55 + var(--amount) * .4);
+  transform: translate(
+    calc(var(--x) * -4%),
+    calc(var(--y) * -4%)
+  );
+}
+
+#landingPage[data-press] .press-stage::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: min(65cqw, 74cqh);
+  height: 7%;
+  background: radial-gradient(
+    ellipse closest-side,
+    rgba(0, 0, 0, .96),
+    rgba(0, 0, 0, .46) 51%,
+    transparent
+  );
+  opacity: calc(.83 - var(--amount) * .19);
+  transform: translateX(-50%) scaleX(
+    calc(1 - var(--amount) * .12 + var(--force) * .12)
+  );
+  pointer-events: none;
+}
+
+/* Подписи */
+#landingPage[data-press] .lab-caption {
+  grid-row: 2;
+  align-self: end;
+  min-width: 0;
+  padding: 0 var(--gutter) var(--end-space);
+}
+
+#landingPage[data-press] .lab-caption :is(h1, h2) {
+  text-wrap: nowrap;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--size-title);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -.067em;
+  color: #e1e1e3;
+  margin: 0 0 0 -.048em;
+  text-align: left;
+  white-space: nowrap;
+  transform: translateX(calc(var(--amount) * 2px));
+  transition: color var(--glide);
+}
+
+#landingPage[data-press] .lab-caption p {
+  display: block;
+  font: 400 var(--size-copy)/1.35 Arial, Helvetica, sans-serif;
+  margin: clamp(9px, 1.27vh, 25px) 0 0;
+  color: #a0a0a7;
+  line-height: 1.35;
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+
+#landingPage[data-press] .is-engaged .lab-caption :is(h1,h2) {
+  color: #f2f2f1;
+}
+
+#landingPage[data-press] .lab-actions {
+  display: flex;
+  align-items: center;
+  margin: clamp(22px, 3.46vh, 58px) 0 0;
+  gap: clamp(10px, .83vw, 21px);
+  min-width: 0;
+}
+
+#landingPage[data-press] .lab-actions :is(button, a) {
+  flex: 1 1 auto;
+  height: var(--button-height);
+  padding-inline: clamp(19px, 1.7vw, 44px);
+  background: #242428;
+  color: #e6e6e7;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid #37373a;
+  border-radius: 2px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--size-button);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.022em;
+  transition:
+    border-color .25s,
+    background-color .25s,
+    color .25s;
+}
+
+#landingPage[data-press] .lab-actions svg {
+  width: 1.4em;
+  height: 1.4em;
+  stroke-width: 1.85;
+  transition: transform var(--glide) var(--move);
+}
+
+#landingPage[data-press] #dropZone {
+  background-color: var(--key-blue);
+  border-color: var(--key-blue);
+  color: #f4f5fc;
+}
+
+#landingPage[data-press] #btnLandingUploadRaw {
+  font-family: var(--font-mono);
+  flex: 0 0 clamp(83px, 7.3vw, 174px);
+  font-size: calc(var(--size-button) * .95);
+  font-weight: 500;
+  letter-spacing: .045em;
+  line-height: 1;
+  color: #d1d2d9;
+  border-color: #3a3a40;
+  background-color: #141416;
+  justify-content: center;
+  z-index: 4;
+}
+
+#landingPage[data-press] #btnLandingUploadRaw:is(:hover, :focus-visible) {
+  background-color: #25262b;
+  border-color: #707077;
+  color: #f5f5f6;
+}
+
+#landingPage[data-press] .lab-actions a::after,
+#landingPage[data-press] #dropZone::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+#landingPage[data-press] .lab-actions a,
+#landingPage[data-press] #dropZone {
+  position: static;
+}
+
+#landingPage[data-press] .lab-actions a:is(:hover, :focus-visible) {
+  color: #f0f0f2;
+  background-color: #303034;
+  border-color: #52535b;
+}
+
+#landingPage[data-press] #dropZone:is(:hover, :focus-visible) {
+  background-color: #1c61ef;
+  border-color: #1c61ef;
+}
+
+#landingPage[data-press] .lab-actions :is(a, #dropZone):is(:hover, :focus-visible) svg {
+  transform: translate(.15em, -.15em);
+}
+
+#landingPage[data-press] .lab-actions :is(a, #dropZone):active {
+  background-color: #1a1c25;
+}
+
+#landingPage[data-press] .lab-actions :is(button, a):active svg {
+  transform: translate(.04em, -.04em) scale(.92);
+}
+
+#landingPage[data-press] .lab-actions :is(button, a):focus-visible {
+  outline: 2px solid rgb(var(--tint));
+  outline-offset: 4px;
+}
+
+/* Памятка клавиш */
+#landingPage[data-press] #pressGuide {
+  padding: 0;
+  width: clamp(430px, 32vw, 590px);
+  max-width: calc(100vw - 64px);
+  max-height: calc(100dvh - 56px);
+  margin: auto;
+  border: 1px solid #38383e;
+  background-color: #141417;
+  color: #dcdce0;
+  box-shadow:
+    0 40px 95px rgba(0, 0, 0, .47),
+    0 12px 35px rgba(0, 0, 0, .22);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #55555b #141417;
+}
+
+#landingPage[data-press] #pressGuide:not([open]) {
+  display: none;
+}
+
+#landingPage[data-press] #pressGuide[open] {
+  display: block;
+  animation: press-guide-in .29s var(--move) both;
+}
+
+#pressGuide::backdrop {
+  background: rgba(0, 0, 0, .7);
+  backdrop-filter: blur(9px);
+}
+
+@keyframes press-guide-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#landingPage[data-press] #pressGuide form {
+  padding: clamp(26px, 2.4vw, 42px);
+  margin: 0;
+  background: none;
+}
+
+#landingPage[data-press] .press-guide-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#landingPage[data-press] .press-guide-label {
+  display: flex;
+  align-items: center;
+  font: 500 var(--size-label)/1 var(--font-mono);
+  color: #a1a1ab;
+  letter-spacing: .06em;
+}
+
+#landingPage[data-press] .press-guide-label::before {
+  content: "";
+  margin-right: .64em;
+  height: .82em;
+  width: .82em;
+  background: #2764ea;
+}
+
+#landingPage[data-press] .press-close {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  margin: -10px -10px -10px 0;
+  justify-content: center;
+  border: 1px solid transparent;
+  color: #c3c3cb;
+  transition:
+    border-color var(--fast),
+    color var(--fast);
+}
+
+#landingPage[data-press] .press-close svg {
+  width: 20px;
+  height: 20px;
+}
+
+#landingPage[data-press] .press-close:hover {
+  color: #fff;
+  border-color: #47474b;
+}
+
+#landingPage[data-press] #pressGuideTitle {
+  font-size: clamp(40px, 3.3vw, 66px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  margin: .68em 0 .61em;
+}
+
+#landingPage[data-press] #pressGuide dl {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid #2e2f35;
+}
+
+#landingPage[data-press] #pressGuide dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: clamp(48px, 5.65vh, 76px);
+  border-top: 1px solid #2e2f35;
+}
+
+#landingPage[data-press] #pressGuide dt {
+  margin: 0;
+  color: #d4d5da;
+  font: 400 clamp(15px, 1.08vw, 21px)/1.34 var(--font-body);
+}
+
+#landingPage[data-press] #pressGuide dd {
+  margin: 0;
+  padding: .48em 0;
+  color: var(--paper);
+}
+
+#landingPage[data-press] #pressGuide kbd {
+  background: #202126;
+  border: 1px solid #44454c;
+  border-bottom-width: 2px;
+  display: inline-grid;
+  align-items: center;
+  justify-items: center;
+  min-width: 2.08em;
+  height: 2em;
+  padding-inline: .54em;
+  border-radius: 4px;
+  font: 400 clamp(13px, 1vw, 18px)/1 var(--font-mono);
+  color: #d5d5da;
+}
+
+#landingPage[data-press] #pressGuideHint {
+  font: 400 clamp(14px, 1.03vw, 21px)/1.45 var(--font-body);
+  color: #aaaab1;
+  max-width: 36ch;
+  margin: 1.44em 0 0;
+  letter-spacing: -.015em;
+}
+
+/* Приём файла остаётся на исходных кнопках. Индикатор не перехватывает drop. */
+#landingPage[data-press] .press-drop,
+#landingPage[data-press] .press-progress {
+  display: flex;
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  background: #101319;
+  color: #e8ebf1;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+#landingPage[data-press] .press-drop {
+  inset: 14px;
+  gap: 1.14em;
+  flex-direction: column;
+  background: rgba(8, 20, 50, .91);
+  backdrop-filter: blur(18px);
+  outline: 2px solid #427fff;
+  font-size: clamp(28px, 3.45vw, 64px);
+  font-weight: 600;
+  letter-spacing: -.048em;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 190ms var(--move),
+    visibility 190ms var(--move);
+}
+
+#landingPage[data-press] .press-drop svg {
+  width: 1.36em;
+  height: auto;
+  color: #8eb4ff;
+  transform: translateY(-18%);
+  transition: transform .36s var(--move);
+}
+
+#landingPage[data-press].is-receiving .press-drop {
+  opacity: 1;
+  visibility: visible;
+}
+
+#landingPage[data-press].is-receiving .press-drop svg {
+  transform: translateY(0);
+}
+
+#landingPage[data-press].dragover .lab-photo {
+  box-shadow: none;
+}
+
+#landingPage[data-press] .press-progress {
+  left: 50%;
+  top: calc(var(--mast) + 25px);
+  transform: translateX(-50%);
+  padding: 14px 20px;
+  border: 1px solid #3d4556;
+  gap: 15px;
+  background: #131721;
+  box-shadow: 0 10px 42px #0009;
+  font: 500 clamp(13px, 1vw, 18px)/1.4 var(--font-body);
+  color: #dae1f2;
+}
+
+#landingPage[data-press] .press-progress-mark {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  gap: 2px;
+  color: #6498ff;
+}
+
+#landingPage[data-press] .press-progress-mark i {
+  display: block;
+  width: 2px;
+  height: 16px;
+  background: currentColor;
+  animation: press-load 1s ease-in-out infinite alternate;
+}
+
+#landingPage[data-press] .press-progress-mark i:nth-child(2) {
+  animation-delay: -.16s;
+}
+
+#landingPage[data-press] .press-progress-mark i:nth-child(3) {
+  animation-delay: -.32s;
+}
+
+#landingPage[data-press] .press-progress-mark i:nth-child(4) {
+  animation-delay: -.48s;
+}
+
+#landingPage[data-press] .press-progress-mark i:nth-child(5) {
+  animation-delay: -.64s;
+}
+
+@keyframes press-load {
+  0% {
+    transform: scaleY(.3);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* Одна короткая экспозиция при первом открытии страницы */
+#landingPage[data-press].press-arrival .press-stage {
+  animation: press-lift .79s var(--move) backwards;
+}
+
+#landingPage[data-press].press-arrival .lab-zine .press-stage {
+  animation-delay: 90ms;
+}
+
+#landingPage[data-press].press-arrival .lab-caption {
+  animation: press-caption .56s var(--move) backwards;
+}
+
+#landingPage[data-press].press-arrival .lab-zine .lab-caption {
+  animation-delay: 60ms;
+}
+
+@keyframes press-lift {
+  from {
+    opacity: .18;
+    transform: translateY(12px) scale(.966);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes press-caption {
+  from {
+    opacity: .23;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Рабочее окно рядом с другими приложениями */
+@media (max-width: 1180px) {
+  #landingPage[data-press] {
+    --gutter: 3.2vw;
+    --size-title: min(5.58vw, 10vh);
+    --size-copy: 15px;
+    --size-button: 16px;
+  }
+
+  #landingPage[data-press] .lab-signature span {
+    display: none;
+  }
+
+  #landingPage[data-press] .lab-caption p {
+    letter-spacing: -.024em;
+  }
+
+  #landingPage[data-press] .press-history {
+    max-width: 31vw;
+  }
+
+  #landingPage[data-press] .press-stage {
+    inset: 5% 0 0;
+  }
+}
+
+/* На экранах 21:9 свободное место остаётся вокруг объектов. */
+@media (min-aspect-ratio: 21/10) {
+  #landingPage[data-press] {
+    --gutter: min(5.45vw, 12vh);
+    --size-title: min(5vw, 10.72vh);
+    --size-copy: clamp(15px, 2.24vh, 28px);
+    --size-button: clamp(16px, 2.21vh, 28px);
+    --size-label: clamp(12px, 1.67vh, 18px);
+  }
+
+  #landingPage[data-press] .lab-signature strong {
+    font-size: clamp(18px, 2.6vh, 32px);
+  }
+
+  #landingPage[data-press] .lab-signature img {
+    width: clamp(32px, 4.2vh, 56px);
+  }
+
+  #landingPage[data-press] .press-register {
+    width: 2vh;
+  }
+}
+
+/* Малая высота, например на ноутбуке при масштабировании Windows */
+@media (max-height: 700px) {
+  #landingPage[data-press] {
+    --mast: 56px;
+    --end-space: clamp(20px, 3.9vh, 32px);
+    --button-height: 50px;
+    --size-title: min(5.4vw, 9.8vh);
+    --size-copy: 15px;
+    --size-button: 16px;
+  }
+
+  #landingPage[data-press] .lab-actions {
+    margin-top: 18px;
+  }
+
+  #landingPage[data-press] .lab-caption p {
+    margin-top: 7px;
+  }
+
+  #landingPage[data-press] .press-number,
+  #landingPage[data-press] .press-register {
+    top: 23px;
+  }
+
+  #landingPage[data-press] .lab-signature img {
+    width: 34px;
+  }
+
+  #landingPage[data-press] .lab-signature strong {
+    font-size: 19px;
+  }
+
+  #landingPage[data-press] #pressGuide dl > div {
+    min-height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #landingPage[data-press],
+  #landingPage[data-press] *,
+  #landingPage[data-press] *::before,
+  #landingPage[data-press] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  #landingPage[data-press] .lab-caption :is(h1,h2),
+  #landingPage[data-press] .press-register,
+  #landingPage[data-press] .lab-actions svg {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  #landingPage[data-press] .lab-actions :is(a,button),
+  #landingPage[data-press] #pressGuide,
+  #landingPage[data-press] .press-progress {
+    border: 1px solid ButtonText;
+  }
+
+  #landingPage[data-press] main::after,
+  #landingPage[data-press] .press-register::before,
+  #landingPage[data-press] .press-register::after {
+    background: CanvasText;
+  }
+}

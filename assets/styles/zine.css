@@ -1,0 +1,73 @@
+body .stage{grid-template-rows:auto minmax(0,1fr) auto auto}
+#zTools,#zPages,.zOps,.zStrip,.zModes,.zRow{display:flex;align-items:center;gap:4px;min-width:0}
+#zTools,#zPages{background:#0b0c0e;padding:7px 10px;overflow:auto;border-block:1px solid var(--stroke);scrollbar-width:thin}
+#zTools button,#zPages button,.zModes button,#zDialog button,#rp .zRow button{background:#17191c;border:1px solid #38393e;color:#eee;white-space:nowrap;font:12px Arial,sans-serif;letter-spacing:0;min-height:32px;padding:6px 9px;cursor:pointer;border-radius:0;text-transform:none}
+#zTools button:hover,#zPages button:hover,#zDialog button:hover,#rp .zRow button:hover{border-color:#588cec;background:#162647}
+#zTools button:last-child{margin-left:auto}
+#zPages{gap:12px}
+#zPages .zStrip{flex:1;overflow-x:auto;scrollbar-width:thin;height:66px}
+#zPages .zOps{flex:none}
+#zPages [data-p]{display:flex;align-items:center;gap:7px;height:58px;padding:4px 7px;font:11px var(--mono);cursor:grab}
+#zPages [data-p] canvas{display:block;width:auto;max-width:88px;height:46px;object-fit:contain}
+#zPages button.current{background:#144da9;border-color:#72a5ff}
+.zContent{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.zContent svg{display:block;max-width:none;max-height:none}
+#pc .l.locked{cursor:not-allowed}
+#pc .l.zPan{cursor:grab;outline-color:#ef9e55}
+#pc .l{touch-action:none}
+#pc .l.on{overflow:visible}
+#pc .l .h{position:absolute;z-index:4}
+.zOverlay,#zRect{position:absolute;pointer-events:none;z-index:8}
+.zGrid{top:0;height:100%;overflow:hidden}
+.zGrid i,.zGrid b,.zGrid div{position:absolute}
+.zGrid i{background:#3882ed99}
+.zGrid i.custom{background:#f16738}
+.zGrid .x{height:100%;width:var(--k)}
+.zGrid .y{width:100%;height:var(--k)}
+.zGrid div{border:var(--k) dashed #2b7bff}
+.zGrid b{font:10px var(--mono);color:white;background:#15181cd9;padding:1px 4px;transform-origin:0 0}
+#zRect{border:var(--k) solid #286fff;background:#185cd333}
+body #rp>*{flex-shrink:0}
+body #rp .zRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:4px}
+body #rp .zRow button{white-space:normal;line-height:1.3;padding:6px 4px;overflow-wrap:anywhere}
+body #rp details:not(.slide-colors){border-block:1px solid var(--stroke);padding:9px 0}
+body #rp details[open]>:not(summary){margin-top:9px}
+#rp summary{cursor:pointer}
+#rp .layer-row{cursor:grab}
+#rp [data-select-layer]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rp .g{grid-template-columns:repeat(2,minmax(0,1fr))}
+#zDialog{color-scheme:dark;background:#101113;color:#f2f3f4;position:fixed;inset:0;margin:auto;max-width:96vw;width:440px;max-height:94dvh;border:1px solid #44464a;padding:0;font:14px/1.4 Arial,sans-serif;overflow:auto}
+#zDialog::backdrop{background:#000b}
+#zDialog .zh{position:sticky;top:0;background:var(--ivory);color:#101113;display:flex;align-items:center;justify-content:space-between;padding:10px 15px;text-transform:uppercase;border-left:5px solid var(--signal)}
+#zDialog .zb{padding:16px;display:grid;gap:13px}
+#zDialog label{display:grid;gap:5px;font:13px Arial;color:#ced1d7;min-width:0}
+#zDialog label.zc{display:flex;align-items:center;gap:8px}
+#zDialog input:not([type=checkbox]),#zDialog select{width:100%;height:37px;min-width:0;padding:6px 9px;color:#fff;background:#1b1c20;border:1px solid #414348;font:14px Arial}
+#zDialog .zTwo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#zDialog p{font:12px/1.5 var(--mono);color:#b6bbc6;margin:0}
+#zDialog .zOk{width:100%;min-height:44px;background:var(--signal)}
+#zDialog.zPreview{width:97vw;max-width:97vw;max-height:98dvh}
+#zDialog .zModes{justify-content:center;flex-wrap:wrap;gap:8px}
+#zProof{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;height:calc(95dvh - 210px);touch-action:pan-y}
+#zProof canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+#zProof.spread canvas{max-width:50%}
+#zProof.phone canvas{max-width:min(90%,360px);border:8px solid #030303;border-radius:22px}
+#zPrint{display:none}
+@media(max-width:760px){
+ body .stage{height:58dvh;min-height:360px}
+ #zTools,#zPages{padding:4px;gap:4px}
+ #zTools button,#zPages button{font-size:11px;padding:4px 6px}
+ #zPages .zStrip{height:49px}
+ #zPages [data-p]{height:44px;padding:2px 5px}
+ #zPages [data-p] canvas{height:35px}
+ #zDialog .zb{padding:12px}
+}
+@media print{
+ html,body{width:auto!important;height:auto!important;display:block!important;background:#fff!important;margin:0!important;padding:0!important;overflow:visible!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body>*:not(#zPrint){display:none!important}
+ #zPrint{display:block!important}
+ .zSheet{display:flex;break-after:page;overflow:hidden}
+ .zSheet:last-child{break-after:auto}
+ .zPage{position:relative;overflow:hidden;flex:none}
+ .zPage img{max-width:none;max-height:none}
+}

@@ -1,0 +1,874 @@
+/* Отдельное управление для телефона. На десктопе сохраняется исходная сетка. */
+body #editorPage.fd:not([data-touch]) :is(.mt-footer,.mt-tune,.mt-tray,.mt-compare,.mt-hist,.mt-choices,.mt-info,.mt-gesture-hint),
+body #editorPage.fd.focused :is(.mt-footer,.mt-tune,.mt-tray,.mt-compare,.mt-hist,.mt-choices,.mt-info,.mt-gesture-hint) {
+  display: none !important;
+}
+body #editorPage.fd[data-touch]:not(.focused) {
+  --mt-black: #090a0c;
+  --mt-surface: #121316;
+  --mt-line: #2b2e34;
+  --mt-quiet: #a3aab7;
+  --mt-btn: 44px;
+  --mt-bottom: 60px;
+  --fd-header: 52px;
+  height: var(--fd-height,100dvh);
+  background: var(--mt-black);
+  padding-bottom: 0;
+  touch-action: manipulation;
+}
+body #editorPage.fd[data-touch]:not(.focused) :is(.mt-tray,.mt-footer,.mt-tune,.mt-info,.mt-choices,.mt-gesture-hint),
+body #editorPage.fd[data-touch]:not(.focused) :is(.mt-tray,.mt-footer,.mt-tune) * {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+body #editorPage.fd[data-touch]:not(.focused) :is(.mt-footer,.mt-tune) [hidden],
+body #editorPage.fd[data-touch]:not(.focused) :is(.mt-tray,.mt-tune,.mt-info,.mt-choices,.mt-gesture-hint)[hidden] {
+  display: none !important;
+}
+body #editorPage.fd[data-touch]:not(.focused) :is(.mt-footer,.mt-tune,.mt-tray) .fd-button {
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0 10px;
+  min-width: var(--mt-btn);
+  min-height: var(--mt-btn);
+  height: auto;
+  letter-spacing: 0;
+  font: 500 14px/1.18 var(--fd-type);
+  background: transparent;
+  color: #e1e5ed;
+  touch-action: manipulation;
+}
+body #editorPage.fd[data-touch]:not(.focused) :is(.mt-footer,.mt-tune,.mt-tray) .fd-button:disabled {
+  color: #7e8695;
+  opacity: .6;
+}
+body #editorPage.fd[data-touch]:not(.focused) :is(.mt-footer,.mt-tune,.mt-tray) .fd-button:is(:active,[aria-pressed=true]):enabled,
+body #editorPage.fd[data-touch]:not(.focused) .fd-head :is(.mt-compare,.mt-hist)[aria-pressed=true] {
+  background: var(--fd-blue);
+  color: white;
+}
+body #editorPage.fd[data-touch]:not(.focused) :is(.mt-footer,.mt-tune,.mt-tray) .fd-button:focus-visible {
+  outline: 2px solid #a6c8ff;
+  outline-offset: -3px;
+}
+body #editorPage.fd[data-touch]:not(.focused) :is(.mt-footer,.mt-tune,.mt-tray) .fd-icon {
+  width: 21px;
+  height: 21px;
+  stroke-linecap: square;
+}
+
+body #editorPage.fd[data-touch]:not(.focused) .fd-head :is(#btnBackToHome,#btnUndo,#btnRedo)::before {
+  content: none !important;
+  display: none !important;
+}
+body #editorPage.fd[data-touch=catalog]:not(.focused)[data-mode=side] .fd-layout #section-presets {
+  flex-direction: column;
+  overflow: hidden;
+}
+body #editorPage.fd[data-touch=catalog]:not(.focused)[data-mode=side] .fd-layout #section-presets .fd-filter-strip {
+  flex: 0 0 auto;
+  padding-block: 4px;
+  min-height: 44px;
+  max-height: none;
+  overflow: auto hidden;
+}
+body #editorPage.fd[data-touch=catalog]:not(.focused)[data-mode=side] .fd-layout #section-presets #presetsList {
+  flex: 1 1 0;
+  min-height: 0;
+  height: auto;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+}
+body #editorPage.fd[data-touch=catalog]:not(.focused)[data-mode=side] .fd-layout #section-presets .fd-film-foot {
+  order: 2;
+  min-height: 34px;
+  flex-shrink: 0;
+}
+/* Верхняя строка. Скрытые действия остаются в меню файла. */
+body #editorPage.fd[data-touch]:not(.focused) .fd-head {
+  justify-content: space-between;
+  gap: 0;
+  padding: 0 6px;
+  border-bottom: 1px solid var(--mt-line);
+  background: var(--mt-surface);
+}
+body #editorPage.fd[data-touch]:not(.focused) .fd-head :is(.fd-leading,.fd-actions,.fd-history) {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+body #editorPage.fd[data-touch]:not(.focused) .fd-head :is(.fd-search,.fd-brand,.fd-file,#btnBatch,#btnExport,#btnReset,#labPlus,.fd-open-raw),
+body #editorPage.fd[data-touch]:not(.focused) .fd-layout :is(.fd-resizer,.fd-rail,.fd-stage-strip,.fd-proof-belt,.status-bar),
+body #editorPage.fd[data-touch]:not(.focused) .fd-layout .fd-inspector .fd-hide,
+body #editorPage.fd[data-touch]:not(.focused) .fd-layout #section-presets .fd-library-top :is(.fd-film-hide,.fd-film-close) {
+  display: none !important;
+}
+body #editorPage.fd[data-touch]:not(.focused) .fd-head :is(#btnBackToHome,#btnUndo,#btnRedo,#btnMoreMenu,.mt-hist,.mt-compare,#btnHeaderUpload) {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: var(--mt-btn);
+  height: var(--mt-btn);
+  min-width: var(--mt-btn);
+  min-height: var(--mt-btn);
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  color: #dce1ea;
+}
+body #editorPage.fd[data-touch]:not(.focused) .fd-head :is(#btnUndo,#btnRedo,.mt-compare,.mt-hist):disabled {
+  color: #686e79;
+  opacity: .65;
+}
+body #editorPage.fd[data-touch]:not(.focused) .fd-head #btnHeaderUpload {
+  width: auto;
+  padding: 0 12px;
+  color: #90baff;
+}
+body #editorPage.fd[data-touch]:not(.focused) .fd-head #btnHeaderUpload .labCaption {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  text-transform: none;
+  letter-spacing: -.015em;
+}
+body #editorPage.fd[data-touch]:not(.focused) .fd-head #btnHeaderUpload .labIcon {
+  display: none;
+}
+body #editorPage.fd[data-touch]:not(.focused) .fd-head :is(#btnBackToHome,#btnUndo,#btnRedo,.mt-hist,.mt-compare) :is(.fd-icon,.labIcon) {
+  width: 20px;
+  height: 20px;
+}
+body #editorPage.fd[data-touch]:not(.focused):not([data-touch=home],[data-touch=tools]) .fd-head {
+  display: none !important;
+}
+body #editorPage.fd[data-touch]:not(.focused) .fd-head button:is(:active,[aria-expanded=true]):enabled {
+  background: var(--fd-blue);
+  color: white;
+}
+
+/* Холст занимает всю свободную плоскость. Панель выбора появляется
+   поверх него и не вызывает пересчёт размеров фотографии. */
+body #editorPage.fd[data-touch]:not(.focused) .fd-layout,
+body #editorPage.fd[data-touch]:not(.focused)[data-films=open] .fd-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr);
+  grid-template-areas: "stage";
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 0;
+  gap: 0;
+  padding: 0;
+  background: var(--mt-black);
+}
+body #editorPage.fd[data-touch]:not(.focused) .fd-layout .viewport-stage {
+  display: grid;
+  grid-area: stage;
+  grid-template-areas: "picture";
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr);
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  background: var(--mt-black);
+}
+body #editorPage.fd[data-touch]:not(.focused) .fd-layout .viewport-stage #canvasContainer {
+  background: var(--mt-black);
+  -webkit-touch-callout: none;
+  user-select: none;
+  touch-action: none;
+}
+body #editorPage.fd[data-touch]:not(.focused) .fd-layout .viewport-stage #canvasContainer :is(#filmCanvas,.labBefore) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+body #editorPage.fd[data-touch]:not(.focused):not([data-touch=list]) .fd-inspector,
+body #editorPage.fd[data-touch]:not(.focused):not([data-touch=catalog],[data-touch=films]) .fd-layout #section-presets,
+body #editorPage.fd[data-touch]:not(.focused):not([data-touch=list],[data-touch=catalog]) .fd-layout .fd-handle {
+  display: none !important;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-footer {
+  position: relative;
+  flex: 0 0 auto;
+  order: 2;
+  width: 100%;
+  padding: 0 0 var(--fd-safe-bottom);
+  background: var(--mt-surface);
+  border-top: 1px solid var(--mt-line);
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-home {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  align-items: stretch;
+  height: var(--mt-bottom);
+  margin: 0 auto;
+  max-width: 670px;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-home .fd-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 4px 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #d8dee9;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-home .fd-button:nth-child(2):not([aria-pressed=true]) {
+  color: #91bdff;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-home .fd-button+.fd-button {
+  border-left: 1px solid #25272c;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-home .fd-caption {
+  max-width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-home .fd-button .fd-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Сетка инструментов */
+body #editorPage.fd[data-touch]:not(.focused) .mt-tray {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  isolation: isolate;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-shade {
+  position: absolute;
+  inset: 0;
+  background: rgb(2 4 10 / .52);
+  animation: mt-fade .16s ease-out;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-drawer {
+  position: relative;
+  margin: 0;
+  width: min(100%,600px);
+  max-height: 100%;
+  overflow: auto;
+  background: #151619;
+  color: #e8ecf1;
+  border-top: 1px solid #36383f;
+  overscroll-behavior: contain;
+  animation: mt-drawer .22s var(--fd-ease);
+  box-shadow: 0 -14px 38px #0003;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-tray-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 5px 6px 4px 18px;
+  gap: 0;
+  min-height: 58px;
+  background: #151619;
+  border-bottom: 1px solid #34363d;
+  touch-action: none;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-tray-head::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: calc(50% - 17px);
+  width: 34px;
+  height: 3px;
+  background: #565a65;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-tray-head h2 {
+  flex: 1;
+  margin: 0;
+  font: 600 18px/1.1 var(--fd-type);
+  text-transform: none;
+  letter-spacing: -.03em;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-tray-head .fd-button {
+  color: #c3cbd8;
+  width: var(--mt-btn);
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-tray-head .fd-icon {
+  height: 19px;
+  width: 19px;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 1px;
+  background: #2a2d32;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-grid .mt-tool {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 75px;
+  height: clamp(79px,11.6dvh,114px);
+  gap: 10px;
+  padding: 8px 2px;
+  font-size: clamp(12px,3.35vw,14px);
+  letter-spacing: -.01em;
+  background: #151619;
+  color: #dce1e9;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-grid .mt-tool .fd-icon {
+  width: 27px;
+  height: 27px;
+  stroke-width: 1.45;
+  color: #e2e9f6;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-grid .mt-tool[data-section=pins] .fd-icon {
+  color: #88b7ff;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-grid .mt-tool:active .fd-icon {
+  color: white;
+}
+@keyframes mt-drawer {
+  from { opacity: .7; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes mt-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* Быстрая правка. Подпись параметра работает как точный ввод. */
+body #editorPage.fd[data-touch]:not(.focused) .mt-tune {
+  position: relative;
+  display: flex;
+  order: 0;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 52px;
+  width: 100%;
+  padding: 0 48px;
+  background: var(--mt-surface);
+  border-bottom: 1px solid var(--mt-line);
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-tune .mt-readout {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 6px;
+  gap: 11px;
+  font-size: 16px;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-label {
+  color: #e7ecf5;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: -.02em;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-number {
+  flex: none;
+  color: #91bbff;
+  font: 600 16px/1 var(--fd-mono);
+  font-variant-numeric: tabular-nums;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-tune .mt-reset {
+  position: absolute;
+  right: 5px;
+  width: var(--mt-btn);
+  padding: 0;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-tune .mt-reset .fd-icon {
+  width: 18px;
+  height: 18px;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-meter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 45px;
+  padding: 0 5px;
+  border-bottom: 1px solid #24272d;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-meter .fd-button {
+  color: #a7b6ce;
+  height: 100%;
+  width: var(--mt-btn);
+  padding: 0;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-meter .fd-icon {
+  height: 18px;
+  width: 18px;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-meter input.mt-fine[type=range] {
+  --mt-track: linear-gradient(90deg,#434853 0 var(--start),#4b8bff var(--start) var(--end),#434853 var(--end) 100%);
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 36px;
+  margin: 0;
+  padding: 0;
+  background: var(--mt-track) center / 100% 3px no-repeat;
+  box-shadow: none;
+  border: none;
+  border-radius: 0;
+  touch-action: none;
+  cursor: ew-resize;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-meter input.mt-fine.mt-bipolar[type=range] {
+  background: linear-gradient(#8993a4,#8993a4) var(--mid) center / 1px 11px no-repeat,
+    var(--mt-track) center / 100% 3px no-repeat;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-meter input.mt-fine[type=range]::-webkit-slider-runnable-track {
+  height: 16px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-meter input.mt-fine[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  background: #e2e9f5;
+  border: 1px solid #0f121a;
+  box-shadow: 0 0 0 1px #090b0e;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-meter input.mt-fine[type=range]::-moz-range-track {
+  height: 16px;
+  background: transparent;
+  border: none;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-meter input.mt-fine[type=range]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 0;
+  background: #e2e9f5;
+  border: 1px solid #0f121a;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-meter input.mt-fine:active::-webkit-slider-thumb { background: #8fbbff; }
+body #editorPage.fd[data-touch]:not(.focused) .mt-meter input.mt-fine::-moz-range-progress { background: transparent; }
+body #editorPage.fd[data-touch]:not(.focused) .mt-meter input.mt-fine:focus-visible { outline: 1px solid var(--fd-sky); }
+body #editorPage.fd[data-touch]:not(.focused) .mt-edit {
+  display: grid;
+  grid-template-columns: 48px minmax(0,1fr) 48px 50px;
+  align-items: stretch;
+  gap: 5px;
+  min-height: 55px;
+  padding: 5px 7px;
+  margin: 0 auto;
+  max-width: 640px;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-edit .fd-button {
+  padding: 4px 6px;
+  font-size: 14px;
+  gap: 9px;
+  color: #dae2ef;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-edit .mt-switch .fd-caption {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-edit .mt-ok {
+  color: white;
+  background: var(--fd-blue);
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-edit .mt-ok:active:enabled {
+  background: #1146a4;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-edit .mt-ok .fd-icon {
+  width: 24px;
+  height: 24px;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-choices {
+  position: absolute;
+  z-index: 8;
+  width: min(276px, calc(100% - 30px));
+  inset: 50% auto auto 50%;
+  transform: translate(-50%,-50%);
+  background: #111317f7;
+  border: 1px solid #3a3e48;
+  padding: 4px;
+  box-shadow: 0 12px 38px #0008;
+  pointer-events: none;
+  font-size: 14px;
+  animation: mt-fade .1s ease-out;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 39px;
+  padding: 0 11px;
+  color: #c7cdd8;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-option span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-option b {
+  font: 500 14px/1 var(--fd-mono);
+  font-variant-numeric: tabular-nums;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-option.mt-picked {
+  color: white;
+  font-weight: 600;
+  background: var(--fd-blue);
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-gesture-hint {
+  position: absolute;
+  inset: auto auto 12px 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  z-index: 6;
+  transform: translateX(-50%);
+  padding: 9px 13px;
+  background: #12151bdf;
+  border: 1px solid #ffffff26;
+  color: #e3ebfa;
+  font: 500 12px/1.2 var(--fd-type);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: mt-fade .18s ease-out;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-info {
+  position: absolute;
+  inset: auto 9px 9px auto;
+  z-index: 7;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-info .mt-zoom {
+  padding: 6px 10px;
+  min-height: 37px;
+  background: #10131ae8;
+  color: #e2eaff;
+  font: 500 12px/1 var(--fd-mono);
+  border: 1px solid #414752;
+  gap: 6px;
+}
+body #editorPage.fd[data-touch]:not(.focused) .mt-info .mt-zoom svg { width: 16px; height: 16px; }
+body #editorPage.fd[data-touch]:not(.focused) #canvasContainer.fd-magnified .mt-gesture-hint { display: none; }
+body #editorPage.fd[data-touch]:not(.focused)[data-touch=tune] #canvasContainer .fd-shot { display: none; }
+body #editorPage.fd[data-touch]:not(.focused) .fd-layout #section-right-controls .mt-selected :is(.control-val,.dr-label output) {
+  color: white;
+  background: var(--fd-blue);
+  border-color: var(--fd-blue);
+}
+body #editorPage.fd[data-touch]:not(.focused) .fd-layout #section-right-controls :is(.control-head,.dr-label):has(+input[type=range]) {
+  cursor: pointer;
+}
+body #editorPage.fd[data-touch]:not(.focused) .fd-rail { visibility: hidden; }
+
+/* Панели каталога и списка раздела */
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=phone]:is([data-touch=list],[data-touch=catalog]) .fd-layout {
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr) 21px minmax(0,min(var(--fd-sheet),64%));
+  grid-template-areas: "stage" "handle" "sheet";
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=phone]:is([data-touch=list],[data-touch=catalog]) .fd-layout .fd-handle {
+  grid-area: handle;
+  height: 21px;
+  background: #141518;
+  border-top: 1px solid #2c3038;
+  display: flex;
+  touch-action: none;
+}
+body #editorPage.fd[data-touch]:not(.focused) .fd-layout .fd-handle span {
+  width: 48px;
+  height: 4px;
+  border-radius: 0;
+  background: #626b7a;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=phone] .fd-layout :is(.fd-inspector,#section-presets) {
+  grid-area: sheet;
+  border-top: 0;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-touch=list] .fd-layout .fd-inspector {
+  display: flex !important;
+  min-height: 0;
+  height: 100%;
+  border-top: 0;
+}
+body #editorPage.fd[data-touch]:not(.focused) .fd-layout .fd-inspector .fd-heading {
+  min-height: 38px;
+  max-height: 44px;
+  padding: 0 11px 0 16px;
+}
+body #editorPage.fd[data-touch]:not(.focused) .fd-layout .fd-heading .fd-number { display: none; }
+body #editorPage.fd[data-touch]:not(.focused)[data-touch=catalog] .fd-layout #section-presets,
+body #editorPage.fd[data-touch]:not(.focused)[data-touch=films] .fd-layout #section-presets {
+  display: flex !important;
+  max-height: 100%;
+  height: 100%;
+  min-height: 0;
+  border-right: none;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-touch=catalog] #section-presets .fd-library-top {
+  padding-right: 10px;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=phone].fd-keyboard:is([data-touch=catalog],[data-touch=list]) .fd-layout {
+  grid-template-rows: minmax(0,1fr) 0 minmax(0,3fr);
+}
+body #editorPage.fd[data-touch]:not(.focused).fd-keyboard .fd-inspector .fd-heading,
+body #editorPage.fd[data-touch]:not(.focused).fd-keyboard .fd-layout .fd-handle {
+  display: none !important;
+}
+body #editorPage.fd[data-touch]:not(.focused).fd-keyboard .mt-footer { padding-bottom: 0; }
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=phone][data-touch=films] .fd-layout {
+  grid-template-rows: minmax(0,1fr) minmax(0,min(160px,45%));
+  grid-template-columns: minmax(0,1fr);
+  grid-template-areas: "stage" "sheet";
+}
+/* Контактная лента использует те же изображения и обработчики, что и каталог. */
+body #editorPage.fd[data-touch]:not(.focused)[data-touch=films] .fd-layout #section-presets {
+  padding: 0;
+  min-width: 0;
+  background: var(--mt-surface);
+  overflow: hidden;
+  border-top: 1px solid var(--mt-line);
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-touch=films] .fd-layout #section-presets :is(.fd-library-top,.findFilm,.fd-filter-strip,.fd-film-foot,#noFilm) {
+  display: none !important;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-touch=films] .fd-layout #section-presets .fd-film-info {
+  display: grid !important;
+  order: 2;
+  grid-template-columns: minmax(0,1fr) minmax(145px,1.18fr);
+  min-height: 42px;
+  flex: 0 0 42px;
+  padding: 0 13px;
+  border: 0;
+  border-top: 1px solid #2a2e36;
+  background: var(--mt-surface);
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-touch=films] .fd-layout #section-presets #presetsList {
+  display: flex;
+  flex: 1 1 0;
+  flex-flow: row nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  gap: 5px;
+  padding: 7px 9px 6px;
+  scroll-padding-inline: 9px;
+  scroll-snap-type: x proximity;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-x;
+  scrollbar-width: none;
+  background: #111215;
+  border: 0;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-touch=films] .fd-layout #section-presets #presetsList::-webkit-scrollbar { display: none; }
+body #editorPage.fd[data-touch]:not(.focused)[data-touch=films] .fd-layout #section-presets #presetsList .preset-row.stock-row {
+  display: flex;
+  position: relative;
+  flex: 0 0 clamp(96px,27vw,128px);
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  align-self: stretch;
+  overflow: hidden;
+  background: #1b1d22;
+  scroll-snap-align: start;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-touch=films] .fd-layout #section-presets #presetsList .stock-row .stock-choose {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: stretch;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  gap: 0;
+  padding: 2px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  touch-action: pan-x;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-touch=films] .fd-layout #section-presets #presetsList .stock-row .stock-choose canvas {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  height: 0;
+  padding: 0;
+  object-fit: cover;
+  background: #21232a;
+  pointer-events: none;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-touch=films] .fd-layout #section-presets #presetsList .stock-row .stock-meta {
+  display: block;
+  flex: none;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 4px 5px;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-touch=films] .fd-layout #section-presets #presetsList .stock-row .stock-meta strong {
+  display: block;
+  font: 500 12px/1.22 var(--fd-type);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-touch=films] .fd-layout #section-presets #presetsList .stock-row :is(.stock-meta small,.stock-fav) {
+  display: none;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-touch=films] .fd-layout #section-presets #presetsList .stock-row.active {
+  background: var(--fd-blue) !important;
+}
+
+/* Альбомная ориентация. Снимок остаётся рядом со списком. */
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=side] {
+  --fd-header: 43px;
+  --mt-btn: 40px;
+  --mt-bottom: 46px;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=side] .mt-home .fd-button {
+  flex-direction: row;
+  gap: 8px;
+  font-size: 13px;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=side] .mt-tune {
+  flex-basis: 41px;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=side] .mt-footer:has(.mt-meter:not([hidden])) {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=side] .mt-meter {
+  min-width: 0;
+  padding-inline: 2px;
+  border: 0;
+  gap: 2px;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=side] .mt-edit {
+  grid-template-columns: 42px minmax(120px,1fr) 42px 48px;
+  min-height: 46px;
+  padding: 3px 5px;
+  gap: 3px;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=side] .mt-edit .fd-button { font-size: 13px; padding: 0 5px; }
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=side] .mt-tray {
+  justify-content: flex-end;
+  align-items: stretch;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=side] .mt-drawer {
+  width: clamp(360px,54vw,484px);
+  border-top: 0;
+  border-left: 1px solid #32343b;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=side] .mt-tray-head { min-height: 43px; padding-block: 1px; }
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=side] .mt-tray-head::before { display: none; }
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=side] .mt-grid .mt-tool {
+  min-height: 60px;
+  height: clamp(60px,calc((100dvh - 136px - var(--fd-safe-bottom)) / 3),115px);
+  gap: 5px;
+  font-size: 13px;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=side] .mt-grid .mt-tool svg { width: 23px; height: 23px; }
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=side]:is([data-touch=list],[data-touch=catalog],[data-touch=films]) .fd-layout {
+  grid-template-areas: "stage sheet";
+  grid-template-columns: minmax(0,1fr) clamp(258px,40vw,350px);
+  grid-template-rows: minmax(0,1fr);
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=side] .fd-layout :is(.fd-inspector,#section-presets) {
+  grid-area: sheet;
+  border-left: 1px solid var(--mt-line);
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=side] .fd-layout .fd-handle { display: none !important; }
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=side][data-touch=films] .fd-layout #section-presets #presetsList {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-auto-rows: 105px;
+  align-content: start;
+  overflow: hidden auto;
+  touch-action: pan-y;
+  scroll-snap-type: y proximity;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=side][data-touch=films] .fd-layout #section-presets #presetsList .stock-row .stock-choose {
+  touch-action: pan-y;
+}
+body #editorPage.fd[data-touch]:not(.focused)[data-mode=side].fd-keyboard .mt-footer { display: none; }
+
+@media (max-width: 388px) {
+  body #editorPage.fd[data-touch]:not(.focused) { --mt-btn: 41px; }
+  body #editorPage.fd[data-touch]:not(.focused) .fd-head #btnHeaderUpload { padding: 0 7px; }
+  body #editorPage.fd[data-touch]:not(.focused) .fd-head .fd-actions { gap: 0; }
+  body #editorPage.fd[data-touch]:not(.focused) .mt-edit { grid-template-columns: 42px minmax(0,1fr) 42px 45px; gap: 3px; }
+  body #editorPage.fd[data-touch]:not(.focused) .mt-edit .fd-button { font-size: 13px; }
+}
+@media (max-width: 356px) {
+  body #editorPage.fd[data-touch]:not(.focused) { --mt-btn: 40px; }
+  body #editorPage.fd[data-touch]:not(.focused) .fd-head { padding-inline: 2px; }
+  body #editorPage.fd[data-touch]:not(.focused) .fd-head #btnHeaderUpload { min-width: 40px; padding: 0; }
+  body #editorPage.fd[data-touch]:not(.focused) .fd-head #btnHeaderUpload .labIcon { display: block; }
+  body #editorPage.fd[data-touch]:not(.focused) .fd-head #btnHeaderUpload .labCaption { display: none; }
+  body #editorPage.fd[data-touch]:not(.focused) .mt-tray-head { padding-left: 11px; }
+  body #editorPage.fd[data-touch]:not(.focused) .mt-tray-head h2 { font-size: 17px; }
+  body #editorPage.fd[data-touch]:not(.focused) .mt-edit .mt-switch .fd-icon { display: none; }
+  body #editorPage.fd[data-touch]:not(.focused) .mt-grid .mt-tool { font-size: 12px; }
+}
+@media (max-width: 300px) {
+  body #editorPage.fd[data-touch]:not(.focused) .fd-head .mt-hist { display: none !important; }
+  body #editorPage.fd[data-touch]:not(.focused) .mt-home .fd-button { font-size: 11px; }
+}
+@media (max-height: 550px) and (max-width: 549px) {
+  body #editorPage.fd[data-touch]:not(.focused) { --mt-bottom: 50px; --fd-header: 44px; }
+  body #editorPage.fd[data-touch]:not(.focused) .mt-grid .mt-tool { height: 72px; min-height: 62px; }
+  body #editorPage.fd[data-touch]:not(.focused) .mt-readout { font-size: 14px; }
+  body #editorPage.fd[data-touch]:not(.focused) .mt-tune { flex-basis: 43px; }
+}
+@media (hover:hover) {
+  body #editorPage.fd[data-touch]:not(.focused) .mt-grid .mt-tool:hover, body #editorPage.fd[data-touch]:not(.focused) .mt-home .fd-button:hover:enabled {
+    background: var(--fd-blue);
+    color: white;
+  }
+  body #editorPage.fd[data-touch]:not(.focused) .mt-grid .mt-tool:hover svg { color: white; }
+}
+@media (prefers-reduced-motion:reduce) {
+  body #editorPage.fd[data-touch]:not(.focused) .mt-drawer, body #editorPage.fd[data-touch]:not(.focused) .mt-shade, body #editorPage.fd[data-touch]:not(.focused) .mt-choices, body #editorPage.fd[data-touch]:not(.focused) .mt-gesture-hint { animation: none; }
+}

@@ -1,0 +1,1104 @@
+/* Цвет активного элемента общий для панелей, диалогов и вложенных меню. */
+body :is(#editorPage.fd,.labPop.fd-popup,#stock-dialog,#xpDialog,.crop-overlay,.labDialog.fd-dialog) {
+  --fd-selected: #185cd3;
+  --fd-selected-hover: #1b61d9;
+  --fd-selected-down: #104bb3;
+  --fd-selected-text: #fff;
+  --fd-sans: Arial,"Segoe UI",sans-serif;
+  --fd-numeric: Consolas,"SF Mono",monospace;
+  --fd-square: 13px;
+}
+
+body #editorPage.fd :is(.fd-button,.btn,.tab-item,.labField,.stock-fav,.stock-choose,.exp-opt) {
+  border-radius: 0!important;
+  background-clip: border-box;
+  transition: background-color .14s,color .14s,border-color .14s;
+}
+
+body #editorPage.fd .fd-head .fd-button,body #editorPage.fd .fd-rail .fd-section {
+  border: 0;
+  box-shadow: none;
+  isolation: isolate;
+}
+
+body #editorPage.fd .fd-rail .fd-section::before,body #editorPage.fd .fd-rail .fd-section::after {
+  content: none!important;
+  display: none!important;
+}
+
+body #editorPage.fd .fd-rail .fd-section[aria-pressed=true] .fd-caption {
+  color: inherit;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+body #editorPage.fd :is(.fd-rail,.fd-head,.fd-heading-actions,.fd-stage-strip,.fd-library-top) .fd-button[aria-pressed=true],body #editorPage.fd .fd-layout .proof button:is(.on,[aria-pressed=true]),body #editorPage.fd .fd-layout .hist button.on,body #editorPage.fd .fd-head button[aria-expanded=true] {
+  background: var(--fd-selected)!important;
+  border-color: var(--fd-selected)!important;
+  color: var(--fd-selected-text)!important;
+  box-shadow: none!important;
+}
+
+body #editorPage.fd .fd-layout :is(.fd-rail,.fd-stage-strip,.proof) button[aria-pressed=true] svg {
+  color: inherit;
+  opacity: 1;
+}
+
+body #editorPage.fd .fd-layout .fd-rail .fd-section[aria-pressed=true]:hover,body #editorPage.fd .fd-layout .fd-button[aria-pressed=true]:hover,body #editorPage.fd .fd-layout .proof button.on:hover {
+  background: var(--fd-selected-hover)!important;
+  border-color: var(--fd-selected-hover)!important;
+}
+
+body #editorPage.fd .fd-layout :is(.fd-rail,.fd-stage-strip) .fd-button[aria-pressed=true]:active {
+  background: var(--fd-selected-down)!important;
+}
+
+body #editorPage.fd .fd-layout :is(.fd-section,.fd-button)[aria-pressed=true]:focus-visible {
+  outline-color: #eaf3ff;
+  outline-offset: -3px;
+}
+
+body #editorPage.fd #section-presets .fd-filter-strip:not(:has(.stock-top [aria-pressed=true])) .tab-item.active,body #editorPage.fd #section-presets .fd-filter-strip .stock-top button[aria-pressed=true] {
+  color: white!important;
+  background: var(--fd-selected)!important;
+  border-color: var(--fd-selected)!important;
+  font-weight: 600;
+  box-shadow: none!important;
+}
+
+body #editorPage.fd #section-presets .fd-filter-strip .tab-item.active::before,body #editorPage.fd #section-presets .fd-filter-strip .tab-item.active::after {
+  display: none!important;
+  content: none!important;
+}
+
+body #editorPage.fd .fd-layout #section-presets #presetsList .preset-row.active {
+  background: var(--fd-selected)!important;
+  color: white;
+  border-color: var(--fd-selected)!important;
+  box-shadow: none!important;
+}
+
+body #editorPage.fd .fd-layout #section-presets #presetsList .preset-row.active:hover {
+  background: var(--fd-selected-hover)!important;
+  border-color: var(--fd-selected-hover)!important;
+}
+
+body #editorPage.fd .fd-layout #section-presets #presetsList .preset-row.active :is(.stock-choose,.stock-meta,.stock-meta strong,.preset-name) {
+  color: white;
+  background: transparent;
+}
+
+body #editorPage.fd .fd-layout #section-presets #presetsList .preset-row.active :is(.stock-meta small,.preset-desc,.stock-kind) {
+  color: #e1ecff;
+}
+
+body #editorPage.fd #section-presets #presetsList .preset-row.active .stock-fav {
+  background: transparent;
+  color: #dae9ff;
+}
+
+body #editorPage.fd #section-presets.fd-grid #presetsList .preset-row.active .stock-fav {
+  background: #0e1a32d9;
+  color: white;
+}
+
+body #editorPage.fd #section-presets #presetsList .stock-row .stock-fav[aria-pressed=true] {
+  background: var(--fd-selected);
+  color: white;
+}
+
+body #editorPage.fd #section-presets #presetsList .preset-row.active .stock-fav[aria-pressed=true] {
+  background: #0c3f9e;
+  color: white;
+}
+
+body #editorPage.fd #section-presets #presetsList .preset-row.active::before,body #editorPage.fd #section-presets #presetsList .preset-row.active::after {
+  content: none!important;
+}
+
+body #editorPage.fd #section-presets #presetsList .preset-row.active canvas {
+  outline: 1px solid #ffffff40;
+  outline-offset: -1px;
+}
+
+body #editorPage.fd #section-right-controls :is(button,.btn,.labField,.dr-row button,.sheetOpen) {
+  border-radius: 0!important;
+  text-shadow: none;
+  box-shadow: none;
+  transition: background-color .13s,color .13s,border-color .13s;
+}
+
+body #editorPage.fd #section-right-controls button:is([aria-pressed=true],[aria-selected=true],.active,.on),body #editorPage.fd #section-right-controls .labField[aria-expanded=true],body #editorPage.fd #section-right-controls #xp button[aria-pressed=true],body #editorPage.fd #section-right-controls #passport button[aria-pressed=true] {
+  background: var(--fd-selected)!important;
+  border-color: var(--fd-selected)!important;
+  color: var(--fd-selected-text)!important;
+  box-shadow: none!important;
+  outline-offset: -3px;
+}
+
+body #editorPage.fd #section-right-controls button:is([aria-pressed=true],[aria-selected=true],.active,.on):not(:disabled):hover,body #editorPage.fd #section-right-controls #xp button[aria-pressed=true]:hover,body #editorPage.fd #section-right-controls #passport button[aria-pressed=true]:hover {
+  background: var(--fd-selected-hover)!important;
+  border-color: var(--fd-selected-hover)!important;
+  color: white!important;
+}
+
+body #editorPage.fd #section-right-controls :is(.dr-row) button:is(.active,[aria-pressed=true])::before,body #editorPage.fd #section-right-controls :is(.dr-row) button:is(.active,[aria-pressed=true])::after {
+  display: none!important;
+  content: none;
+}
+
+body #editorPage.fd #section-right-controls :is(.dr-row) button[aria-pressed=true]:focus-visible {
+  outline: 2px solid #ddecff!important;
+  outline-offset: -3px;
+}
+
+body #editorPage.fd #section-right-controls button[aria-pressed=true] :is(small,span:not(.samplePrint),em) {
+  color: inherit;
+}
+
+body #editorPage.fd #section-right-controls button[aria-pressed=true] svg {
+  color: inherit;
+}
+
+body #editorPage.fd #section-right-controls button:not(.labColor):disabled {
+  cursor: default;
+  opacity: .44;
+}
+
+body #editorPage.fd #section-right-controls :is(.dr-reset,.btn,.labField,.sheetOpen):not(:disabled):active {
+  background: #303746;
+  color: #fff;
+}
+
+/* Квадратный бегунок не увеличивается при перетаскивании. */
+body #editorPage.fd .fd-layout :is(#section-right-controls,#stock-tools) input[type=range] {
+  --fd-knob: var(--fd-square);
+  --fd-tip: #e0e6ef;
+  --fd-active: #498afd;
+  --fd-track: 3px;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body #editorPage.fd .fd-layout :is(#section-right-controls,#stock-tools) input[type=range]:not(:disabled):is(:focus-visible,:active) {
+  --fd-tip: #73a9ff;
+  outline-offset: 1px;
+}
+
+body #editorPage.fd .fd-layout #section-right-controls input[type=range][data-bipolar] {
+  --fd-slider-bg: #414550;
+}
+
+body #editorPage.fd .fd-layout #section-right-controls .control-unit:focus-within .control-head {
+  color: #e5ebf4;
+}
+
+body :is(#editorPage.fd,#stock-dialog,.fd-popup,#xpDialog,.crop-overlay) input[type=range]::-webkit-slider-thumb {
+  border-radius: 0!important;
+  box-sizing: border-box;
+  transform: none!important;
+  min-width: 0;
+  min-height: 0;
+  transition: background-color .12s linear;
+}
+
+body :is(#editorPage.fd,#stock-dialog,.fd-popup,#xpDialog,.crop-overlay) input[type=range]::-moz-range-thumb {
+  border-radius: 0!important;
+  box-sizing: border-box;
+  transform: none!important;
+  min-width: 0;
+  min-height: 0;
+  transition: background-color .12s linear;
+}
+
+body :is(#editorPage.fd,#stock-dialog,.fd-popup,#xpDialog,.crop-overlay) input[type=range]::-webkit-slider-runnable-track {
+  border-radius: 0!important;
+}
+
+body :is(#editorPage.fd,#stock-dialog,.fd-popup,#xpDialog,.crop-overlay) input[type=range]::-moz-range-track {
+  border-radius: 0!important;
+}
+
+body :is(.fd-popup,#xpDialog,.crop-overlay,.save-preset-overlay,#stock-dialog) input[type=range] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  min-width: 0;
+  height: 32px;
+  min-height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  cursor: ew-resize;
+  background: linear-gradient(to right,#498afd 0 var(--fill,0%),#444953 var(--fill,0%) 100%) center/100% 3px no-repeat;
+  touch-action: pan-y;
+}
+
+body :is(.fd-popup,#xpDialog,.crop-overlay,.save-preset-overlay,#stock-dialog) input[type=range]::-webkit-slider-runnable-track {
+  background: transparent;
+  height: var(--fd-square,14px);
+  border: none;
+  box-shadow: none;
+}
+
+body :is(.fd-popup,#xpDialog,.crop-overlay,.save-preset-overlay,#stock-dialog) input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: var(--fd-square,14px);
+  height: var(--fd-square,14px);
+  margin: 0;
+  border: 1px solid #131820;
+  background: #e3ebf5;
+  box-shadow: 0 0 0 1px #0e1015;
+}
+
+body :is(.fd-popup,#xpDialog,.crop-overlay,.save-preset-overlay,#stock-dialog) input[type=range]::-moz-range-track {
+  background: transparent;
+  height: var(--fd-square,14px);
+  border: none;
+}
+
+body :is(.fd-popup,#xpDialog,.crop-overlay,.save-preset-overlay,#stock-dialog) input[type=range]::-moz-range-thumb {
+  width: var(--fd-square,14px);
+  height: var(--fd-square,14px);
+  border: 1px solid #131820;
+  background: #e3ebf5;
+  box-shadow: 0 0 0 1px #0e1015;
+}
+
+body :is(.fd-popup,#xpDialog,.crop-overlay,.save-preset-overlay,#stock-dialog) input[type=range]::-moz-range-progress {
+  background: transparent;
+}
+
+body :is(.fd-popup,#xpDialog,.crop-overlay,.save-preset-overlay,#stock-dialog) input[type=range]:active::-webkit-slider-thumb {
+  background: #73a9ff;
+}
+
+body :is(.fd-popup,#xpDialog,.crop-overlay,.save-preset-overlay,#stock-dialog) input[type=range]:active::-moz-range-thumb {
+  background: #73a9ff;
+}
+
+@media (pointer:coarse) {
+  body :is(#editorPage.fd,.labPop.fd-popup,#stock-dialog,#xpDialog,.crop-overlay) {
+    --fd-square: 17px;
+  }
+
+  body #editorPage.fd .fd-layout #section-right-controls input[type=range],body #editorPage.fd .fd-layout #section-presets #stock-tools .stock-strength input[type=range] {
+    height: 40px;
+    min-height: 40px;
+    --fd-knob: 17px;
+  }
+
+  body :is(.fd-popup,#xpDialog,.crop-overlay,.save-preset-overlay,#stock-dialog) input[type=range] {
+    height: 40px;
+  }
+
+}
+/* Выпадающие списки редактора. Палитра и меню вставляются в верхний слой документа. */
+body #editorPage.fd #section-right-controls :is(.labField,.select-input:not(.labNative)) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  position: relative;
+  min-width: 0;
+  min-height: 38px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  background: #202227;
+  border: 1px solid #353942;
+  border-radius: 0;
+  color: #dfe4eb;
+  text-align: left;
+  font: 500 13px/1.3 var(--fd-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+body #editorPage.fd #section-right-controls .labField>span {
+  flex: 1 1 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+body #editorPage.fd #section-right-controls .labField:not(.labColor)::after {
+  content: "";
+  display: block;
+  position: static;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  margin: 0 3px 3px 8px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  background: transparent;
+  color: #a6b0c1;
+  transition: transform .14s var(--fd-ease);
+}
+
+body #editorPage.fd #section-right-controls .labField[aria-expanded=true]:not(.labColor)::after {
+  transform: translateY(3px) rotate(225deg);
+  color: #fff;
+}
+
+body #editorPage.fd #section-right-controls .labField:is(:hover,:focus-visible):not(:disabled) {
+  background: #282b32;
+  border-color: #485167;
+  color: #fff;
+}
+
+body #editorPage.fd #section-right-controls .labField.labColor {
+  justify-content: flex-start;
+  gap: 10px;
+  font: 400 13px/1 var(--fd-numeric);
+  font-variant-numeric: tabular-nums;
+}
+
+body #editorPage.fd #section-right-controls .labField.labColor::before {
+  content: "";
+  position: static;
+  display: block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: var(--swatch);
+  border: 1px solid #ffffff40;
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+body #editorPage.fd #section-right-controls .labField.labColor::after {
+  display: none;
+}
+
+body #editorPage.fd #section-right-controls .labField.labColor[aria-expanded=true]::before {
+  border-color: white;
+}
+
+body #editorPage.fd #section-right-controls select.labNative,body #editorPage.fd #section-right-controls input.labNative {
+  display: none!important;
+}
+
+body .labPop.fd-popup {
+  position: fixed;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 5px;
+  min-width: 200px;
+  width: max-content;
+  max-width: min(384px,calc(100vw - 16px));
+  border: 1px solid #505156;
+  border-radius: 0;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: #4a4f57 #15171b;
+  overscroll-behavior: contain;
+  background: #101113;
+  color: #dce2ed;
+  font: 400 14px/1.3 var(--fd-sans);
+  box-shadow: 0 16px 44px #000a;
+  letter-spacing: normal;
+  text-transform: none;
+  color-scheme: dark;
+  animation: fd-popup-in .105s ease-out;
+}
+
+@keyframes fd-popup-in {
+  from {
+    opacity: .25;
+  }
+
+  to {
+    opacity: 1;
+  }
+
+}
+body .labPop.fd-popup .labTitle {
+  position: sticky;
+  top: -5px;
+  z-index: 2;
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+body .labPop.fd-popup .labTitle+.labItem {
+  margin-top: 5px;
+}
+
+body .labPop.fd-popup .labItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 1px 0 0;
+  padding: 8px 11px;
+  min-height: 37px;
+  height: auto;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: #d9dee8;
+  box-shadow: none;
+  text-align: left;
+  white-space: normal;
+  text-transform: none;
+  font: 400 14px/1.3 var(--fd-sans);
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: color .1s,background-color .1s;
+  touch-action: manipulation;
+  scroll-margin-top: 44px;
+}
+
+body .labPop.fd-popup .labItem::before,body .labPop.fd-popup .labItem::after {
+  content: none!important;
+}
+
+body .labPop.fd-popup .labItem span {
+  flex: 1 1 auto;
+  color: inherit;
+  overflow-wrap: anywhere;
+  letter-spacing: inherit;
+  line-height: 1.3;
+}
+
+body .labPop.fd-popup .labItem small {
+  margin-left: auto;
+  flex: 0 0 auto;
+  color: #939caa;
+  font: 400 12px/1 var(--fd-numeric);
+}
+
+body .labPop.fd-popup .labItem:not(:disabled):is(:hover,:focus-visible) {
+  background: var(--fd-selected);
+  color: white;
+}
+
+body .labPop.fd-popup .labItem:not(:disabled):focus-visible {
+  outline: 1px solid #a0c4ff;
+  outline-offset: -1px;
+}
+
+body .labPop.fd-popup .labItem[aria-selected=true] {
+  background: var(--fd-selected)!important;
+  color: white!important;
+  box-shadow: none!important;
+  font-weight: 600;
+}
+
+body .labPop.fd-popup .labItem[aria-selected=true] small {
+  color: #fff;
+  font: 600 14px/1 var(--fd-sans);
+}
+
+body .labPop.fd-popup .labItem[aria-selected=true]:hover {
+  background: var(--fd-selected-hover)!important;
+}
+
+body .labPop.fd-popup .labItem[aria-selected=true]:focus-visible {
+  outline: 1px solid #aecbff;
+  outline-offset: -3px;
+}
+
+body .labPop.fd-popup .labItem[aria-selected=true]:active {
+  background: var(--fd-selected-down)!important;
+}
+
+body .labPop.fd-popup .labItem:disabled {
+  opacity: .42;
+  cursor: default;
+}
+
+body .labPop.fd-popup hr {
+  width: auto;
+  height: 0;
+  margin: 5px 6px;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid #30323a;
+}
+
+body .labPop.fd-popup.labPicker {
+  width: 300px;
+  max-width: calc(100vw - 20px);
+  padding: 8px 14px 14px;
+  overflow-y: auto;
+}
+
+body .labPop.fd-popup.labPicker .labTitle {
+  padding: 7px 0 10px;
+  margin-bottom: 10px;
+}
+
+body .labPop.fd-popup .labHex {
+  display: grid;
+  grid-template-columns: 40px minmax(0,1fr);
+  gap: 8px;
+  align-items: stretch;
+  min-height: 40px;
+  margin-bottom: 9px;
+}
+
+body .labPop.fd-popup .labChip {
+  width: 100%;
+  height: 100%;
+  min-height: 36px;
+  border-radius: 0;
+  border: 1px solid #ffffff30;
+}
+
+body .labPop.fd-popup .labHex input {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 12px;
+  background: #0f1013;
+  color: #f4f6fa;
+  border: 1px solid #383d46;
+  border-radius: 0;
+  font: 400 16px/1 var(--fd-numeric);
+  text-transform: uppercase;
+  letter-spacing: .025em;
+}
+
+body .labPop.fd-popup .labHex input:focus-visible {
+  border-color: #6398fc;
+  outline: none;
+}
+
+body .labPop.fd-popup .labHex input[aria-invalid=true] {
+  border-color: #f1a79d;
+}
+
+body .labPop.fd-popup .labRGB {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  margin: 0;
+  color: #c0c7d4;
+  font: 500 13px/1 var(--fd-numeric);
+}
+
+body .labPop.fd-popup .labRGB input[type=range] {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+
+body .labPop.fd-popup .labSwatches {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 5px;
+  padding: 12px 0;
+  margin: 0;
+}
+
+body .labPop.fd-popup .labSwatches button {
+  display: block;
+  box-sizing: border-box;
+  min-height: 0;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #ffffff30;
+  border-radius: 0;
+  cursor: pointer;
+  transition: border-color .15s;
+}
+
+body .labPop.fd-popup .labSwatches button:is(:hover,:focus-visible) {
+  outline: 1px solid white;
+  outline-offset: -3px;
+}
+
+body .labPop.fd-popup .labFoot {
+  display: flex;
+  gap: 6px;
+  padding-top: 10px;
+  margin: 0;
+  border-top: 1px solid #2d3038;
+}
+
+body .labPop.fd-popup .labFoot button {
+  min-height: 38px;
+  flex: 1 1 auto;
+  padding: 8px 12px;
+  background: #272a31;
+  color: #dfe4ed;
+  border-radius: 0;
+  border: 0;
+  text-transform: none;
+  font: 500 13px/1.2 var(--fd-sans);
+}
+
+body .labPop.fd-popup .labFoot button.labPrimary {
+  background: var(--fd-selected);
+  color: #fff;
+}
+
+body .labPop.fd-popup .labFoot button.labPrimary:hover {
+  background: var(--fd-selected-hover);
+}
+
+/* Флажки */
+body #editorPage.fd .fd-layout :is(.stock-keep,.checkbox-label,.ppSwitch) {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 10px;
+  user-select: none;
+}
+
+body #editorPage.fd .fd-layout :is(#section-right-controls,#section-presets) :is(.stock-keep,.checkbox-label,.ppSwitch) input[type=checkbox] {
+  appearance: none!important;
+  -webkit-appearance: none!important;
+  display: inline-block;
+  flex: none;
+  position: relative;
+  box-sizing: border-box;
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  min-height: 17px;
+  opacity: 1;
+  padding: 0;
+  margin: 0;
+  border: 1px solid #626979;
+  border-radius: 0;
+  color: white;
+  background: #111318;
+  cursor: pointer;
+  outline-offset: 3px;
+  transition: border-color .12s,background-color .12s;
+}
+
+body #editorPage.fd .fd-layout :is(#section-right-controls,#section-presets) :is(.stock-keep,.checkbox-label,.ppSwitch) input[type=checkbox]:hover {
+  border-color: #a7c6ff;
+}
+
+body #editorPage.fd .fd-layout :is(#section-right-controls,#section-presets) :is(.stock-keep,.checkbox-label,.ppSwitch) input[type=checkbox]:checked {
+  background: var(--fd-selected);
+  border-color: #3778ec;
+}
+
+body #editorPage.fd .fd-layout :is(#section-right-controls,#section-presets) :is(.stock-keep,.checkbox-label,.ppSwitch) input[type=checkbox]:checked::after {
+  content: "";
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  top: 44%;
+  left: 50%;
+  width: 6px;
+  height: 10px;
+  border: 2px solid white;
+  border-left: none;
+  border-top: none;
+  transform: translate(-50%,-50%) rotate(45deg);
+  background: none;
+  opacity: 1;
+}
+
+body #editorPage.fd .fd-layout :is(#section-right-controls,#section-presets) :is(.stock-keep,.checkbox-label,.ppSwitch) input[type=checkbox]:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+@media(pointer:coarse) {
+  body .labPop.fd-popup .labItem {
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: 15px;
+  }
+
+  body .labPop.fd-popup .labTitle {
+    min-height: 38px;
+    padding: 12px;
+  }
+
+  body .labPop.fd-popup .labFoot button {
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  body .labPop.fd-popup .labSwatches {
+    gap: 8px;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+  }
+
+  body #editorPage.fd #section-right-controls :is(.labField,.select-input:not(.labNative)) {
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  body #editorPage.fd .fd-layout :is(#section-right-controls,#section-presets) :is(.stock-keep,.checkbox-label,.ppSwitch) {
+    min-height: 42px;
+    gap: 12px;
+  }
+
+  body #editorPage.fd .fd-layout :is(#section-right-controls,#section-presets) :is(.stock-keep,.checkbox-label,.ppSwitch) input[type=checkbox] {
+    width: 20px;
+    height: 20px;
+  }
+
+}
+/* Вертикальная прокрутка раздела. Порядок блоков задан в карте инструментов. */
+body #editorPage.fd .fd-layout .fd-inspector #section-right-controls:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  overflow-anchor: none;
+  scroll-padding: 10px 0 32px;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: #454b55 var(--fd-panel-bg);
+}
+
+body #editorPage.fd .fd-layout .fd-inspector #section-right-controls[hidden] {
+  display: none!important;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack.fd-selected:not([hidden]) {
+  flex: 0 0 auto;
+  width: 100%;
+  position: relative;
+  min-height: 0;
+  overflow: visible;
+  padding-bottom: 18px;
+  border-top: 1px solid #34373e;
+  background: var(--fd-panel-bg);
+  scroll-margin-top: 0;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack.fd-selected[hidden],body #editorPage.fd #section-right-controls .fd-stack .fd-internal-nav,body #editorPage.fd #section-right-controls .fd-stack .fd-internal-nav[hidden],body #editorPage.fd #section-right-controls #xp #xpReset[hidden] {
+  display: none!important;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .fd-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  min-height: 48px;
+  padding: 7px 9px 6px var(--fd-pad);
+  margin: 0;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  flex: none;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .fd-block-head .panel-title {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0 4px 0 0;
+  font: 600 15px/1.22 var(--fd-type);
+  text-transform: none;
+  color: #edf0f6;
+  letter-spacing: -.023em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+body #editorPage.fd #section-right-controls .fd-block-head .panel-title::before {
+  content: none;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .fd-block-head :is(.fd-section-pin,.fd-help),body #editorPage.fd #section-right-controls #xp .fd-part-heading .fd-clear-part {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  max-width: none;
+  border: 0;
+  background: none;
+  color: #9ca7b7;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: none;
+  touch-action: manipulation;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .fd-block-head :is(.fd-section-pin,.fd-help):hover,body #editorPage.fd #section-right-controls #xp .fd-part-heading .fd-clear-part:hover {
+  background: #262b32;
+  color: #e1e9fb;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .fd-block-head :is(.fd-section-pin,.fd-help) svg,body #editorPage.fd #section-right-controls #xp .fd-part-heading .fd-clear-part svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .fd-block-head .fd-section-pin[aria-pressed=true] {
+  background: var(--fd-blue)!important;
+  color: white!important;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .fd-block-head .panel-reset-btn {
+  font-size: 12px;
+  letter-spacing: 0;
+  flex: none;
+  color: var(--fd-sub);
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .fd-part {
+  position: relative;
+  scroll-margin: 6px 0 18px;
+  flex: none;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .fd-part-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding-top: 6px;
+  border-top: 1px solid #2b2f37;
+  min-height: 32px;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .fd-part-heading h4,body #editorPage.fd #section-right-controls .fd-stack .fd-mount-label {
+  font: 600 13px/1.3 var(--fd-type);
+  color: #c0c8d5;
+  text-transform: none;
+  letter-spacing: 0;
+  text-align: left;
+  min-width: 0;
+  flex: 1 1 auto;
+  padding: 3px 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .fd-part+.fd-part {
+  margin-top: 8px;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .fd-internal-nav+.fd-part>.fd-part-heading {
+  border-top: 0;
+  padding-top: 0;
+  min-height: 26px;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .fd-part>.fd-part-heading+* {
+  margin-top: 0;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .fd-part:focus-within>.fd-part-heading h4 {
+  color: #e3edfc;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack :is(.panel-body,.dr-body)>.fd-part:last-child {
+  padding-bottom: 0;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .dr-mount .fd-mount-label {
+  padding: 12px 10px 4px;
+  font-size: 14px;
+  color: #d9e4f7;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .dr-mount .dr-controls[open]>.dr-body {
+  max-height: none;
+  overflow: visible;
+  gap: 10px;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .dr-mount .dr-controls .dr-tab {
+  gap: 7px;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .dr-mount .dr-controls summary[hidden],body #editorPage.fd #section-right-controls .dr-controls.fd-stack summary[hidden] {
+  display: none!important;
+}
+
+body #editorPage.fd #section-right-controls .dr-controls.fd-stack .dr-body {
+  padding-bottom: 10px;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .advGroup+.advGroup {
+  padding-top: 0;
+}
+
+body #editorPage.fd #section-right-controls #xp.fd-stack>.fd-block-head {
+  padding-inline: 0;
+  margin-bottom: -8px;
+}
+
+body #editorPage.fd #section-right-controls #xp.fd-stack .xpPage+.xpPage {
+  margin-top: 8px;
+}
+
+body #editorPage.fd #section-right-controls #xp.fd-stack .xpPage .fd-part-heading {
+  margin: 0;
+  min-height: 34px;
+  padding: 5px 0 0;
+}
+
+body #editorPage.fd #section-right-controls #xp.fd-stack .fd-part-heading h4 {
+  font-size: 14px;
+}
+
+body #editorPage.fd #section-right-controls #xp.fd-stack #xpClear {
+  min-height: 38px;
+  width: 100%;
+  color: #c8ced9;
+  letter-spacing: 0;
+  font: 500 13px/1.2 var(--fd-type);
+  background: #1d2025;
+  border: 1px solid #393e47;
+  cursor: pointer;
+}
+
+body #editorPage.fd #section-right-controls #xp.fd-stack #xpClear:hover {
+  background: #2d3139;
+  color: white;
+}
+
+body #editorPage.fd #section-right-controls #passport.fd-stack .ppPane .fd-part-heading {
+  padding-top: 12px;
+}
+
+body #editorPage.fd #section-right-controls #passport.fd-stack .ppPane[data-sheet=edge]>.fd-part-heading {
+  padding-top: 0;
+}
+
+body #editorPage.fd #section-right-controls #passport.fd-stack .ppPane+.ppPane {
+  margin-top: 8px;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack .ppPane .fd-part-heading h4 {
+  font-size: 15px;
+  color: #dce7f7;
+}
+
+body #editorPage.fd #section-right-controls .fd-stack :is(.advGroup,.dr-tab,.xpPage,.ppPane)[role=group] {
+  scroll-margin-block: 12px;
+}
+
+@container deskTools (max-width:286px) {
+  body #editorPage.fd #section-right-controls .fd-stack .fd-block-head {
+    gap: 2px;
+    padding-right: 5px;
+  }
+
+  body #editorPage.fd #section-right-controls .fd-stack .fd-block-head .panel-title {
+    font-size: 14px;
+  }
+
+  body #editorPage.fd #section-right-controls .fd-stack .fd-block-head :is(.fd-section-pin,.fd-help) {
+    min-width: 29px;
+    width: 29px;
+  }
+
+  body #editorPage.fd #section-right-controls .fd-stack .fd-block-head .panel-reset-btn {
+    padding: 0 4px;
+  }
+
+}
+@media(pointer:coarse) {
+  body #editorPage.fd .fd-layout #section-right-controls .fd-stack .fd-block-head :is(.fd-section-pin,.fd-help),body #editorPage.fd .fd-layout #section-right-controls #xp .fd-part-heading .fd-clear-part {
+    width: 39px;
+    height: 40px;
+    min-width: 39px;
+    min-height: 40px;
+  }
+
+  body #editorPage.fd .fd-layout #section-right-controls .fd-stack .fd-block-head .panel-reset-btn {
+    min-height: 40px;
+  }
+
+  body #editorPage.fd .fd-layout #section-right-controls .fd-stack .fd-block-head .panel-title {
+    font-size: 16px;
+  }
+
+  body #editorPage.fd .fd-layout #section-right-controls .fd-stack .fd-part-heading h4 {
+    font-size: 14px;
+  }
+
+  body #editorPage.fd .fd-layout #section-right-controls .fd-stack .fd-part-heading {
+    padding-top: 7px;
+  }
+
+  body #editorPage.fd .fd-layout #section-right-controls #xp.fd-stack #xpClear {
+    min-height: 44px;
+  }
+
+}
+body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls .fd-stack .fd-block-head {
+  padding-top: 3px;
+  min-height: 43px;
+  padding-bottom: 3px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls .fd-stack .fd-part+.fd-part {
+  margin-top: 4px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls .fd-stack.fd-selected {
+  padding-bottom: 12px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout #section-right-controls .fd-stack .fd-block-head .panel-title {
+  hyphens: auto;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-layout #section-right-controls .fd-stack .fd-block-head {
+  gap: 2px;
+  min-height: 40px;
+  padding-top: 3px;
+  padding-bottom: 1px;
+  padding-right: 4px;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-layout #section-right-controls .fd-stack .fd-block-head .panel-title {
+  font-size: 14px;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-layout #section-right-controls .fd-stack .fd-part-heading h4 {
+  font-size: 13px;
+}
+
+body #editorPage.fd[data-mode="side"] .fd-layout #section-right-controls .fd-stack .fd-part-heading {
+  min-height: 30px;
+}
+

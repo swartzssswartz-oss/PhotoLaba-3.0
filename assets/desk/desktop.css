@@ -1,0 +1,680 @@
+/* Свема Лаб. Рабочий стол редактора */
+body #editorPage.fd {
+  --fd-plane: #090a0c;
+  --fd-panel-bg: #131417;
+  --fd-control: #1d1f23;
+  --fd-edge: #2c2e34;
+  --fd-fine: #24262b;
+  --fd-text: #eceef0;
+  --fd-sub: #a7acb6;
+  --fd-dim: #858b97;
+  --fd-blue: #185cd3;
+  --fd-sky: #8bb8ff;
+  --fd-blue-bg: #15284a;
+  --fd-blue-line: #376dd0;
+  --fd-header: 58px;
+  --fd-rail: 74px;
+  --fd-side: clamp(248px,20vw,318px);
+  --fd-panel: 342px;
+  --fd-pad: 18px;
+  --fd-track: 2px;
+  --fd-knob: 13px;
+  --fd-type: Arial,"Segoe UI",sans-serif;
+  --fd-mono: Consolas,"SF Mono",monospace;
+  --fd-heading: 54px;
+  --fd-ease: cubic-bezier(.17,.72,.24,1);
+
+  --fd-scrollbar: #393d45;
+  --fd-bg-dark: #0d0e11;
+  --fd-field-line: #383c44;
+  --fd-safe-top: env(safe-area-inset-top,0px);
+  --fd-safe-bottom: env(safe-area-inset-bottom,0px);
+  --fd-safe-left: env(safe-area-inset-left,0px);
+  --fd-safe-right: env(safe-area-inset-right,0px);
+  --signal: var(--fd-blue);
+  --accent: var(--fd-blue);
+  --text: var(--fd-text);
+  --text-muted: var(--fd-sub);
+  --panel-3: var(--fd-control);
+  --paper: #dadee5;
+  width: 100%;
+  height: 100vh;
+  height: var(--fd-height,100dvh);
+  max-height: 100dvh;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--fd-plane);
+  color: var(--fd-text);
+  font: 14px/1.4 var(--fd-type);
+  padding: var(--fd-safe-top) var(--fd-safe-right) var(--fd-safe-bottom) var(--fd-safe-left);
+  box-sizing: border-box;
+  color-scheme: dark;
+  overscroll-behavior: none;
+}
+
+body #editorPage.fd :is(.fd-head,.fd-layout,.fd-modal) * {
+  box-sizing: border-box;
+}
+
+body #editorPage.fd :is(.fd-head,.fd-layout,.fd-modal) :is(button,a,select,input,[tabindex]):focus-visible {
+  outline: 2px solid var(--fd-sky);
+  outline-offset: -2px;
+}
+
+body #editorPage.fd :is(.fd-head,.fd-layout,.fd-modal) [hidden] {
+  display: none!important;
+}
+
+body #editorPage.fd :is(.fd-head,.fd-layout,.fd-modal) :is(button,select,summary) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+body #editorPage.fd :is(.fd-head,.fd-layout,.fd-modal) :is(button:disabled,input:disabled,select:disabled) {
+  cursor: default;
+}
+
+body #editorPage.fd :is(.fd-layout,.fd-modal) * {
+  scrollbar-color: var(--fd-scrollbar) transparent;
+  scrollbar-width: thin;
+}
+
+body #editorPage.fd :is(.fd-layout,.fd-modal) ::-webkit-scrollbar {
+  width: 7px;
+  height: 6px;
+}
+
+body #editorPage.fd :is(.fd-layout,.fd-modal) ::-webkit-scrollbar-thumb {
+  background: var(--fd-scrollbar);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+body #editorPage.fd :is(.fd-layout,.fd-modal) ::-webkit-scrollbar-thumb:hover {
+  background: var(--fd-dim);
+}
+
+body #editorPage.fd :is(.fd-layout,.fd-modal) ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body #editorPage.fd .fd-icon {
+  display: block;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+body #editorPage.fd .fd-button {
+  appearance: none;
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 34px;
+  width: auto;
+  min-height: 34px;
+  height: auto;
+  margin: 0;
+  padding: 0 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  color: var(--fd-sub);
+  font: 500 13px/1.2 var(--fd-type);
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: background-color .14s,color .14s,border-color .14s;
+}
+
+body #editorPage.fd .fd-button span {
+  pointer-events: none;
+}
+
+body #editorPage.fd .fd-button[aria-pressed="true"] {
+  color: var(--fd-sky);
+  background: var(--fd-blue-bg);
+}
+
+body #editorPage.fd .fd-button:disabled {
+  color: #616672;
+  opacity: 1;
+  pointer-events: none;
+}
+
+body #editorPage.fd .fd-button:active:not(:disabled) {
+  color: var(--fd-text);
+  background: #2d3036;
+}
+
+@media (hover:hover) {
+  body #editorPage.fd .fd-button:hover:not(:disabled) {
+    background: #24272c;
+    color: #f1f3f7;
+  }
+
+  body #editorPage.fd .fd-button[aria-pressed="true"]:hover {
+    color: #c8ddff;
+    background: #1c3461;
+  }
+
+}
+/* Верхняя строка */
+body #editorPage.fd .fd-head {
+  display: flex;
+  align-items: center;
+  flex: 0 0 var(--fd-header);
+  height: var(--fd-header);
+  min-width: 0;
+  width: 100%;
+  padding: 0 14px 0 10px;
+  gap: 16px;
+  order: 0;
+  position: relative;
+  background: #101114;
+  border-bottom: 1px solid var(--fd-edge);
+  z-index: 6;
+}
+
+body #editorPage.fd .fd-head :is(.fd-leading,.fd-actions,.fd-history) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  max-height: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+body #editorPage.fd .fd-head .fd-leading {
+  gap: 4px;
+}
+
+body #editorPage.fd .fd-head .fd-actions {
+  margin-left: auto;
+  justify-content: flex-end;
+}
+
+body #editorPage.fd .fd-head .fd-history {
+  gap: 1px;
+  margin-right: 2px;
+}
+
+body #editorPage.fd .fd-head :is(.btn,.fd-button,#btnMoreMenu) {
+  display: inline-flex!important;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  width: auto;
+  max-width: none;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 10px;
+  margin: 0;
+  flex: 0 0 auto;
+  gap: 7px;
+  font: 500 13px/1 var(--fd-type);
+  text-transform: none;
+  letter-spacing: -.01em;
+  color: #dce0e7;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  opacity: 1;
+  filter: none;
+  cursor: pointer;
+}
+
+body #editorPage.fd .fd-head .btn .labIcon {
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex: none;
+  opacity: 1;
+}
+
+body #editorPage.fd .fd-head .btn :is(.labCaption,.fd-caption) {
+  font: inherit;
+  display: inline;
+  max-width: none;
+  overflow: visible;
+  opacity: 1;
+}
+
+body #editorPage.fd .fd-head .btn[disabled] {
+  color: #676d77!important;
+  cursor: default;
+  opacity: 1!important;
+  filter: none;
+}
+
+body #editorPage.fd .fd-head .btn[disabled] svg {
+  opacity: .85;
+}
+
+body #editorPage.fd .fd-head :is(#btnBackToHome,#btnUndo,#btnRedo,.fd-search,#btnMoreMenu) {
+  width: 35px;
+  min-width: 35px;
+  padding: 0;
+}
+
+body #editorPage.fd .fd-head #btnBackToHome {
+  color: var(--fd-sub);
+}
+
+body #editorPage.fd .fd-head #btnMoreMenu {
+  font: 700 22px/1 var(--fd-type)!important;
+  letter-spacing: 0;
+  padding-bottom: 5px;
+}
+
+body #editorPage.fd .fd-head #btnHeaderUpload {
+  background: #202329;
+  border-color: #343841;
+}
+
+body #editorPage.fd .fd-head .fd-open-raw {
+  color: var(--fd-sub);
+  font: 600 12px/1 var(--fd-mono);
+  letter-spacing: .02em;
+}
+
+body #editorPage.fd .fd-head #labPlus {
+  border-color: #343841;
+}
+
+body #editorPage.fd .fd-head #btnExport {
+  background: var(--fd-blue);
+  color: #fff;
+  border-color: #2064dd;
+  min-height: 36px;
+  padding: 0 16px;
+  font-weight: 600;
+}
+
+body #editorPage.fd .fd-head #btnReset {
+  color: var(--fd-sub);
+}
+
+body #editorPage.fd .fd-head .fd-search {
+  color: #c3c9d3;
+}
+
+body #editorPage.fd .fd-brand {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: 26px;
+  padding: 0 22px 0 7px;
+  margin-right: 12px;
+  border-right: 1px solid var(--fd-edge);
+  white-space: nowrap;
+  font: 700 20px/1 var(--fd-type);
+  letter-spacing: -.06em;
+  user-select: none;
+}
+
+body #editorPage.fd .fd-brand strong {
+  color: var(--fd-text);
+  font: inherit;
+}
+
+body #editorPage.fd .fd-brand-lab {
+  color: var(--fd-dim);
+  font-weight: 500;
+}
+
+body #editorPage.fd .fd-brand-symbol {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  width: 22px;
+  height: 21px;
+  margin-right: 5px;
+  transform: skewX(-14deg);
+}
+
+body #editorPage.fd .fd-brand-symbol i {
+  flex: 1;
+  background: #347bff;
+}
+
+body #editorPage.fd .fd-brand-symbol i:nth-child(2) {
+  background: #1858ce;
+}
+
+body #editorPage.fd .fd-brand-symbol i:last-child {
+  background: #153a83;
+}
+
+body #editorPage.fd .fd-file {
+  display: flex;
+  flex: 1 1 150px;
+  gap: 11px;
+  justify-content: center;
+  align-items: baseline;
+  overflow: hidden;
+  white-space: nowrap;
+  min-width: 0;
+  font: 12px/1.3 var(--fd-mono);
+}
+
+body #editorPage.fd .fd-file b {
+  font: 500 13px/1.3 var(--fd-type);
+  color: #c5c9cf;
+  min-width: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+body #editorPage.fd .fd-file span {
+  color: var(--fd-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover:hover) {
+  body #editorPage.fd .fd-head :is(.btn,.fd-button,#btnHeaderUpload,#btnMoreMenu):hover:not(:disabled) {
+    color: #f4f5f7;
+    background: #282b31;
+    border-color: #3c414c;
+  }
+
+  body #editorPage.fd .fd-head #btnExport:hover:not(:disabled) {
+    background: #2069ea;
+    border-color: #4185ff;
+    color: #fff;
+  }
+
+  body #editorPage.fd .fd-head #btnReset:hover:not(:disabled) {
+    color: #f5b2a3;
+  }
+
+}
+/* Рабочая сетка */
+body #editorPage.fd .fd-layout {
+  --fd-catalog-width: var(--fd-side);
+  --fd-inspector-width: var(--fd-panel);
+  height: auto;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  flex: 1 1 0;
+  display: grid;
+  grid-template-columns: var(--fd-catalog-width) minmax(0,1fr) var(--fd-inspector-width) var(--fd-rail);
+  grid-template-rows: minmax(0,1fr);
+  grid-template-areas: "films stage tools rail";
+  gap: 0;
+  overflow: hidden;
+  background: var(--fd-plane);
+  isolation: isolate;
+  order: 1;
+  padding: 0;
+  margin: 0;
+}
+
+body #editorPage.fd:is([data-films="closed"],.focused) .fd-layout {
+  --fd-catalog-width: 0px;
+}
+
+body #editorPage.fd:is([data-tools="closed"],.focused) .fd-layout {
+  --fd-inspector-width: 0px;
+}
+
+body #editorPage.fd[data-films="closed"] #section-presets {
+  display: none!important;
+}
+
+body #editorPage.fd[data-tools="closed"] .fd-inspector {
+  display: none!important;
+}
+
+body #editorPage.fd .fd-layout :is(.sidebar,.viewport-stage) {
+  position: relative;
+  inset: auto;
+  float: none;
+  align-self: stretch;
+  justify-self: stretch;
+  min-width: 0;
+  max-width: none;
+  min-height: 0;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: none;
+  transition: none;
+  order: 0;
+  overscroll-behavior: contain;
+}
+
+body #editorPage.fd .fd-layout .sidebar {
+  background: var(--fd-panel-bg);
+  color: var(--fd-text);
+  padding: 0;
+  z-index: 1;
+}
+
+body #editorPage.fd .fd-layout .sidebar::before,body #editorPage.fd .fd-layout .sidebar::after,body #editorPage.fd .fd-layout .viewport-stage::before,body #editorPage.fd .fd-layout .viewport-stage::after {
+  display: none!important;
+  content: none;
+}
+
+body #editorPage.fd .fd-handle,body #editorPage.fd .fd-film-hide,body #editorPage.fd .fd-hide {
+  display: none;
+}
+
+body #editorPage.fd .fd-resizer {
+  grid-area: tools;
+  position: absolute;
+  inset: 0 auto 0 -4px;
+  width: 9px;
+  z-index: 5;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+body #editorPage.fd .fd-resizer:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 4px;
+  width: 1px;
+  height: 100%;
+  background: var(--fd-edge);
+  transition: background .16s;
+}
+
+body #editorPage.fd .fd-resizer:is(:hover,:focus-visible,:active):after {
+  width: 2px;
+  background: #558eff;
+}
+
+body #editorPage.fd.fd-resizing {
+  user-select: none;
+}
+
+body #editorPage.fd.fd-resizing .fd-layout * {
+  transition: none!important;
+}
+
+body #editorPage.fd[data-tools="closed"] .fd-resizer {
+  display: none;
+}
+
+body #editorPage.fd.focused .fd-layout {
+  display: grid;
+  grid-template-areas: "stage";
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr);
+}
+
+body #editorPage.fd.focused :is(.fd-inspector,.fd-resizer,.fd-rail,.fd-trail,.fd-handle,#section-presets) {
+  display: none!important;
+}
+
+body #editorPage.fd.focused .fd-stage-strip :is(.fd-films-toggle,.fd-right-toggle) {
+  display: none;
+}
+
+body #editorPage.fd .fd-heading,body #editorPage.fd .fd-library-top {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--fd-heading);
+  padding: 0 10px 0 var(--fd-pad);
+  background: var(--fd-panel-bg);
+  border-bottom: 1px solid var(--fd-fine);
+  white-space: nowrap;
+}
+
+body #editorPage.fd :is(.fd-heading,.fd-library-top) h2 {
+  font: 600 20px/1 var(--fd-type);
+  letter-spacing: -.04em;
+  color: var(--fd-text);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: none;
+  flex: 1;
+}
+
+body #editorPage.fd .fd-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  flex: none;
+}
+
+body #editorPage.fd .fd-heading .fd-button,body #editorPage.fd .fd-library-top .fd-button {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+}
+
+body #editorPage.fd .fd-heading .fd-icon,body #editorPage.fd .fd-library-top .fd-icon {
+  width: 17px;
+  height: 17px;
+}
+
+body #editorPage.fd .fd-number {
+  display: inline-block;
+  font: 13px/1 var(--fd-mono);
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fd-sky);
+}
+
+body #editorPage.fd .fd-inspector {
+  grid-area: tools;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--fd-panel-bg);
+  border-left: 1px solid var(--fd-edge);
+  container-name: deskTools;
+  container-type: inline-size;
+}
+
+body #editorPage.fd .fd-rail {
+  grid-area: rail;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 5px;
+  align-items: stretch;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  background: #0f1013;
+  border-left: 1px solid var(--fd-edge);
+  z-index: 2;
+}
+
+body #editorPage.fd :is(.fd-rail,.fd-filter-strip)::-webkit-scrollbar {
+  display: none;
+}
+
+body #editorPage.fd .fd-rail .fd-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  padding: 7px 1px;
+  height: clamp(54px,7.7vh,70px);
+  min-height: 52px;
+  flex: none;
+  font: 500 11px/1.1 var(--fd-type);
+  letter-spacing: -.014em;
+  color: #969daa;
+  transition: color .14s,background-color .14s;
+}
+
+body #editorPage.fd .fd-rail .fd-section .fd-icon {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.55;
+}
+
+body #editorPage.fd .fd-rail .fd-section[aria-pressed=true] {
+  background: #142646;
+  color: #a6c8ff;
+}
+
+body #editorPage.fd[data-mode=wide] .fd-section[data-group=films] {
+  display: none;
+}
+
+body #editorPage.fd .fd-section[data-group=pins] {
+  margin-top: auto;
+}
+
+body #editorPage.fd .fd-rail .fd-section:hover:not(:disabled) {
+  color: var(--fd-text);
+  background: #242730;
+}
+
+body #editorPage.fd .fd-rail .fd-section[aria-pressed=true]:hover {
+  color: #c3dcff;
+  background: #1a3056;
+}
+

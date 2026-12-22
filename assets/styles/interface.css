@@ -1,0 +1,249 @@
+/* СВЕМА ЛАБ • рабочие поверхности */
+:root{--ivory:#e8e6df;--signal:#185cd3;--stroke:#333538;--dim:#b0b4bd;--mono:Consolas,"Courier New",monospace}
+*{scrollbar-width:thin;scrollbar-color:#55575b #101011}
+.labIcon{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body .labNative,body #editorPage .labNative,body #rp .labNative{display:none!important}
+body .labField,body #rp .labField,body #editorPage .labField{display:flex;align-items:center;justify-content:space-between;min-width:0;max-width:100%;width:100%;height:38px;padding:0 11px;gap:10px;border:1px solid #404146;border-radius:0;background:#17181a;color:#fafafa;font:13px Arial,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;text-align:left}
+.labField span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.labField:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.labColor:before{content:"";width:19px;height:19px;background:var(--swatch);border:1px solid #8887;flex:none}
+.labColor span{font:12px var(--mono)}
+body button.labField:is(:hover,[aria-expanded=true]),body #editorPage button.labField:is(:hover,[aria-expanded=true]),body #rp button.labField:is(:hover,[aria-expanded=true]){border-color:#699afa;background:#162647}
+body .labPop,body .labDialog,body .labTip{box-sizing:border-box;position:fixed;z-index:2147483600;max-width:calc(100vw - 16px);color:#fff;background:#101113;border:1px solid #505156;box-shadow:0 14px 42px #0009;font:14px/1.4 Arial,sans-serif;letter-spacing:0;text-transform:none;overflow:auto;overscroll-behavior:contain;padding:5px;text-align:left;color-scheme:dark}
+.labPop *,.labDialog *{box-sizing:border-box}
+.labMenu{width:max-content}
+.labTitle{background:var(--ivory);color:#101113;border-left:5px solid var(--signal);font:700 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.065em;padding:10px 12px;margin-bottom:4px}
+.labPop hr{border:0;border-top:1px solid var(--stroke);margin:5px}
+body .labPop button,body .labDialog button{display:flex;justify-content:space-between;align-items:center;gap:22px;text-align:left;min-height:37px;width:100%;padding:8px 11px;background:transparent;color:white;border:0;border-radius:0;font:14px/1.25 Arial,sans-serif;cursor:pointer;white-space:normal;letter-spacing:0;box-shadow:none;text-transform:none}
+.labPop button small{color:#bdc4d1;font:12px var(--mono);white-space:nowrap}
+.labPop button[aria-selected=true]{background:#19325e}
+body .labPop button:is(:hover,:focus-visible):enabled,body .labDialog button:is(:hover,:focus-visible){background:var(--signal);outline:0}
+.labPop button:is(:hover,:focus-visible) small{color:#fff}
+.labPop button:disabled{opacity:.45;cursor:default}
+body .labTip{pointer-events:none;padding:8px 12px;background:var(--ivory);color:#090909;font:12px/1.4 var(--mono);max-width:min(300px,90vw);animation:showTip .35s}
+@keyframes showTip{0%,90%{opacity:0}}
+body .labDialog{width:390px;margin:auto;max-height:85dvh}
+.labDialog::backdrop{background:#000a}
+.labDialog p{margin:20px 14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.labFoot{display:flex;gap:6px;padding:6px}
+body .labFoot button{border:1px solid var(--stroke);justify-content:center;font-size:13px}
+body .labFoot button.labPrimary{background:var(--signal)}
+.labPicker{width:285px}
+.labHex,.labRGB,.labSwatches{display:flex;align-items:center;margin:12px 8px;gap:10px;font:13px var(--mono)}
+.labChip{width:56px;height:36px;border:1px solid #8888}
+body .labHex input{flex:1;min-width:0;border:1px solid #555;background:#171717;color:#fff;border-radius:0;padding:8px;font:14px var(--mono)}
+.labHex input[aria-invalid=true]{outline:2px solid #ec7457}
+.labRGB input{appearance:none;flex:1;min-width:0;border:0;border-radius:0;height:16px;cursor:pointer;padding:0}
+.labRGB input::-webkit-slider-thumb{appearance:none;width:9px;height:22px;border:2px solid white;background:#0a0a0a;box-shadow:0 0 0 1px #0006}
+.labRGB output{width:3ch;text-align:right}
+.labSwatches{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+body .labSwatches button{border:1px solid #8887;min-height:28px}
+body .labSwatches button:hover{outline:1px solid white!important}
+input[type=number]{appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button,input::-webkit-search-cancel-button{appearance:none}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+details>summary:before{content:'+';display:inline-block;width:18px;font:16px var(--mono);color:#77a7ff}
+details[open]>summary:before{content:'−'}
+body #editorPage input[type=checkbox],body .crop-overlay input[type=checkbox]{appearance:none;width:17px;height:17px;flex:none;display:inline-grid;place-content:center;background:#131416;border:1px solid #777;border-radius:0;cursor:pointer}
+body #editorPage input[type=checkbox]:checked,body .crop-overlay input[type=checkbox]:checked{background:var(--signal);border-color:#6598ef}
+input[type=checkbox]:checked:after{content:"";width:8px;height:4px;border:solid white;border-width:0 0 2px 2px;transform:rotate(-45deg) translateY(-1px)}
+/* Шапка редактора */
+body #editorPage>header{height:62px;min-height:62px;flex:none;display:flex;align-items:center;gap:10px;padding:0 14px;background:#090a0b;overflow:visible;flex-wrap:nowrap}
+body #editorPage>header .header-controls{display:flex;align-items:center;justify-content:flex-start;flex:1;gap:6px;min-width:0;overflow:visible;mask:none;-webkit-mask:none}
+body #editorPage>header .header-controls:after,body #editorPage>header .btn:before,body #editorPage>header .btn:after{display:none!important}
+body #editorPage>header .btn,body #editorPage .proof button{display:inline-flex;align-items:center;justify-content:center;gap:8px;position:static;flex:none;min-width:38px;width:auto;min-height:38px;height:38px;padding:0 12px;border:1px solid #37393d;border-radius:0;background:#111214;color:#f4f4f3;font:600 13px Arial,sans-serif;text-transform:none;letter-spacing:.01em;cursor:pointer;white-space:nowrap;box-shadow:none;opacity:1;transform:none}
+body #editorPage>header #btnUndo,body #editorPage>header #btnRedo{display:flex!important;padding:0;width:38px}
+body #editorPage>header .btn:disabled{color:#858991;cursor:default;background:#0d0e0f}
+body #editorPage>header .btn:hover:enabled,body #editorPage .proof button:hover{border-color:#6f98df;background:#1b2943}
+body #editorPage>header #btnExport{margin-left:auto;background:var(--signal);border-color:var(--signal);padding:0 18px;color:white}
+body #editorPage>header #btnExport:hover{background:#226def}
+body #editorPage>header #btnMoreMenu{display:none;font-size:20px}
+body #editorPage>header .header-index{margin:0 auto 0 4px;font:12px var(--mono);letter-spacing:.04em;text-transform:uppercase;flex:none;padding:8px}
+body #editorPage>header .brand{margin-right:8px}
+body #editorPage>header .brand .brand-cap{font-size:10px;letter-spacing:.1em}
+body #editorPage>header .brand svg{width:28px;height:25px}
+body #editorPage .proof{display:flex;justify-content:center;align-items:center;gap:4px;padding:6px;background:#0b0b0c;flex:none;border-top:1px solid #28292b;order:2}
+body #editorPage .status-bar{order:3}
+body #editorPage .proof button{background:transparent;min-height:32px;height:32px;padding:0 9px;font:12px Arial,sans-serif;border-color:transparent;color:#d3d5db}
+body #editorPage .proof button:is([aria-pressed=true],.on){background:var(--signal);color:white}
+body #editorPage .proof button:before,body #editorPage .proof button:after{display:none}
+body #editorPage.focused :is(.sidebar,.status-bar,.mobile-nav-tabs){display:none!important}
+body #editorPage.focused .viewport-stage{height:100%!important;min-height:0;max-height:none;flex:1}
+body #editorPage.focused .app-layout{display:flex;flex:1;min-height:0;grid-template-columns:1fr;grid-template-rows:1fr}
+body #editorPage.original #filmCanvas{display:none}
+body #editorPage .labBefore{display:block;width:100%;height:100%;object-fit:contain;opacity:1}
+body #editorPage.original #canvasContainer:after{content:"ДО ОБРАБОТКИ";position:absolute;inset:12px auto auto 12px;width:auto;height:auto;background:#1459ce;border:0;color:white;padding:6px 10px;font:11px var(--mono)}
+body #editorPage .canvas-container{min-height:0;background:#131415}
+body #editorPage .findFilm{display:flex;flex:none;align-items:center;min-height:39px;background:#121315;border-bottom:1px solid #323438}
+.findFilm:before{content:"";margin:0 0 0 15px;width:15px;height:16px;background:radial-gradient(circle at 6px 6px,transparent 4px,#b4bbc6 4px 5px,transparent 5px),linear-gradient(45deg,transparent 41%,#b4bbc6 42% 56%,transparent 57%) 9px 9px/6px 6px no-repeat}
+body #editorPage .findFilm input{min-width:0;flex:1;background:none;border:none;outline:none;padding:9px 10px;color:white;font:13px Arial,sans-serif}
+.findFilm:focus-within{box-shadow:inset 3px 0 var(--signal)}
+.findFilm button{padding:0 12px;height:34px;background:none;color:white;border:none;cursor:pointer;font-size:18px}
+body #editorPage .preset-row[hidden]{display:none!important}
+#noFilm{font:13px Arial;color:#aaa;padding:15px}
+body #editorPage .preset-row{padding:12px 14px 12px 46px}
+body #editorPage .preset-row:before{left:14px}
+body #editorPage .preset-row.active{background:#144da9;box-shadow:inset 4px 0 #82afff}
+body #editorPage .preset-row .preset-title{font-size:13px}
+body #editorPage .preset-row .preset-gost,body #editorPage .tab-item{font-size:11px;letter-spacing:.06em}
+body #editorPage .rail-item{font:700 11px var(--mono);letter-spacing:.02em;padding:9px 5px;min-width:0;text-align:center}
+body #editorPage .rail-item.active{background:var(--signal);color:white}
+body #editorPage .rail-item.active:before{color:white}
+body #editorPage .sidebar-right .mobile-section:before{font:900 26px/1 Arial;letter-spacing:-.045em;padding:16px 14px 14px;margin:0;background:none;height:auto}
+body #editorPage .sidebar-right .panel-header{padding:12px 14px;min-height:48px}
+body #editorPage .sidebar-right .panel-title{font:700 12px/1.4 Arial;letter-spacing:.03em}
+body #editorPage .sidebar-right .panel-body{padding:14px 16px 18px}
+body #editorPage .sidebar-right .collapsed .panel-body{padding:0 16px}
+body #editorPage .control-head{font:12px/1.35 Arial,sans-serif;letter-spacing:.035em;color:#cccfd6}
+body #editorPage .control-val:not(.editing){background:#191b1f;border:1px solid #383c44;color:white;padding:4px 7px;text-align:right;cursor:pointer;font:13px var(--mono)}
+body #editorPage .control-val:hover{border-color:#608ee3}
+body #editorPage input[type=range]::-webkit-slider-thumb{background:var(--ivory);width:9px;height:17px;box-shadow:0 0 0 1px #111}
+body #editorPage input[type=range]:active::-webkit-slider-thumb{background:#548eff}
+@media(max-width:1150px){
+ body #editorPage>header .brand,body #editorPage>header .header-index{display:none}
+ body #editorPage>header #btnMoreMenu{display:flex}
+}
+@media(max-width:1050px){body #editorPage .proof button{padding:0 6px;gap:5px}}
+@media(min-width:901px) and (max-width:1190px){body #editorPage .proof .labCaption{display:none}}
+@media(max-width:900px){
+ body #editorPage>header{padding:0 8px;min-height:52px;height:52px;gap:5px}
+ body #editorPage>header .header-controls{gap:5px}
+ body #editorPage>header #btnBatch{display:none}
+ body #editorPage .status-bar{display:none}
+ body #editorPage .proof{padding:3px;gap:2px}
+ body #editorPage .proof button{min-height:34px;height:34px}
+ body #editorPage .mobile-nav-tabs .m-tab{font-size:11px}
+}
+@media(max-width:640px){
+ body #editorPage>header #btnReset,body #editorPage>header #btnBackToHome span{display:none}
+ body #editorPage>header .btn,body #editorPage>header #btnExport{padding:0 8px;gap:5px}
+ body #editorPage .proof button{flex:1;min-width:0;gap:2px;font-size:11px;flex-direction:column;padding:0;height:42px}
+ body #editorPage .proof button .labIcon{width:15px;height:15px}
+}
+@media(max-width:420px){body #editorPage>header #btnHeaderUpload span,body #editorPage>header #btnExport svg{display:none}}
+@media(max-width:355px){body #editorPage>header #btnExport span{display:none}body #editorPage>header #btnExport svg{display:block}body #editorPage .mobile-nav-tabs .m-tab{font-size:9px}}
+
+/* Конструктор */
+body:has(#tl){grid-template-columns:78px minmax(0,1fr) clamp(280px,23vw,350px)}
+body:has(#tl) header{display:flex;min-height:62px;padding:10px 14px;gap:16px;flex-wrap:nowrap;background:#090a0b;border-bottom:1px solid var(--stroke)}
+body:has(#tl) .toolbar{display:flex;flex:1;gap:8px;align-items:center;overflow:visible;white-space:nowrap}
+body:has(#tl) header .grp{border:none;gap:4px;padding:0;background:none}
+body:has(#tl) .toolbar button{height:38px;min-width:38px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 11px;color:#eee;background:#141517;border:1px solid #383a3d;font:600 13px Arial;border-radius:0}
+body:has(#tl) .toolbar .labField{min-width:78px;justify-content:space-between;width:auto;font:13px var(--mono)}
+body:has(#tl) .toolbar .exp .labField{min-width:106px}
+body:has(#tl) header .toolbar .exp{position:static;box-shadow:none;margin-left:0}
+body:has(#tl) .toolbar button:hover{background:#183564;border-color:#658fdd}
+body:has(#tl) .toolbar button[data-a=png]{background:var(--signal);padding:0 15px;color:white;border-color:var(--signal)}
+body:has(#tl) .toolbar button[data-a=png]:hover{background:#2672ed}
+body:has(#tl) .toolbar :is(#projectMenu,#slidesMenu){display:none}
+body #tl{padding:10px 6px;gap:4px;scrollbar-width:none}
+body #tl button{gap:6px;width:100%;font:11px Arial;color:#c7c9cf}
+body #tl button .labIcon{width:20px;height:20px;color:white}
+body #tl button.hl{background:#174ead}
+body #tl button:hover{background:var(--signal);color:white}
+body #rp{gap:12px;padding:14px;background:#0a0b0c}
+body #rp h2{font:700 12px var(--mono);letter-spacing:.055em;padding:12px}
+body #rp label{min-width:0;gap:6px;color:#c0c2c9;font:12px Arial;letter-spacing:.02em}
+body #rp :is(input,textarea,button):not(.labNative){border-radius:0;min-width:0}
+body #rp label input:not([type=color]),body #rp textarea{padding:9px 10px;font:14px/1.4 Arial;color:white;background:#17181a}
+body #rp label input[type=number]{font:14px var(--mono)}
+body #rp label :is(input,textarea):focus{outline:1px solid #699bf8}
+body #rp .slide-colors{background:#131416;padding:10px}
+body #rp .swatch-row .labColor{width:120px}
+body #rp .layer-row button{border:1px solid #34373c;font:13px Arial}
+body #rp .layer-row.active button[data-select-layer]{background:#12336b;border-left:3px solid #6098fa}
+body #rp button[data-a=del]{color:#ff9f93}
+body :is(.modal,.modal button,.template-card,.template-art,.modal input,.confirm-preview){border-radius:0}
+body .viewbar{gap:5px}
+body .viewbar button{border:1px solid #33363b}
+body .stage #st{background-size:20px 20px;background-color:#141516;background-image:radial-gradient(#303135 .8px,transparent 1px)}
+body .stage #st.drop-active{background:#102143}
+@media(max-width:1150px){
+ body:has(#tl) .toolbar #projectMenu{display:inline-flex}
+ body:has(#tl) .toolbar .seg:has([data-a=load]),body:has(#tl) .toolbar [data-a=reset]{display:none}
+ body:has(#tl) header{gap:8px}
+ body:has(#tl) header h1{display:grid}
+}
+@media(max-width:960px){
+ body:has(#tl) .toolbar #slidesMenu{display:inline-flex}
+ body:has(#tl) .toolbar .seg:has([data-a=slAdd]){display:none}
+ body:has(#tl){grid-template-columns:70px minmax(0,1fr) 265px}
+}
+@media(max-width:810px){
+ body:has(#tl) header{padding:6px 9px;display:grid;grid-template-columns:1fr auto;gap:6px}
+ body:has(#tl) header h1{display:flex;align-items:center;min-height:36px}
+ body:has(#tl) header .toolbar{grid-column:1/-1;width:100%;gap:6px;padding:0}
+ body:has(#tl) header .toolbar .exp{position:absolute;right:9px;top:6px}
+ body:has(#tl) .toolbar .sp{display:none}
+ body:has(#tl) .toolbar button{padding:0 8px;min-width:36px;font-size:12px}
+ body:has(#tl) .toolbar .seg:has([data-a=undo]){margin-left:auto}
+ body:has(#tl) .toolbar .labField{min-width:62px}
+ body:has(#tl) .toolbar .exp .labField{min-width:92px}
+ body:has(#tl) .toolbar .exp button[data-a=png]{padding:0 9px}
+}
+@media(max-width:760px){
+ body #tl{padding:5px;display:grid;grid-template-columns:repeat(8,1fr);gap:1px}
+ body #tl button{min-width:0;font-size:10px;gap:4px}
+ body #tl button .labIcon{width:16px;height:16px}
+ body .viewbar{gap:3px}
+ body .viewbar button{min-width:29px}
+ body .viewbar span{font-size:10px}
+}
+@media(max-width:480px){
+ body #tl{grid-template-columns:repeat(6,1fr)}
+ body #tl :is([data-a=copy],[data-a=paste]){display:none}
+ body:has(#tl) header h1 small{display:none}
+ body:has(#tl) .toolbar [data-a=png] svg{display:none}
+ body .viewbar #metrics{font-size:0}
+ body .viewbar #metrics:before{content:attr(data-size);font-size:10px}
+}
+@media(max-width:380px){
+ body:has(#tl) .toolbar [data-a=png] svg{display:block}
+ body:has(#tl) .toolbar [data-a=png] span{display:none}
+ body:has(#tl) header .toolbar{gap:3px}
+ body:has(#tl) .toolbar button{padding:0 5px;min-width:32px}
+ body:has(#tl) .toolbar .labField{min-width:52px}
+}
+
+/* Плотность, состояния и модальные окна */
+body #editorPage>header .btn:disabled{opacity:1!important;color:#7f848f!important;filter:none}
+body #editorPage>header .btn:disabled .labIcon{opacity:1}
+body #editorPage .sidebar-right .panel-header{padding:0 0 0 14px}
+body #editorPage .sidebar-right .panel-toggle{width:40px;height:48px}
+body #editorPage .sidebar-right .panel-reset-btn{margin:0 4px}
+body #editorPage .sidebar-right .panel-body{gap:16px}
+body #editorPage .status-bar{height:38px}
+body #editorPage .status-bar>div{padding:0 6px;justify-content:center;gap:6px;flex:1 1 auto!important;font:11px var(--mono);letter-spacing:0}
+body #editorPage .status-bar>div:before{width:5px;height:5px}
+body #editorPage .status-bar .hud-value{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1200px){.hudLabel{display:none}}
+body #editorPage input[type=range],body #editorPage input[type=range]:hover{appearance:none;border:0;border-radius:0;background:linear-gradient(90deg,#3978e8 var(--fill,0%),#54575b var(--fill,0%)) center/100% 3px no-repeat}
+body #editorPage input[type=range]:hover{filter:brightness(1.25)}
+body #editorPage .control-val.editing input{border-radius:0!important;font:13px var(--mono)}
+body .crop-overlay :is(button,.crop-handle,.crop-seg,.crop-border,.crop-straighten-slider){border-radius:0}
+body .crop-overlay .crop-handle{width:16px;height:16px;border:2px solid #111;background:#fff}
+body .crop-overlay .crop-title{font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.04em}
+body .crop-overlay .crop-border-sum:before{display:none}
+body .crop-overlay .crop-border-colors{flex-wrap:wrap}
+body .crop-overlay .labColor{width:125px}
+body .crop-overlay .crop-apply,body .crop-overlay .crop-ratio-btn.active,body .crop-overlay .crop-seg button.active{background:var(--signal);border-color:var(--signal);color:white}
+body .crop-overlay .crop-ratio-btn{border-radius:0;background:#161719;border:1px solid #404045;color:white}
+body .crop-overlay .crop-border-slider input{appearance:none;height:3px;background:#696969}
+body .crop-overlay .crop-border-slider input::-webkit-slider-thumb{appearance:none;width:10px;height:18px;background:#fff}
+body .export-overlay .export-card,body .export-preview-overlay :is(button,.export-preview-card),body .toast-container .toast{border-radius:0;background:#0a0a0b;border:1px solid #65676c;box-shadow:6px 6px 0 #1557c8}
+body .export-overlay .export-icon{border-radius:0;background:var(--signal);color:white}
+body .export-overlay .export-card.success .export-fill{background:var(--signal)}
+body .labFoot button:first-child:focus-visible{outline:1px solid #739fff;background:#262d39}
+body #editorPage .findFilm button[hidden]{display:none}
+body #editorPage .save-preset-card .btn{font:600 13px Arial;text-transform:none;letter-spacing:.01em}
+body #editorPage .save-preset-card .btn-primary{background:var(--signal);border-color:var(--signal);color:white}
+body #editorPage .save-preset-card .save-preset-hint{font:12px/1.4 Arial}
+body .labMenu button:focus-visible{outline:1px solid #86acff;outline-offset:-1px}
+body #rp .r button{font:600 12px Arial;white-space:normal;padding-inline:5px}
+body #rp .g{grid-template-columns:repeat(2,minmax(0,1fr))}
+body #rp .labColor{gap:6px;padding:0 8px}
+body #rp .labColor span{font:12px var(--mono)}
+body #rp .labColor:after{display:none}
+@media(max-width:760px){body .labPop button{min-height:41px}body .labMenu button{gap:12px}}
+

@@ -1,0 +1,1414 @@
+/* Ленты. В крайнем положении видно, в какую сторону можно прокрутить. */
+body #editorPage.fd :is(.fd-filter-strip,.fd-rail) {
+  --fd-fade-left: 0px;
+  --fd-fade-right: 0px;
+}
+
+body #editorPage.fd :is(.fd-filter-strip,.fd-rail).fd-over-left {
+  --fd-fade-left: 12px;
+}
+
+body #editorPage.fd :is(.fd-filter-strip,.fd-rail).fd-over-right {
+  --fd-fade-right: 12px;
+}
+
+body #editorPage.fd :is(.fd-filter-strip,.fd-rail):is(.fd-over-left,.fd-over-right) {
+  mask-image: linear-gradient(90deg,transparent,#000 var(--fd-fade-left),#000 calc(100% - var(--fd-fade-right)),transparent);
+  -webkit-mask-image: linear-gradient(90deg,transparent,#000 var(--fd-fade-left),#000 calc(100% - var(--fd-fade-right)),transparent);
+}
+
+body #editorPage.fd :is(.fd-filter-strip,.fd-rail):focus-within {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+body #editorPage.fd .fd-rail .fd-section {
+  border-radius: 0;
+  scroll-margin-inline: 12px;
+}
+
+body #editorPage.fd .fd-rail .fd-section .fd-caption {
+  font-variant-numeric: tabular-nums;
+}
+
+body #editorPage.fd .fd-layout #section-presets .fd-film-foot {
+  flex: 0 0 auto;
+}
+
+body #editorPage.fd #section-presets .fd-library-top .fd-film-search {
+  display: none;
+}
+
+body #editorPage.fd:is([data-mode=wide],[data-mode=split]) #section-presets .fd-filter-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  align-items: stretch;
+  padding: 0 10px 10px;
+  overflow: visible;
+}
+
+body #editorPage.fd:is([data-mode=wide],[data-mode=split]) #section-presets .fd-filter-strip :is(.filter-group,.stock-top) {
+  display: flex;
+  position: static;
+  background: transparent;
+  flex-flow: row nowrap;
+  gap: 3px;
+  justify-content: space-between;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: visible;
+}
+
+body #editorPage.fd:is([data-mode=wide],[data-mode=split]) #section-presets .fd-filter-strip :is(.filter-group,.stock-top) button {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 4px;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+
+body #editorPage.fd:is([data-mode=wide],[data-mode=split]) #section-presets .fd-filter-strip .stock-top button:nth-child(3) {
+  flex: 0 0 46px;
+}
+
+body #editorPage.fd:is([data-mode=wide],[data-mode=split]) #section-presets .fd-filter-strip .stock-top button:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+body #editorPage.fd:is([data-mode=wide],[data-mode=split]) #section-presets .fd-filter-strip button:focus-visible {
+  outline-offset: -2px;
+}
+
+body #editorPage.fd #section-presets .fd-film-info .stock-card:focus-visible {
+  outline-offset: -1px;
+}
+
+body #editorPage.fd #section-presets .fd-film-info .stock-strength output {
+  cursor: text;
+  touch-action: manipulation;
+  font-variant-numeric: tabular-nums;
+}
+
+body #editorPage.fd #section-presets .fd-film-info .stock-strength output:is(:hover,:focus-visible) {
+  background: #263b60;
+  color: #fafcff;
+}
+
+body #editorPage.fd #section-presets .fd-film-info .stock-strength output:active {
+  background: var(--fd-blue);
+  color: white;
+}
+
+body #editorPage.fd #section-presets #presetsList .stock-choose:focus-visible {
+  outline: 2px solid #accaff;
+  outline-offset: -3px;
+}
+
+body #editorPage.fd #section-presets #presetsList .preset-row {
+  scroll-margin-block: 6px;
+}
+
+body #editorPage.fd #section-presets #presetsList .stock-row .stock-choose {
+  touch-action: pan-y;
+}
+
+body #editorPage.fd #section-presets .findFilm[hidden],body #editorPage.fd #section-presets .fd-library-top button[hidden] {
+  display: none!important;
+}
+
+body #editorPage.fd #section-presets #noFilm:not([hidden]) {
+  line-height: 1.4;
+  font-size: 14px;
+  color: #c0c7d1;
+  text-wrap: pretty;
+}
+
+body #editorPage.fd #section-presets:has(#noFilm:not([hidden])) #presetsList {
+  min-height: 0;
+}
+
+@container filmShelf (max-width:252px) {
+  body #editorPage.fd:is([data-mode=wide],[data-mode=split]) #section-presets .fd-filter-strip {
+    padding-inline: 6px;
+  }
+
+  body #editorPage.fd:is([data-mode=wide],[data-mode=split]) #section-presets .fd-filter-strip :is(.filter-group,.stock-top) button {
+    font-size: 11px;
+    padding-inline: 3px;
+  }
+
+  body #editorPage.fd #section-presets .fd-library-top .fd-button {
+    min-width: 28px;
+    width: 28px;
+  }
+
+  body #editorPage.fd #section-presets .fd-film-foot .stock-keep {
+    font-size: 12px;
+  }
+
+}
+@container filmShelf (min-width:410px) {
+  body #editorPage.fd #section-presets.fd-grid #presetsList {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+
+  body #editorPage.fd #section-presets #presetsList .stock-row:not(.active) canvas {
+    opacity: 1;
+  }
+
+}
+/* Каталог в нижней и боковой панели телефона */
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) .fd-layout #section-presets {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  scroll-padding: 0;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .fd-library-top {
+  flex: none;
+  gap: 3px;
+  min-height: 42px;
+  height: 42px;
+  padding: 0 6px 0 12px;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .fd-library-top h2 {
+  margin: 0 0 0 3px;
+  min-width: 0;
+  font-size: 17px;
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .fd-library-top :is(.fd-button,#btnSavePreset) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 37px;
+  width: 37px;
+  height: 38px;
+  min-height: 38px;
+  flex: 0 0 auto;
+  touch-action: manipulation;
+  padding: 0;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .fd-library-top :is(.fd-button,#btnSavePreset) svg {
+  width: 18px;
+  height: 18px;
+}
+
+body #editorPage.fd[data-mode="phone"] .fd-layout #section-presets .fd-library-top .fd-film-close,body #editorPage.fd[data-mode="side"] .fd-layout #section-presets .fd-library-top .fd-film-hide {
+  display: none!important;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) .fd-layout #section-presets .fd-film-info {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(140px,1.35fr);
+  gap: 12px;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border-color: var(--fd-edge);
+  background: #161b24;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .fd-film-info .preset-tools {
+  min-width: 0;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .fd-film-info #presetDesc {
+  display: none;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .fd-film-info .stock-card {
+  font-size: 14px;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+  min-height: 38px;
+  padding: 0;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .fd-film-info #stock-tools .stock-strength {
+  grid-template-columns: minmax(0,1fr) 44px;
+  gap: 7px;
+  min-height: 38px;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .fd-film-info .stock-strength>span {
+  display: none;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .fd-film-info .stock-strength output {
+  height: 32px;
+  min-width: 42px;
+  padding: 0 4px;
+  font-size: 13px;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .findFilm {
+  flex: none;
+  min-height: 38px;
+  height: 38px;
+  margin: 5px 8px 0;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .findFilm #findFilm {
+  font-size: 16px;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .findFilm #clearFilm {
+  height: 36px;
+  width: 36px;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .fd-filter-strip {
+  flex: none;
+  padding: 4px 8px;
+  gap: 4px;
+  min-height: 44px;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 8px;
+  overscroll-behavior: contain;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .fd-filter-strip :is(.tab-item,button) {
+  min-width: 46px;
+  height: 36px;
+  min-height: 36px;
+  font-size: 13px;
+  padding: 0 11px;
+  scroll-snap-align: start;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .fd-film-foot {
+  padding: 1px 12px;
+  min-height: 36px;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .fd-film-foot .stock-keep {
+  font-size: 13px;
+  min-height: 36px;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets #presetsList {
+  min-height: 99px;
+  overscroll-behavior-y: auto;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  padding-bottom: 6px;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets #presetsList .stock-row .stock-fav {
+  min-height: 38px;
+  width: 38px;
+  min-width: 38px;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets #presetsList .stock-row .stock-meta strong {
+  font-size: 14px;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets #presetsList .stock-row .stock-meta small {
+  font-size: 12px;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets.fd-grid #presetsList .stock-row .stock-meta strong {
+  font-size: 13px;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets.fd-grid #presetsList .stock-row .stock-meta small {
+  font-size: 11px;
+}
+
+body #editorPage.fd:is([data-mode=side],[data-mode=phone]) .fd-layout #section-presets.fd-lookup .fd-film-info {
+  display: none;
+}
+
+body #editorPage.fd[data-mode="phone"].fd-small-sheet #section-presets #presetsList,body #editorPage.fd[data-mode="side"] .fd-layout #section-presets #presetsList {
+  flex: 1 0 auto;
+  min-height: 105px;
+  max-height: none;
+  overflow: visible;
+  scrollbar-width: none;
+}
+
+body #editorPage.fd[data-mode="phone"].fd-small-sheet #section-presets .fd-library-top,body #editorPage.fd[data-mode="side"] .fd-layout #section-presets .fd-library-top {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: #141518;
+}
+
+body #editorPage.fd[data-mode="phone"].fd-small-sheet .fd-layout #section-presets .fd-filter-strip,body #editorPage.fd[data-mode="side"] .fd-layout #section-presets .fd-filter-strip {
+  position: relative;
+  z-index: 1;
+}
+
+body #editorPage.fd[data-mode="phone"].fd-small-sheet .fd-layout #section-presets .fd-film-foot,body #editorPage.fd[data-mode="side"] .fd-layout #section-presets .fd-film-foot {
+  order: -1;
+  margin: 0;
+  padding: 2px 12px;
+  min-height: 0;
+  border-bottom: 1px solid var(--fd-fine);
+}
+
+body #editorPage.fd[data-mode="phone"].fd-small-sheet #section-presets .fd-library-top,body #editorPage.fd[data-mode="side"] .fd-layout #section-presets .fd-library-top {
+  order: -3;
+}
+
+body #editorPage.fd[data-mode="phone"].fd-small-sheet #section-presets .fd-film-info,body #editorPage.fd[data-mode="side"] .fd-layout #section-presets .fd-film-info {
+  order: -2;
+}
+
+body #editorPage.fd[data-mode="phone"].fd-keyboard .fd-layout #section-presets .fd-library-top {
+  display: none;
+}
+
+body #editorPage.fd[data-mode="phone"].fd-keyboard #section-presets .fd-filter-strip {
+  padding-block: 2px;
+  min-height: 36px;
+}
+
+body #editorPage.fd[data-mode="phone"].fd-keyboard #section-presets .fd-filter-strip button {
+  height: 32px;
+  min-height: 32px;
+}
+
+body #editorPage.fd[data-mode="phone"].fd-keyboard #section-presets .fd-film-foot {
+  display: none;
+}
+
+body #editorPage.fd[data-mode="phone"].fd-keyboard #section-presets #presetsList {
+  flex: 1 1 0;
+  min-height: 64px;
+  overflow: auto;
+}
+
+@container filmShelf (max-width:300px) {
+  body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .fd-library-top {
+    gap: 1px;
+    padding-inline: 6px;
+  }
+
+  body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .fd-library-top :is(.fd-button,#btnSavePreset) {
+    min-width: 35px;
+    width: 35px;
+  }
+
+  body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .fd-library-top .fd-number {
+    display: none;
+  }
+
+  body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .fd-library-top h2 {
+    margin-left: 4px;
+    font-size: 15px;
+  }
+
+  body #editorPage.fd:is([data-mode=side],[data-mode=phone]) .fd-layout #section-presets .fd-film-info {
+    padding-inline: 10px;
+    gap: 7px;
+    grid-template-columns: minmax(0,1fr) minmax(121px,1.2fr);
+  }
+
+  body #editorPage.fd:is([data-mode=side],[data-mode=phone]) #section-presets .fd-film-info .stock-card {
+    font-size: 13px;
+  }
+
+}
+/* Оптика, печать и цвет */
+body #editorPage.fd #section-right-controls .dr-controls[data-fd-tool] {
+  background: transparent;
+  border: 0;
+  min-width: 0;
+  margin: 0;
+}
+
+body #editorPage.fd #section-right-controls .dr-controls[data-fd-tool]>summary {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  padding: 13px var(--fd-pad);
+  min-height: 46px;
+  border: 0;
+  background: none;
+  color: var(--fd-text);
+  font: 600 15px/1.3 var(--fd-type);
+  text-transform: none;
+  letter-spacing: -.024em;
+  cursor: pointer;
+}
+
+body #editorPage.fd #section-right-controls .dr-controls[data-fd-tool]>summary::-webkit-details-marker {
+  display: none;
+}
+
+body #editorPage.fd #section-right-controls .dr-controls[data-fd-tool]>summary::after {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border: solid #aeb8c8;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+
+body #editorPage.fd #section-right-controls .dr-controls[data-fd-tool][open]>summary::after {
+  transform: translateY(3px) rotate(225deg);
+}
+
+body #editorPage.fd #section-right-controls .dr-controls[data-fd-tool]>summary:hover {
+  background: #1a1c21;
+}
+
+body #editorPage.fd #section-right-controls .dr-controls[data-fd-tool]>.dr-body {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 0 var(--fd-pad) 24px;
+  min-width: 0;
+}
+
+body #editorPage.fd #section-right-controls .dr-controls[data-fd-tool]:not([open])>.dr-body {
+  display: none;
+}
+
+body #editorPage.fd #section-right-controls .dr-body>.dr-tab:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+body #editorPage.fd #section-right-controls .dr-controls .dr-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+
+body #editorPage.fd #section-right-controls .dr-controls .dr-row button {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 36px;
+  height: auto;
+  padding: 7px 9px;
+  border: 1px solid #30333b;
+  background: #202328;
+  color: #c7cdd8;
+  font: 500 13px/1.2 var(--fd-type);
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+body #editorPage.fd #section-right-controls .dr-controls .dr-row button:hover {
+  background: #2b3038;
+  color: white;
+  border-color: #465268;
+}
+
+body #editorPage.fd #section-right-controls .dr-controls :is(.dr-hint,.dr-pick) {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  font: 400 13px/1.45 var(--fd-type);
+  color: #aab2bf;
+  letter-spacing: 0;
+  text-transform: none;
+  text-wrap: pretty;
+}
+
+body #editorPage.fd #section-right-controls .dr-controls .dr-hint:empty {
+  display: none;
+}
+
+body #editorPage.fd #section-right-controls .dr-controls .dr-palette {
+  display: grid;
+  grid-template-columns: repeat(8,minmax(0,1fr));
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+  padding: 0;
+}
+
+body #editorPage.fd #section-right-controls .dr-palette button {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-height: 34px;
+  height: auto;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  background: #1c1f23;
+  cursor: pointer;
+}
+
+body #editorPage.fd #section-right-controls .dr-palette button:hover {
+  background: #2a2d35;
+}
+
+body #editorPage.fd #section-right-controls .dr-palette button::before {
+  display: block;
+  width: 16px;
+  height: 16px;
+  max-width: 85%;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px #ffffff24;
+}
+
+body #editorPage.fd #section-right-controls .dr-palette button[aria-pressed=true]::before {
+  box-shadow: 0 0 0 1px white;
+}
+
+body #editorPage.fd #section-right-controls .dr-palette button.edited::after {
+  width: 4px;
+  height: 3px;
+  bottom: 2px;
+  border-radius: 0;
+  background: #f0f6ff;
+}
+
+body #editorPage.fd #section-right-controls .dr-pick>span {
+  font-size: 13px;
+  color: #dfe8f8;
+}
+
+body #editorPage.fd #section-right-controls .dr-pick button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 33px;
+  padding: 5px 10px;
+  border: 1px solid var(--fd-field-line);
+  color: #c2d9fb;
+  background: #1b2331;
+  font: 500 13px/1.3 var(--fd-type);
+  cursor: pointer;
+}
+
+body #editorPage.fd #section-right-controls .dr-pick button:hover {
+  background: #233656;
+  color: #e8f2ff;
+}
+
+body #editorPage.fd #section-right-controls .dr-controls .dr-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  height: auto;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid #343944;
+  color: #bec6d4;
+  background: transparent;
+  font: 400 13px/1.2 var(--fd-type);
+  text-transform: none;
+  cursor: pointer;
+}
+
+body #editorPage.fd #section-right-controls .dr-reset:hover {
+  background: #252831;
+  color: #edf2fc;
+}
+
+body #editorPage.fd #section-right-controls :is(.dr-unit,.control-unit) {
+  scroll-margin-block: 24px;
+}
+
+body #editorPage.fd #section-right-controls .dr-unit .dr-label output {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+body #editorPage.fd #section-right-controls .dr-controls .dr-unit+.dr-unit {
+  margin-top: 0;
+}
+
+body #editorPage.fd #section-right-controls .dr-mount .dr-controls {
+  padding: 0;
+  border: 1px solid #303743;
+  background: #14171c;
+}
+
+body #editorPage.fd #section-right-controls .dr-mount summary {
+  padding: 12px;
+  min-height: 40px;
+  background: #1a1f27;
+  color: #dae3f5;
+  cursor: pointer;
+}
+
+body #editorPage.fd #section-right-controls .dr-mount summary:hover {
+  background: #242e40;
+}
+
+body #editorPage.fd #section-right-controls .dr-mount .dr-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px;
+}
+
+/* Эксперимент */
+body #editorPage.fd #section-right-controls #xp[data-fd-tool] {
+  padding: 0 var(--fd-pad) 24px;
+  margin: 0;
+  gap: 14px;
+  border: 0;
+  background: transparent;
+}
+
+body #editorPage.fd #section-right-controls #xp .xpPage:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+body #editorPage.fd #section-right-controls #xp .xpPage :is(p,.module-note) {
+  font: 400 13px/1.45 var(--fd-type);
+  color: #aab2bf;
+  text-transform: none;
+  letter-spacing: 0;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+body #editorPage.fd #section-right-controls #xp .xpPage :is(.xpRow,.xpChoices,.xpBar,#xpChannels) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+body #editorPage.fd #section-right-controls #xp .xpPage button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 36px;
+  height: auto;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #343a44;
+  background: #1f2228;
+  color: #d3dae4;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: center;
+  font: 500 13px/1.2 var(--fd-type);
+  white-space: normal;
+  cursor: pointer;
+}
+
+body #editorPage.fd #section-right-controls #xp .xpPage button:hover {
+  background: #282d35;
+  color: white;
+}
+
+body #editorPage.fd #section-right-controls #xp .xpPage .xpPrimary {
+  background: var(--fd-blue);
+  color: #fff;
+  border-color: var(--fd-blue);
+  min-height: 40px;
+  font-weight: 600;
+}
+
+body #editorPage.fd #section-right-controls #xp .xpPage .xpPrimary:hover {
+  background: #2068eb;
+}
+
+body #editorPage.fd #section-right-controls #xp .xpPage :is(textarea,input[type=text]) {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 9px 10px;
+  font: 400 14px/1.3 var(--fd-type);
+  background: #0e1014;
+  color: #eef3fd;
+  border: 1px solid #383c45;
+  box-shadow: none;
+  border-radius: 0;
+  user-select: text;
+}
+
+body #editorPage.fd #section-right-controls #xp .xpPage :is(textarea,input[type=text]):focus {
+  border-color: #5992f2;
+  outline: none;
+}
+
+body #editorPage.fd #section-right-controls #xp #xpCurve {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  touch-action: none;
+  border: 1px solid #3c424c;
+  background: #0c0e13;
+}
+
+body #editorPage.fd #section-right-controls #xp #xpCount {
+  margin-left: auto;
+  color: #bfcbdf;
+  font: 400 12px/1 var(--fd-mono);
+}
+
+body #editorPage.fd #section-right-controls #xp #warpStatus {
+  font-size: 13px;
+  color: var(--fd-sub);
+}
+
+@container deskTools (max-width:285px) {
+  body #editorPage.fd #section-right-controls .dr-controls .dr-row button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+
+  body #editorPage.fd #section-right-controls .dr-palette button::before {
+    width: 13px;
+    height: 13px;
+  }
+
+  body #editorPage.fd #section-right-controls .dr-controls .dr-palette {
+    gap: 1px;
+  }
+
+}
+/* Рамки, штампы и данные снимка */
+body #editorPage.fd #section-right-controls #passport .ppPane:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+body #editorPage.fd #section-right-controls #passport :is(.sheetOpen,#proofOpen) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 39px;
+  height: auto;
+  width: 100%;
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid #38414f;
+  background: #1e2530;
+  color: #dce8fb;
+  font: 500 13px/1.25 var(--fd-type);
+  text-align: center;
+  white-space: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+body #editorPage.fd #section-right-controls #passport #proofOpen {
+  border-color: #275fc5;
+  background: var(--fd-blue);
+  color: white;
+  font-weight: 600;
+}
+
+body #editorPage.fd #section-right-controls #passport #proofOpen:hover {
+  background: #206be9;
+}
+
+body #editorPage.fd #section-right-controls #passport .sheetOpen:hover {
+  background: #263b58;
+  color: #e1ecff;
+}
+
+body #editorPage.fd #section-right-controls #passport .ppOptions {
+  gap: 5px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+
+body #editorPage.fd #section-right-controls #passport .ppPane .ppOptions:is([data-source=paramFrame],[data-source=paramImprintStyle]) {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: stretch;
+  grid-auto-flow: row;
+  grid-auto-rows: auto;
+  overflow: visible;
+  max-height: none;
+  height: auto;
+  min-width: 0;
+}
+
+body #editorPage.fd #section-right-controls #passport .ppPane .ppOptions .frameHeading {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  margin: 8px 0 0;
+  padding: 8px 0 5px;
+  border-top: 1px solid #34373e;
+  letter-spacing: 0;
+  font: 600 13px/1.35 var(--fd-type);
+  color: #b5c1d5;
+  background: none;
+  text-transform: none;
+}
+
+body #editorPage.fd #section-right-controls #passport .ppOptions button {
+  height: auto;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 35px;
+  background: #1e2126;
+  color: #ced5e0;
+  border: 1px solid #33363e;
+  box-sizing: border-box;
+  padding: 7px;
+  font: 500 12px/1.25 var(--fd-type);
+  text-transform: none;
+  letter-spacing: 0;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+body #editorPage.fd #section-right-controls #passport .ppOptions button:hover {
+  background: #282c34;
+  color: #edf3ff;
+  border-color: #4d6486;
+}
+
+body #editorPage.fd #section-right-controls #passport .ppPane .ppOptions:is([data-source=paramFrame],[data-source=paramImprintStyle])>button {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 6px;
+  position: relative;
+  overflow: visible;
+  min-width: 0;
+  padding: 5px 5px 8px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+body #editorPage.fd #section-right-controls #passport .ppOptions button i.samplePrint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  background: #0a0b0e;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+body #editorPage.fd #section-right-controls #passport .ppOptions button .samplePrint canvas {
+  display: block;
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+body #editorPage.fd #section-right-controls #passport .ppPane .ppOptions button .samplePrint {
+  height: 78px;
+  min-height: 70px;
+}
+
+body #editorPage.fd #section-right-controls #passport .ppOptions>.dr-mount {
+  min-width: 0;
+  grid-column: 1/-1;
+  margin: 2px 0;
+  padding: 0;
+}
+
+body #editorPage.fd #section-right-controls #passport .ppOptions #fxTools {
+  grid-column: 1/-1;
+  min-width: 0;
+  padding: 10px 8px;
+  background: #13171f;
+  border: 1px solid #313844;
+}
+
+body #editorPage.fd #section-right-controls #passport :is(.ppLine,.ppSwitch) {
+  min-width: 0;
+  gap: 9px;
+  padding: 0;
+  line-height: 1.3;
+  text-align: left;
+  text-transform: none;
+  font: 400 13px/1.35 var(--fd-type);
+  letter-spacing: 0;
+  color: #cad0da;
+}
+
+body #editorPage.fd #section-right-controls #passport .ppLine {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-items: center;
+  gap: 6px;
+}
+
+body #editorPage.fd #section-right-controls #passport :is(.ppHelp,.module-note,#frameSummary,#stampHint) {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  font: 400 13px/1.45 var(--fd-type);
+  color: #a6afbf;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+body #editorPage.fd #section-right-controls #passport .ppTicket {
+  padding: 12px;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid #333942;
+  background: #111318;
+  box-shadow: none;
+}
+
+body #editorPage.fd #section-right-controls #passport .ppTicket input:not([type=range],[type=checkbox]) {
+  min-width: 0;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+body #editorPage.fd #section-right-controls #passport #fullSheet {
+  color-scheme: dark;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  border-radius: 0;
+  box-shadow: 0 18px 56px #0009;
+  border: 1px solid #42454e;
+  background: #101113;
+}
+
+body #editorPage.fd #section-right-controls #passport #fullSheet::backdrop {
+  background: #03050bd6;
+}
+
+body #editorPage.fd #section-right-controls #passport #fullSheet .sheetTitle {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  background: #17191d;
+  padding: 8px 14px;
+  border-bottom: 1px solid #363a42;
+  color: #e4e9f4;
+  font: 600 16px/1.25 var(--fd-type);
+  text-transform: none;
+  letter-spacing: -.01em;
+}
+
+body #editorPage.fd #section-right-controls #passport #fullSheet .sheetTitle button {
+  padding: 8px 10px;
+  min-height: 36px;
+  color: #cdd5e3;
+  background: #22262d;
+  border: 1px solid #383e4a;
+  font: 400 13px/1.2 var(--fd-type);
+}
+
+body #editorPage.fd #section-right-controls #passport #fullSheet .sheetScroll {
+  padding: 0 14px 22px;
+  scrollbar-color: #464b56 transparent;
+  overscroll-behavior: contain;
+}
+
+body #editorPage.fd #section-right-controls #passport #fullSheet .sheetScroll h3 {
+  margin: 0;
+  padding: 18px 0 10px;
+  font: 600 14px/1.25 var(--fd-type);
+  color: #c3ccda;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body #editorPage.fd #section-right-controls #passport #fullSheet .ppOptions button {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+  padding: 7px 7px 10px;
+  font-size: 13px;
+}
+
+body #editorPage.fd #section-right-controls #passport #fullSheet .ppOptions button[aria-pressed=true] {
+  background: var(--fd-blue)!important;
+  border-color: #3273e6!important;
+  color: white!important;
+}
+
+@container deskTools (min-width:380px) {
+  body #editorPage.fd #section-right-controls #passport .ppPane .ppOptions button .samplePrint {
+    height: 96px;
+  }
+
+  body #editorPage.fd #section-right-controls #passport .ppPane .ppOptions:is([data-source=paramFrame],[data-source=paramImprintStyle])>button {
+    padding: 6px 6px 10px;
+    font-size: 13px;
+  }
+
+}
+@container deskTools (max-width:275px) {
+  body #editorPage.fd #section-right-controls #passport .ppPane .ppOptions button .samplePrint {
+    height: 64px;
+    min-height: 60px;
+  }
+
+  body #editorPage.fd #section-right-controls #passport .ppOptions button {
+    padding-inline: 4px;
+  }
+
+}
+/* Сохранение и экспорт */
+body #editorPage.fd .save-preset-overlay {
+  padding: 14px;
+  overscroll-behavior: contain;
+  background: rgba(3,4,8,.7);
+}
+
+body #editorPage.fd .save-preset-overlay .save-preset-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  box-sizing: border-box;
+  max-height: calc(var(--fd-height,100dvh) - 36px);
+  width: min(420px,100%);
+  min-width: 0;
+  max-width: 100%;
+  padding: 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color-scheme: dark;
+  background: #15171b;
+  color: #e1e7f0;
+  border: 1px solid #444750;
+  border-radius: 0;
+  box-shadow: 0 16px 56px #0008;
+  font: 400 14px/1.4 var(--fd-type);
+  scrollbar-width: thin;
+}
+
+body #editorPage.fd .save-preset-overlay .save-preset-title {
+  font: 600 19px/1.2 var(--fd-type);
+  letter-spacing: -.025em;
+  text-transform: none;
+  text-align: left;
+  padding: 0;
+  margin: 0;
+  color: #eff1f5;
+}
+
+body #editorPage.fd .save-preset-overlay :is(.save-preset-hint,#outPlan) {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: #aeb8c7;
+  font: 400 13px/1.5 var(--fd-type);
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  white-space: normal;
+  text-wrap: pretty;
+}
+
+body #editorPage.fd .save-preset-overlay #outPlan:empty {
+  display: none;
+}
+
+body #editorPage.fd .save-preset-overlay #savePresetName {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  min-height: 42px;
+  color: #ecf0f7;
+  background: #0f1114;
+  border: 1px solid #3e444e;
+  border-radius: 0;
+  font: 400 16px/1.3 var(--fd-type);
+  text-transform: none;
+  text-align: left;
+  box-shadow: none;
+  user-select: text;
+}
+
+body #editorPage.fd .save-preset-overlay #savePresetName:focus-visible {
+  border-color: #6199fb;
+  outline: 0;
+}
+
+body #editorPage.fd .save-preset-overlay .save-preset-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+  padding: 14px 0 0;
+  margin: 0;
+  border-top: 1px solid #31343c;
+}
+
+body #editorPage.fd .save-preset-overlay .save-preset-actions .btn {
+  min-height: 40px;
+  height: auto;
+  width: auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 9px 16px;
+  background: #25282f;
+  color: #dde4f0;
+  border: 1px solid #353c48;
+  border-radius: 0;
+  box-shadow: none;
+  font: 500 14px/1.25 var(--fd-type);
+  text-align: center;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+body #editorPage.fd .save-preset-overlay .save-preset-actions .btn:hover {
+  background: #303743;
+}
+
+body #editorPage.fd .save-preset-overlay .save-preset-actions .btn.btn-primary {
+  background: var(--fd-blue);
+  color: white;
+  border-color: var(--fd-blue);
+  font-weight: 600;
+}
+
+body #editorPage.fd .save-preset-overlay .save-preset-actions .btn.btn-primary:hover {
+  background: #2168e8;
+}
+
+body #editorPage.fd #exportDialogOverlay #expFormat {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  margin: 0;
+  padding: 0;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  background: none;
+  border: 0;
+}
+
+body #editorPage.fd #exportDialogOverlay #expFormat .exp-opt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 40px;
+  padding: 7px 4px;
+  margin: 0;
+  border: 1px solid #353942;
+  color: #c0c9d7;
+  background: #1f2229;
+  cursor: pointer;
+  font: 500 13px/1 var(--fd-type);
+  text-transform: none;
+  box-shadow: none;
+  white-space: nowrap;
+}
+
+body #editorPage.fd #exportDialogOverlay #expFormat .exp-opt:hover {
+  color: white;
+  background: #30333b;
+}
+
+body #editorPage.fd #exportDialogOverlay #expFormat .exp-opt.on {
+  color: white;
+  background: var(--fd-blue);
+  border-color: var(--fd-blue);
+  font-weight: 600;
+}
+
+body #editorPage.fd #exportDialogOverlay #expFormat .exp-opt.on::before,body #editorPage.fd #exportDialogOverlay #expFormat .exp-opt.on::after {
+  content: none!important;
+}
+
+body #editorPage.fd #exportDialogOverlay #expQualityBox {
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+body #editorPage.fd #exportDialogOverlay #expQualityBox .control-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font: 400 14px/1.3 var(--fd-type);
+  color: #d5dbe6;
+}
+
+body #editorPage.fd #exportDialogOverlay #expQualityVal {
+  font: 400 14px/1.3 var(--fd-mono);
+  color: #c4dcff;
+}
+
+body .crop-overlay :is(.crop-ratio-btn,.crop-rotate-btn,.crop-seg button,.crop-actions button,.crop-close) {
+  border-radius: 0;
+  box-shadow: none;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+body .crop-overlay :is(.crop-ratio-btn,.crop-rotate-btn,.crop-seg button).active,body #xpDialog #xpTools button[aria-pressed=true],body #stock-dialog button[aria-pressed=true] {
+  background: #185cd3!important;
+  color: white!important;
+  border-color: #185cd3!important;
+  box-shadow: none!important;
+}
+
+body .crop-overlay :is(.crop-ratio-btn,.crop-rotate-btn,.crop-seg button).active::before {
+  content: none;
+}
+
+@media(max-width:500px) {
+  body #editorPage.fd .save-preset-overlay {
+    padding: 10px;
+  }
+
+  body #editorPage.fd .save-preset-overlay .save-preset-card {
+    padding: 16px;
+    gap: 12px;
+    max-height: calc(var(--fd-height,100dvh) - 22px);
+  }
+
+  body #editorPage.fd #exportDialogOverlay #expFormat .exp-opt {
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  body #editorPage.fd .save-preset-overlay .save-preset-actions .btn {
+    flex: 1;
+    min-height: 44px;
+    padding-inline: 10px;
+  }
+
+  body #editorPage.fd #section-right-controls #passport #fullSheet {
+    max-width: calc(100vw - 12px);
+    max-height: calc(100dvh - 12px);
+  }
+
+  body #editorPage.fd #section-right-controls #passport #fullSheet .sheetTitle button {
+    min-height: 42px;
+  }
+
+  body #editorPage.fd #section-right-controls #passport #fullSheet .sheetScroll {
+    padding: 0 9px 20px;
+  }
+
+}
+@media (pointer:coarse) {
+  body #editorPage.fd #section-right-controls :is(.dr-controls .dr-row,#xp .xpPage) button {
+    min-height: 42px;
+  }
+
+  body #editorPage.fd #section-right-controls #passport .ppPane .ppLine input[type=text] {
+    font-size: 16px;
+  }
+
+  body #editorPage.fd #section-right-controls #xp .xpPage :is(textarea,input[type=text]) {
+    font-size: 16px;
+  }
+
+  body #editorPage.fd #section-right-controls .dr-palette button {
+    min-height: 42px;
+  }
+
+  body #editorPage.fd #section-right-controls .dr-palette button::before {
+    width: 18px;
+    height: 18px;
+  }
+
+  body #editorPage.fd #section-right-controls .dr-palette button.edited::after {
+    bottom: 4px;
+  }
+
+  body #editorPage.fd #section-right-controls .dr-pick button {
+    min-height: 42px;
+  }
+
+  body #editorPage.fd #section-right-controls .dr-controls .dr-reset {
+    min-height: 42px;
+  }
+
+}
+@media (prefers-reduced-motion:reduce) {
+  body #editorPage.fd .fd-layout *,body #editorPage.fd .fd-head *,body #editorPage.fd .fd-modal,body #editorPage.fd .fd-modal *,body .labPop.fd-popup {
+    transition: none!important;
+    animation: none!important;
+    scroll-behavior: auto!important;
+  }
+
+  body #editorPage.fd .fd-modal::backdrop {
+    animation: none!important;
+  }
+
+}

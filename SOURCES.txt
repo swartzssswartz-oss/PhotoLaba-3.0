@@ -1,0 +1,23 @@
+SVEMA LAB / 12
+Original canvas layouts. Visual references
+Stereo camera film strip, Handige Harrie, public domain. Adapted spacing of paired windows.
+https://commons.wikimedia.org/wiki/File:Film_VM1.png
+Film-Strip, Open Clip Art Library, CC0. Film rail reference.
+https://commons.wikimedia.org/wiki/File:Film-Strip.svg
+Contact sheet editing reference, Magnum Photos
+https://www.magnumphotos.com/theory-and-practice/magnum-photographers-contact-sheets-the-images-behind-the-image/
+No photographs from the above sources are bundled.
+
+v25 — Local scans supplied by user. Private build. Check permissions before redistribution.
+Gold / Portra — Matt Moloney, FilterGrade https://filtergrade.com/free-film-strips-png-overlays/
+Negative 12 / 06 — https://texturelabs.org/textures/film_175/
+Copy 01 / 02 — https://texturelabs.org/textures/film_126/
+
+Film profiles / 58
+Д. С. Гурлев. Справочник по фотографии (светотехника и материалы). 1986.
+https://ru.djvu.online/file/YOV3p43YyzkCb
+Таблицы типа «Фото» для СТ-2, разделы 254–255 (Микрат), 306 (ДС-4), 307 (ЦО-32Д).
+Численные данные в паспортах относятся к материалам и условиям справочника.
+Точки цифровых кривых, параметры зерна, имитация проявки и цветовые матрицы подобраны для редактора.
+Модель использует RGB, без измерений за видимым диапазоном. ИК и УФ — приближения.
+Маркировки остальных профилей унаследованы из каталога и не подтверждают существование или характеристики конкретной партии.

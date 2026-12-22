@@ -1,0 +1,42 @@
+#passport #proofOpen,#fit24 button{background:#181a1f;color:#f2f2f3;border:1px solid #343840;font:600 12px Arial;padding:8px 10px;cursor:pointer;min-height:38px;border-radius:0}
+#passport #proofOpen,#fit24 [data-save],#fit24 button[aria-pressed=true]{background:#1457cb;border-color:#4186fc;color:white}
+#passport #proofOpen{width:100%;margin:0 0 6px}
+#fit24::backdrop{background:#020303ec}
+#fit24{padding:0;background:#0c0e11;color:#f4f4f4;font:13px Arial;box-sizing:border-box;margin:auto;width:min(98vw,1480px);height:96dvh;max-height:none;max-width:none;border:1px solid #32363d;overflow:hidden}
+#fit24[open]{display:grid;grid-template-columns:minmax(0,1fr) 344px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"h h" "s p" "b p"}
+#fit24 header,#fit24 .fitBar{display:flex;gap:6px;align-items:center;padding:10px;border-bottom:1px solid #33363b}
+#fit24 header{grid-area:h;position:static;height:auto;background:#0b0d10}
+#fit24 strong{font-size:21px;letter-spacing:-.04em;margin-right:auto}
+#fit24 .fitStage{grid-area:s;background:#202226;min-height:0;padding:14px}
+#fit24 canvas{width:100%;height:100%;object-fit:contain;display:block}
+#fit24 .fitBar{grid-area:b;justify-content:center}
+#fit24 .fitBar button{width:min(200px,49%)}
+#fit24 aside{grid-area:p;display:flex;flex-direction:column;min-height:0;border-left:1px solid #353943;overflow:hidden}
+#fit24 .fitStrip{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 10px 16px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#fit24 h4{grid-column:1/-1;font:600 11px Arial;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 4px;color:#b3bdce}
+#fit24 .fitStrip canvas{height:78px;margin-bottom:6px;background:#202226}
+#fit24 .fitStrip button{padding:5px 5px 9px}
+#fit24 button:hover{border-color:#71a4fc}
+#fit24 .fitOptions{padding:10px;border-bottom:1px solid #383b42}
+#fit24 .fitOptions div{display:flex;gap:3px}
+#fit24 .fitOptions div+div{margin-top:5px}
+#fit24 .fitOptions button{flex:1;padding:5px;font-size:11px}
+#fit24 output{float:right;color:#a9caff}
+#fit24 input{display:block;width:100%;margin:8px 0 0;accent-color:#4785fc}
+#outPlan{display:block;color:#a9c9ff;font:600 14px monospace;margin:9px 0}
+@media(max-width:790px) and (orientation:portrait){
+#fit24[open]{width:100vw;height:100dvh;grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto 43%;grid-template-areas:"h" "s" "b" "p"}
+#fit24 header,#fit24 .fitBar,#fit24 .fitOptions{padding:6px}
+#fit24 strong{font-size:17px}
+#fit24 .fitStrip{grid-template-columns:repeat(3,minmax(0,1fr));padding:0 6px 30px}
+#fit24 .fitStrip canvas{height:61px}
+#fit24 .fitStrip button{font-size:11px}
+}
+@media(orientation:landscape) and (max-width:900px){#fit24[open]{grid-template-columns:minmax(0,1fr) 285px}}
+#fit24 .fitStrip{min-height:0;flex:1;grid-auto-rows:max-content;align-content:start}
+#fit24 .fitStrip button{display:block;min-height:112px}
+#fit24 .fitStrip h4{line-height:16px}
+#fit24 .fitOptions{flex:none}
+#fit24 .fitOptions input{appearance:none;cursor:pointer;height:20px;background:linear-gradient(#616978,#616978) center / 100% 2px no-repeat}
+#fit24 .fitOptions input::-webkit-slider-thumb{appearance:none;background:white;width:11px;height:16px}
+@media(max-width:790px) and (orientation:portrait){#fit24 .fitStrip button{min-height:96px}}
